@@ -82,6 +82,9 @@
 /modules/crm/promo-codes/
 /modules/crm/promo-codes/#birthday
 /modules/crm/stores-and-delivery/
+/modules/crm/stores-and-delivery/#table-qr
+/modules/crm/stores-and-delivery/#table-qr-with-iiko
+/modules/crm/stores-and-delivery/#table-qr-without-iiko
 /modules/crm/utm-marks/
 /modules/crm/vk/
 /en/getting-started/bot-setup/
@@ -104,4 +107,7 @@
 /en/modules/crm/products-and-categories/
 /en/modules/crm/promo-codes/
 /en/modules/crm/stores-and-delivery/
+/en/modules/crm/stores-and-delivery/#table-qr
+/en/modules/crm/stores-and-delivery/#table-qr-with-iiko
+/en/modules/crm/stores-and-delivery/#table-qr-without-iiko
 /en/modules/crm/utm-marks/

@@ -77,7 +77,23 @@ Select a store or chain row and click **Print QR code**. Check **Point of sale**
     [![The QR code print window: the demo store is selected as the point of sale and the preview shows the QR code; the Print QR code and Copy link buttons are highlighted.](../../media/crm/crm-store-qr.en.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-store-qr.en.png)
     </figure>
 
-For an iiko store, you can [create a QR code for a specific table](iiko.md#qr-).
+### Table QR codes { #table-qr }
+
+Enable the **In establishment** fulfillment method. Go to **Catalog → Stores**, select the venue, and click **Print QR code**. Check **Point of sale** in the print window.
+
+#### With iiko { #table-qr-with-iiko }
+
+Select a table on the floor plan or click its card. If **Set up tables** appears, click it to add the **Table** field to the **In establishment** fulfillment methods. If no tables appear, [check the terminal mapping and table setup](iiko-errors.md#table), then click **Refresh tables**.
+
+#### Without iiko { #table-qr-without-iiko }
+
+Enter the **Table number** and click **Generate QR code**. When you generate the first code, CRM adds the **Table** field to the **In establishment** fulfillment methods. For the next table, enter its number in the same window and generate another code.
+
+Staff can see the number in the CRM order details and in the new-order notification if it is enabled.
+
+#### Print and check { #table-qr-print }
+
+Check the number in the preview, click **Print QR code**, and place the code on the corresponding table. Scan it with a phone and check the point of sale and table number [at checkout](../app/checkout.md). To return to the general code, click **QR for the entire venue**.
 
 <span id="_5"></span>
 

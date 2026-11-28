@@ -210,15 +210,7 @@ If iiko accepted an order but reported an error, its status becomes **Pending pr
 
 ## Tables and QR codes { #qr- }
 
-Saving the connection adds an optional **Table** field to mapped stores' **In establishment** methods, including those created later.
-
-1. In **Catalog → Stores**, select the venue and click **Print QR code**.
-2. Select a table on the plan or its card. **QR for the entire venue** restores the general code.
-3. Print the code and scan it with a phone camera: it must open the correct venue and table.
-
-CRM loads dining areas and tables from iiko; **Refresh tables** loads them again. If no tables appear, [check the terminal mapping and tables](iiko-errors.md#table). **Configure tables** adds the field to the selected store if it is missing.
-
-Customer actions are described in [Checkout](../app/checkout.md).
+[Create and print a QR code for an iiko table](stores-and-delivery.md#table-qr).
 
 ## Stop lists { #- }
 
