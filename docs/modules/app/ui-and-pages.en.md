@@ -101,6 +101,8 @@ To change your options, tap **Edit** beside the item in the cart. A product with
 
 If an option becomes unavailable before you sign in, a notice in the cart shows your previous selection. Tap **Open item** to choose again or **Dismiss** to hide the notice. You can check out with your other items.
 
+If the store has fewer items in stock than your guest cart held when you sign in, your account cart receives what is available. An item that has run out stays in the cart marked **Out of stock**. A notice in the cart lists these items with the quantity you added. If you signed in while ordering such an item, the cart opens first: check the quantities and tap the order button again.
+
 <span id="_7"></span>
 
 ## Profile, orders, documents, and theme { #profile-orders-documents-and-theme }
