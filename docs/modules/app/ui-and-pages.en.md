@@ -81,7 +81,7 @@ Tap the heart on a product card to save it to **Favorites**. **Clear** removes t
 Your guest cart stays in this browser when you reload or return from sign-in. Each sales area has its own guest cart. Clearing browser data removes it.
 
 1. Select the products for your order. All items are selected when you open the cart; unselected items stay there.
-2. Check quantities, which cannot exceed available stock. After reducing a quantity to zero, you can use **Undo** while the button is visible. If a selected item is out of stock, it shows **Out of stock** and the order button is inactive: unselect the item or remove it.
+2. Check quantities, which cannot exceed available stock. After reducing a quantity to zero, you can use **Undo** while the button is visible. If a selected item is out of stock, it shows **Out of stock**. If a selected line has a quantity of zero or more than is in stock, it shows **Not available in this quantity**. While such lines are selected, the order button is inactive: change the quantity, unselect them or remove them.
 3. Check **Total** for the selected items and click **Place order for <amount>**. If you have not signed in, sign in or confirm your email to create an account. You then continue to [checkout](checkout.md), where you can apply promo codes, bonus points, and personal discounts. Your guest cart is added to your account cart: quantities of identical variants with identical extras are summed; different extras stay on separate lines. Check the updated prices before placing the order.
 
 ???+ example "Example: from the catalog to the cart"
