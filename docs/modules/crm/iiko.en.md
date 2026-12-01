@@ -154,6 +154,8 @@ During a full import, CRM adds group photos from the iiko menu to categories wit
 
 If a dish or size is missing from the catalog, open the import's **Details**. If one size has an error, CRM continues updating the other sizes. If the report shows an error, correct the data in iiko and repeat the import.
 
+If an extra has no price, CRM removes it from the available choices. For example, coffee and the other syrups stay on sale if the remaining choices meet the selection rules. If the rules can't be met, CRM skips the dish or size. For an existing item, CRM takes it off sale and keeps its product card and stock. You can find the dish, size, and extra in the report. After correcting the price in iiko, repeat the import or wait for the hourly update.
+
 Confirmed removal of a dish or size from the selected menu removes it from the restaurant's assortment. When no store retains it in its assortment, CRM archives the product. If the restaurant shares a warehouse with another store, CRM preserves the shared assortment and notes this in the report. Returning a dish or size with its original iiko link restores the same card and preserves order history. You cannot copy, delete, manually archive, or restore linked products or their groups in CRM. Change the menu in iiko and update it in CRM. Stop lists and zero stock do not archive products by themselves.
 
 If a card is already used by another iiko connection or organization, the report shows a conflict: CRM does not overwrite shared data. If the previous assortment's source is unconfirmed, CRM does not remove that assortment. Check restaurant bindings before repeating the import.
@@ -183,7 +185,7 @@ Linking preserves product cards, prices, photos, stock, and history; no new prod
 
 A full import creates dish sizes as product variants with their own prices and stock. Change the size selection in iiko: after the next full import, removed sizes become unavailable, while returning sizes keep their existing cards. You cannot create or delete these variants manually in CRM.
 
-Open the linked product’s **Modifiers** tab and click the name of an extra. You can see its photo if the menu includes one, its price, and whether it’s available. Expand **Selection rules** to check how many units a customer can add. This window is read-only. To change the extra, edit it in iiko and [update the menu](#import-products).
+Open the linked product’s **Modifiers** tab and click the name of an extra. The window shows its **Sale status**, prices by size, and photo if the menu includes one. Expand **Selection rules** to check how many units a customer can add. CRM updates the status when it imports the iiko menu. If a price is missing, **Reason for unavailability** tells you where to set it. To change the extra, edit it in iiko and [update the menu](#import-products).
 
 ??? example "View an extra imported from iiko"
 
