@@ -138,6 +138,8 @@ Open an import's **Details** in history to see created and changed menu items, a
 2. Under **Entire menu**, click **Add products from iiko**. The import starts when the results window opens.
 3. Review created and updated products, skipped items, errors, and warnings in the report. Find a product by name or article code and select its row to preview the photo, price, stock, extras, and sizes. Where available, compare the price of a regular item, the prices for each size of a dish, and the price of a paid extra with the external menu. Use the button that opens the product card to check it in the catalog.
 
+If the import stops, read the message in the results window. If iiko returned no menus, check that the menu is published in iiko and that the connection can access it. If CRM asks you to select an external menu, select it under **Menus and prices** in the connection settings. If iiko denied access, check the connection's permissions for the selected restaurant and menu. Then run the import again.
+
 ???+ example "Example: selecting and importing the entire menu"
 
     The recording shows the Russian interface.
