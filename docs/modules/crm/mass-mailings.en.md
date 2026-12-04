@@ -82,11 +82,13 @@ The first line becomes the subject and heading, up to 100 characters. HTML keeps
 | “In progress” | Sending; wait for the result |
 | “Sent” | Every channel accepted the message for at least one customer; this does not confirm reading |
 | “Canceled” | Cancelled manually or nobody has an available channel |
-| “Failed” | No channel accepted the message or validation failed before sending |
-| “Partially sent” | Some channels accepted the message and others did not |
-| “Unknown result” | A channel did not confirm acceptance; the message may have arrived. Repeat is blocked |
+| “Failed” | CRM recorded a sending error or a pre-send check failed |
+| “Partially sent” | CRM confirmed some sends. For campaigns, the “Result” screen is available |
+| “Unknown result” | CRM could not confirm the sending outcome. Some messages may have arrived |
 
-**“Repeat”** creates a new campaign with the original text, image, format, all segments, location, and observation window. At launch, CRM selects the audience again and checks frequency. After partial sending, a repeat may duplicate messages in channels that accepted them; check the result before sending again.
+When the **“Sending”** column shows channel details, **57 of 63** means CRM included 57 of the 63 audience members in the send for that channel. A channel marked **“Sent”** confirmed at least part of the send. The **“Result”** screen shows each channel’s audience share as a bar. A person can count in more than one channel. Campaign metrics cover the entire original audience. Older mailings may have no count for a channel.
+
+**“Repeat”** creates a new campaign with the original text, image, format, all segments, location, and observation window. At launch, CRM selects the audience again and checks frequency. A repeat may send the message to the same customers again. The **“Repeat”** action is unavailable if the overall mailing status is **“Unknown result”**.
 
 ## Assess a campaign { #campaign-result }
 
