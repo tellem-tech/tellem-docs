@@ -119,9 +119,14 @@ New stores or online methods are not connected automatically: open **Configure**
 
 ## Products { #_2 }
 
-Every order item must be linked to iiko. One unlinked product blocks the entire order. You can [add products from the menu](#import-products) or [link your existing catalog](#link-existing-products).
+While iiko is connected, products come from the restaurant menu. You cannot create, copy, or upload from a file an ordinary product: [add products from the menu](#import-products) or [link your existing catalog](#link-existing-products). Buyers cannot check out a product without an iiko link: CRM checks the whole order before creating it and before payment, and the cart is kept if the check fails. A store without a [link to an iiko venue](#terminals) shows no products.
 
-For one item, open **Catalog → Products → Create → Add from iiko** and choose a dish. Review the copied name, price, and properties. For sizes and extras, run a [full menu import](#import-products). Orders use Tellem prices.
+Change linked product data in iiko: the menu import updates the name, description, price, article code, category, weight, nutrition facts, sizes, and extras. In the CRM product card you can change only:
+
+- the variant photo, if iiko had no photo for this dish or size during the import. Once iiko has a photo, the import replaces the main photo and photo editing becomes unavailable;
+- the [store quantity](inventory.md#by-store). It applies until the next full menu import.
+
+**Catalog → Products → Create → Add from iiko** opens the list of connections: choose a restaurant and import its menu or link products. Orders use Tellem prices.
 
 <span id="import-menu"></span>
 
@@ -160,7 +165,7 @@ If an extra has no price, CRM removes it from the available choices. For example
 
 Confirmed removal of a dish or size from the selected menu removes it from the restaurant's assortment. When no store retains it in its assortment, CRM archives the product. If the restaurant shares a warehouse with another store, CRM preserves the shared assortment and notes this in the report. Returning a dish or size with its original iiko link restores the same card and preserves order history. You cannot copy, delete, manually archive, or restore linked products or their groups in CRM. Change the menu in iiko and update it in CRM. Stop lists and zero stock do not archive products by themselves.
 
-If a card is already used by another iiko connection or organization, the report shows a conflict: CRM does not overwrite shared data. If the previous assortment's source is unconfirmed, CRM does not remove that assortment. Check restaurant bindings before repeating the import.
+Restaurants of one connection with the same **External menu** and **Price category** settings share dish cards, while each store keeps its own availability and stop list. If a dish's data differs between their menus, the report shows a mismatch for that dish: CRM keeps its card unchanged until the data matches and updates the rest of the menu. Both stores keep the dish's previous price, while each store takes availability from its own restaurant's menu: a hidden or removed size goes off sale in that store only. A dish the store does not have yet appears there once the data matches. If a card is already used by another iiko connection or by a restaurant with another menu or price category, the report shows a conflict: CRM does not overwrite shared data. If one of the restaurants sharing cards gets another external menu or price category, imports of both stop with a conflict until the settings match again. If the previous assortment's source is unconfirmed, CRM does not remove that assortment. Check restaurant bindings before repeating the import.
 
 The import updates inventory at the warehouse of the store linked to the iiko terminal. If one terminal serves several points of sale, set them to use the same warehouse. Use a separate warehouse for each terminal binding. Check the result under **Catalog → Inventory → By stores**.
 

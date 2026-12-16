@@ -40,10 +40,8 @@ One unlinked item blocks the entire order.
 
 1. Find the product from the notification under **Catalog → Products**. If the name is unknown, open [error details](#history).
 2. For an existing catalog, use [linking by article code](iiko.md#link-existing-products). Review skipped items in the report. For dishes with sizes, use [menu import](iiko.md#import-products).
-3. For a new individual item, click **Create → Add from iiko** and choose the dish. Check its name, price, and sizes. If it is missing, check the selected organization's menu and existing links: another product may already use the dish.
-4. After creating a replacement, [remove the unlinked item from sale](products-and-categories.md) so customers stop ordering it. If an already linked product is incorrect or has lost its link, contact the person responsible for the catalog.
-
-![Adding an iiko product in the catalog](../../media/iiko-errors/product-create-menu.jpg)
+3. If the dish is not in the catalog, [import the restaurant menu](iiko.md#import-products). If it is still missing after the import, check the selected organization's menu and existing links: another product may already use the dish.
+4. CRM does not accept new orders with an unlinked product: the buyer sees an error before checkout. If an already linked product is incorrect or has lost its link, contact the person responsible for the catalog.
 
 ![Selecting a menu item in the product editor](../../media/iiko-errors/products.jpg)
 
