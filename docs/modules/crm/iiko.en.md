@@ -57,7 +57,11 @@ Click **Next**. If the check fails, [check credentials and access](iiko-errors.m
 
 ### 2. Venue connections { #terminals }
 
-Under **Order destinations**, select the **iiko organization** and **iiko terminal** for each store or chain. The lists show names; you do not enter identifiers manually.
+Under **Order destinations**, first select the **iiko organization** for each store or chain. The **iiko terminal** field then lists only that organization’s terminals. Select a terminal even if there’s only one.
+
+Changing or clearing the organization clears the terminal in that row only. If a saved terminal is no longer valid, the wizard shows its name or ID below the field. Check the organization and select a terminal again.
+
+When you save, the CRM checks every row with iiko. If it can’t verify a single mapping, none of your changes are saved. Correct the indicated row or [check the connection](iiko-errors.md#connection) and try saving again.
 
 Under **Menus and prices**, select an **External menu** for each organization. If only one menu is available, it is selected automatically. To use the external menu's own prices, leave **Price category** empty. The field shows **Menu prices**. All terminals of one organization within this connection share the same menu and price category. Save the connection and run a [full import](#import-products).
 
