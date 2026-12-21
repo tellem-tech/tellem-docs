@@ -25,6 +25,8 @@ Disabling Telegram or VK stops messages to that channel and hides its switch in 
 2. Click **Check connection**. Settings save immediately.
 3. Reload the page: **AI chats**, marked with a magic wand, appears in the CRM header. **Write with AI** becomes available in mailings.
 
+The CRM does not show a saved key. To replace it, paste a new key into the same field. To delete the key, click **Remove key** and confirm: AI does not work without a key.
+
 Review responses before using them. Chats are deleted after two weeks.
 
 
@@ -50,7 +52,7 @@ If the app has no **Address search** field or shows few suggestions, connect DaD
 
 If **Address search** appears but shows no suggestions, check the key and the remaining request limit in your DaData account.
 
-To turn DaData off, clear **DaData API key**.
+The CRM does not show a saved key. To replace it, paste a new key into the same field. To turn DaData off, click **Remove key** and confirm.
 
 ## Custom { #пользовательские }
 
