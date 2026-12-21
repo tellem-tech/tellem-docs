@@ -22,7 +22,7 @@ Disabling Telegram or VK stops messages to that channel and hides its switch in 
 ## AI { #ai }
 
 1. In **Integrations → AI**, enable **AI integration**, choose a model, and paste an API key from your OpenAI account. Keep the key secret.
-2. Click **Check connection**. Settings save immediately.
+2. Click **Test connection**. Settings save immediately.
 3. Reload the page: **AI chats**, marked with a magic wand, appears in the CRM header. **Write with AI** becomes available in mailings.
 
 The CRM does not show a saved key. To replace it, paste a new key into the same field. To delete the key, click **Remove key** and confirm: AI does not work without a key.
