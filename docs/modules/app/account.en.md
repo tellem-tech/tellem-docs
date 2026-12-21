@@ -110,7 +110,9 @@ A notification channel disabled in either account stays disabled if at least one
 
 ## Addresses and bonus points { #addresses-and-bonus-points }
 
-Open **Profile → Delivery addresses → Add address**. Enter a name, fill in the address, and tap **Save**. You can select the saved address at [checkout](checkout.md).
+Open **Profile → Delivery addresses → Add address**. Enter a label, fill in the address, and tap **Save**. You can select the saved address at [checkout](checkout.md).
+
+If the store has address suggestions, **Address search** is the first field in the address form. Enter at least three characters, such as the city and street, and select a suggestion. It replaces the country, region, city, street, house, and postal code, and keeps the label, entrance, floor, and apartment. If the selected suggestion has no house number and the store requires one, the app asks for it: keep typing in the search or fill in **House**. You can edit every field manually. If there are no suggestions, fill in the address fields below the search.
 
 ??? example "Example: saving a delivery address"
 
@@ -169,4 +171,4 @@ Connect Telegram, VK, and email under **Profile → Notifications → Where to s
 Push notifications report order statuses on your device. See [enabling push and the restrictions on iPhone and iPad](customer-notifications.md#push).
 
 !!! info "For store owners"
-    App name and icon, support contacts, and profile information sections: [store settings](../crm/general-settings.md). Birthday gifts: [promotions](../crm/promo-codes.md#birthday) and [bonus rules](../crm/bonus-system.md). For Telegram sign-in, [connect a bot](../../getting-started/bot-setup.md).
+    App name and icon, support contacts, and profile information sections: [store settings](../crm/general-settings.md). Birthday gifts: [promotions](../crm/promo-codes.md#birthday) and [bonus rules](../crm/bonus-system.md). For Telegram sign-in, [connect a bot](../../getting-started/bot-setup.md). Address suggestions: [Integrations → Addresses](../crm/integrations.md#addresses).

@@ -1,5 +1,5 @@
 ---
-description: "Connect AI, Telegram, VK, iiko, and custom actions on order status changes in Tellem."
+description: "Connect AI, address suggestions, Telegram, VK, iiko, and custom actions on order status changes in Tellem."
 ---
 
 <span id="_1"></span>
@@ -11,6 +11,7 @@ Open **Integrations** and choose the service your store needs.
 | Service | Task |
 |---|---|
 | AI | CRM chat assistant and [drafting a mailing](mass-mailings.md) |
+| Addresses | [Address suggestions](#addresses) for customers in the app |
 | Telegram | [Connect a bot, sign-in, and Mini App](../../getting-started/bot-setup.md) |
 | VK | [Notifications and mailings from your store community](vk.md) |
 | iiko | [Order transfer, tables, and stop lists](iiko.md) |
@@ -36,6 +37,20 @@ Create campaigns and segments yourself in [Mailings](mass-mailings.md).
 Check the location, period, and calculation dates in the answer. Missing history means insufficient data.
 Changes in segment sizes do not show which customers moved between segments. Purchases by a campaign
  audience alone do not prove that the mailing caused them or paid for itself.
+
+## Addresses { #addresses }
+
+With suggestions, customers type the start of a delivery address in their profile or at checkout and select a match from the list. Suggestions cover only addresses in Russia: if [general settings](general-settings.md#general) use another country, there is no search.
+
+If the app has no **Address search** field or shows few suggestions, connect DaData:
+
+1. Get an API key in your [DaData](https://dadata.ru/) account. DaData is an address suggestion service. Keep the key secret.
+2. In **Integrations → Addresses**, paste the key into **DaData API key**. The key saves immediately.
+3. Reopen the app and add an address in the profile: **Address search** is the first field in the address form. [How customers use the search](../app/account.md#addresses-and-bonus-points).
+
+If **Address search** appears but shows no suggestions, check the key and the remaining request limit in your DaData account.
+
+To turn DaData off, clear **DaData API key**.
 
 ## Custom { #пользовательские }
 

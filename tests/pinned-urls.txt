@@ -73,6 +73,7 @@
 /modules/crm/iiko/#qr-
 /modules/crm/iiko/#setup-stop-list
 /modules/crm/integrations/
+/modules/crm/integrations/#addresses
 /modules/crm/inventory/
 /modules/crm/main-page/
 /modules/crm/mass-mailings/
@@ -99,6 +100,7 @@
 /en/modules/crm/general-settings/
 /en/modules/crm/iiko/
 /en/modules/crm/integrations/
+/en/modules/crm/integrations/#addresses
 /en/modules/crm/inventory/
 /en/modules/crm/main-page/
 /en/modules/crm/mass-mailings/

@@ -22,7 +22,7 @@ Choose an available fulfillment method. The app selects the first suitable metho
 
 The following fields depend on the method type:
 
-- **Delivery** — an address: **Select a delivery address** or **Add new address**. If none are saved, the tip says **No saved addresses. Add one in your profile.**
+- **Delivery** — an address: **Select a delivery address** or **Add new address**. If none are saved, the tip says **No saved addresses. Add one in your profile.** If the address form has [Address search](account.md#addresses-and-bonus-points), you can use it to find the new address.
 - **Pickup** — a store location. Tap it to choose another one in **Choose a pickup point**; until a location is selected, the field reads **Choose location**.
 - **CDEK or Yandex Delivery pickup point** — if CDEK delivery is available to several countries, use **Country** before choosing a city. Open **City / locality**, enter at least two letters, and select the suggestion with the correct region. Then find a pickup point by street, name, or code. You do not need a home address. If you change the country, select the city and point again. If you change the city or fulfillment method, select the point again. If loading fails, click **Try again**.
 - **Ozon pickup point** — first select an address, which determines the city, then **Choose a pickup point** with **Search by address or name**. Select the point again if you change the address or method. The recipient's phone number must be registered with Ozon; insurance is already included in the delivery cost.
