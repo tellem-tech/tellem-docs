@@ -1,8 +1,8 @@
 # Tellem documentation guidelines
 
-This public repository contains Tellem user documentation for store owners working in the CRM and customers using the storefront app. It also hosts the platform's legal documents.
-
-Pages live in `docs/`; navigation and redirects are configured in `mkdocs.yml`. The site uses MkDocs with the Material theme. See [README.md](README.md) for local setup and validation commands.
+This public repository holds the Tellem user documentation, for store owners who work in the CRM and for customers who
+use the storefront app, and the platform's legal documents. Pages live in `docs/`; navigation and redirects live in
+`mkdocs.yml` (MkDocs with the Material theme). Setup, commands and publication: [README.md](README.md).
 
 ## Shared rules
 
@@ -47,58 +47,76 @@ Never:
 <!-- tellem-shared:end -->
 
 ### Git overrides
+
+- When asked to commit, commit on `master`.
 - Never add `Co-authored-by` trailer flags to commit commands.
 
 ## Required project skills
 
-Use the repository-local skills before global or plugin copies with the same name. These instructions apply to Claude Code, Codex, and OpenCode.
-
 - Before writing or editing prose, read and apply [stop-slop](.agents/skills/stop-slop/SKILL.md).
-- Before claiming work is complete or ready to commit, read and apply [verification-before-completion](.agents/skills/verification-before-completion/SKILL.md). Choose checks that cover the actual change and report their results and limits.
+- Before claiming that work is complete or ready to commit, read and apply
+  [verification-before-completion](.agents/skills/verification-before-completion/SKILL.md).
 
-Read these files directly if the client does not automatically discover or load them. Claude Code uses the aliases in `.claude/skills`; Codex and OpenCode discover `.agents/skills` directly. Keep one canonical copy in `.agents/skills`.
-
-Treat style advice as editorial guidance. Preserve prerequisites, conditions, warnings, uncertainty, necessary list items, interface labels, and legal meaning. Do not invent a human action to replace an accurate description of system behavior.
+Read the files directly if the client does not load them. `.agents/skills` holds the canonical copies and
+`.claude/skills` their aliases. A new skill needs its license, an alias, a line here and a row in
+[SOURCES.md](.agents/skills/SOURCES.md); `tests/test_agent_environment.py` checks this.
 
 ## Languages
 
 - Keep `README.md` and agent instructions in English.
-- Maintain every user-facing page in Russian and English. Add or update both versions in the same change, preserving the same meaning, steps, conditions, warnings, and cross-links.
-- Russian is the default language: `page.md` is published at the existing root URL. Its English counterpart is `page.en.md`, published under `/en/`. This also applies to `index.md` and legal documents.
-- Use the unsuffixed `.md` filename in internal links in both languages; the localization plugin selects the matching translation. Keep explicit anchor IDs consistent between translations.
-- Translate navigation labels, headings, callout titles, image descriptions, and captions. Use interface labels for the relevant language; do not invent product behavior while translating. Shared screenshots may show the Russian interface; explain this briefly where needed.
+- Maintain every user-facing page in Russian and English. Change both in the same commit, with the same meaning, steps,
+  conditions, warnings and cross-links.
+- Russian is the default language: `page.md` is published at the root URL, its counterpart `page.en.md` under `/en/`.
+  This also applies to `index.md` and legal documents.
+- Use the unsuffixed `.md` filename in internal links in both languages: the localization plugin selects the matching
+  translation. Keep explicit anchor IDs the same in both.
+- Translate navigation labels, headings, callout titles, image descriptions and captions. Use the interface labels of
+  the page's language. Where a shared screenshot shows the Russian interface, say so on the English page.
 
 ## Content and style
 
-- Be concise and specific. Use a formal, neutral, plain tone without jargon, marketing promises, or unnecessary introductions.
-- Each page should help with one user task. Explain its purpose, then give the necessary actions and expected result. Avoid long explanations that make readers lose context.
-- Do not repeat what is clear from the interface, tooltips, or field descriptions. Keep non-obvious conditions, limitations, and warnings that prevent mistakes.
-- Leave out implementation details such as classes, APIs, databases, infrastructure, and developer or support diagnostics. Technical commands belong in repository maintenance instructions.
-- Avoid specialist terms and abbreviations. When a term is necessary, explain it briefly on first use and link to further information.
-- Match interface labels and official product names: Tellem, Telegram, VK, iiko. Use one name consistently for each action or concept.
-- Describe confirmed current behavior. Check uncertain claims against the interface, source code, or an official source; do not present plans or assumptions as available features.
-- Avoid information that quickly becomes outdated: current prices, plans, statistics, temporary statuses, and version lists. Link to the maintained source instead. Clearly label numerical examples as examples.
+- Use a formal, neutral, plain tone without jargon, marketing promises or introductions.
+- Help with one user task per page: its purpose, the necessary actions, the expected result.
+- Do not repeat what the interface, tooltips or field descriptions already say. Keep non-obvious conditions, limitations
+  and warnings that prevent mistakes.
+- Leave out implementation details: classes, APIs, databases, infrastructure, developer and support diagnostics.
+- Avoid specialist terms and abbreviations. When one is necessary, explain it on first use.
+- Match interface labels and official product names: Tellem, Telegram, VK, iiko. Use one name for each action or
+  concept.
+- Describe confirmed current behavior, not plans or assumptions. Check an uncertain claim against the interface, the
+  source code or an official source.
+- Leave out what ages quickly: prices, plans, statistics, temporary statuses, version lists. Link to the maintained
+  source. Label numerical examples as examples.
 
 ## Page structure and cross-links
 
-- Give each fact one home per language. Link to it briefly from other pages instead of duplicating explanations.
-- Connect sections with cross-links to prerequisites, the next step, and related tasks. Place each link where readers need it, preferably pointing to the relevant subsection, and use descriptive link text. Avoid long lists of links unrelated to the current task.
-- For CRM instructions, give the navigation path, such as **Settings → Delivery**, followed by the necessary steps and non-obvious details.
-- Keep customer actions separate from CRM setup. If owner guidance is needed on a customer page, use one linked `!!! info` callout titled “Для владельца” in Russian or “For store owners” in English.
-- Use short paragraphs, lists for steps or enumeration, and tables for comparisons. Shorten repetition or split tasks when a page grows, preserving important conditions and warnings.
-- Add a screenshot or GIF only when it helps readers understand or complete an action. Use demo data and meaningful alternative text.
-- Use relative Markdown paths for internal links. Check links to sections and images as well as pages.
+- Give each fact one home per language and link to it from other pages.
+- Link to prerequisites, the next step and related tasks at the place where the reader needs them, preferably to the
+  exact subsection and with descriptive link text.
+- In CRM instructions give the navigation path first, such as **Settings → Delivery**.
+- Keep customer actions separate from CRM setup. If a customer page needs guidance for the owner, use one linked
+  `!!! info` callout titled “Для владельца” in Russian or “For store owners” in English.
+- Use short paragraphs, lists for steps, tables for comparisons. When a page grows, cut repetition or split tasks, not
+  conditions and warnings.
+- Add a screenshot or GIF only when it helps readers complete an action. Use demo data and meaningful alternative text.
 
 ## Public content
 
-- Never add secrets, tokens, passwords, real personal data, customer exports, internal addresses, logs, or private infrastructure details. Check both text and images before adding them.
-- Keep internal plans, discussions, bug reports, and operational instructions out of user documentation. Explain important limitations through their effect on the user and the available next action.
+- Check images as well as text for real personal data, customer exports, internal addresses and names of private
+  repositories.
+- Keep internal plans, discussions, bug reports and operational instructions out of user documentation. Explain an
+  important limitation through its effect on the user and what the user can do next.
 
 ## Changes and validation
 
-- Read related pages before editing. When a workflow changes, check both languages, the CRM and customer app sections, navigation, cross-links, and images. Preserve unrelated work.
-- Keep published URLs stable. When moving or merging a page, add a redirect under `plugins.redirects.redirect_maps` in `mkdocs.yml` and update internal links. Account for links from CRM help and other entry points.
-- Pinned URLs live in `tests/pinned-urls.txt`; a moved page keeps its pinned URLs through a redirect, and a pinned anchor stays an explicit `{ #id }` in both languages. A redirect cannot keep an anchor: the test fails it, so a page with a pinned anchor moves only after its consumers change. `tests/test_pinned_urls.py` checks every line.
-- Preserve the meaning of legal documents in `docs/legal/`. The current Russian version is `<document>/index.md`; its English translation is `<document>/index.en.md`. Update the revision date and translation when issuing a new revision; previous versions remain in Git history. Keep legacy `/legal/en/` URLs working through redirects.
-- Run `python -m mkdocs build --strict` after changes. Also check changed links, anchors, images, and readability: a successful build does not verify factual accuracy or external website availability.
-- Commit on `master` when asked; a push publishes the site.
+- When a workflow changes, check both languages, the CRM and customer app sections, navigation, cross-links and images.
+- Keep published URLs stable: the apps, the CRM help and other sites link to them. When you move or merge a page, add a
+  redirect under `plugins.redirects.redirect_maps` in `mkdocs.yml`. Legacy `/legal/en/` URLs keep working this way.
+- URLs that the apps, the customer account and the landing site use are pinned in `tests/pinned-urls.txt`, and
+  `tests/test_pinned_urls.py` checks every line. A redirect keeps a page URL but loses the anchor. So a pinned anchor
+  stays an explicit `{ #id }` in both languages, and a page with a pinned anchor moves only after its consumers
+  change.
+- Preserve the meaning of legal documents in `docs/legal/`. A new revision updates the Russian `<document>/index.md`, its
+  translation `<document>/index.en.md` and the revision date; previous versions stay in Git history.
+- Run the checks from the [README](README.md#local-development). A successful build does not prove factual accuracy or
+  that external sites are available.
