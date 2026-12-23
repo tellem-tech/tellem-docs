@@ -18,7 +18,7 @@ Open your store's link in a browser. If the store has connected a Telegram bot, 
 
     Choose fulfillment and payment, apply a promo code, and check order status.
 
-    [Checkout and orders](checkout.md)
+    [Checkout and order statuses](checkout.md)
 
 - :material-account-circle-outline: **Manage your account**
 
@@ -34,7 +34,7 @@ Open your store's link in a browser. If the store has connected a Telegram bot, 
 
 </div>
 
-If you cannot pay, apply a promo code, or enable notifications, open [customer help](../../troubleshooting.md#customers). For questions about a purchase, contact your store through **Profile → Support**, if the store has added its contacts.
+If you cannot pay, apply a promo code, or enable notifications, open [customer help](../../troubleshooting.md#customers). For questions about a purchase, contact your store. After you sign in, its contacts are under **Profile → Support**, if the store has added them.
 
 !!! info "For store owners"
     Store setup and order processing are covered in [CRM](../crm/index.md). Follow the [launch checklist](../crm/getting-started.md) before opening your store.

@@ -8,18 +8,42 @@ description: "Import products and categories into Tellem from CSV and YML: examp
 
 # Catalog import { #catalog-import }
 
-Upload products or categories from a CSV table or a **Yandex Market** export (YML). Excel and JSON are not supported. Test the import with a few rows first.
-
-For a restaurant menu, use [the iiko menu import](iiko.md#import-products).
+Upload products or categories from a CSV table or a **Yandex Market** export (YML).
 
 Where: **Catalog → Import**.
 
-1. Under “Loading data”, choose the file type and upload the file. For CSV, also choose “Product” or “Category” in “Entity type”: one type of record can be imported at a time.
-2. For CSV, under “Import configuration”, match file columns to CRM fields. Skip fields you do not need; common values can be entered once for all rows. Use links for photos.
-3. If rows with the same name in one category should become variants of one product, enable “Combine rows with the same product name” in the product merging section and specify the differences, such as weight, size, or color.
-4. Under “Review before saving”, correct the entries and check photos. The price appears in the product window that opens from the product name. Wait for linked photos to finish loading, then click “Save to catalog”. CRM shows a success message, and the products appear in **Catalog → Products**.
+If iiko is connected, data from a file cannot be saved: [add the menu from iiko](iiko.md#import-products).
 
-The catalog does not change until the last step.
+!!! warning "Import only adds records"
+    Uploading the same file again creates copies of the products and categories. CRM matches by name only the categories named for products in CSV. To update prices or names, [change the products in the catalog](products-and-categories.md#change-or-remove-products).
+
+    Start with a file of a few rows. Delete the test products and categories before you upload the whole catalog.
+
+## Prepare the file { #format }
+
+**CSV table** ([example file](#csv-example)):
+
+- Excel and JSON files are not supported. Save an Excel table as “CSV UTF-8”: with another encoding, Russian letters turn into unreadable characters.
+- The first row must contain headers. The delimiter is a comma, semicolon, tab, or “|”.
+- A product gets its name, price, cost price, article code, description, category, and up to 6 photos by link; a category gets its name and image.
+
+A **YML export** carries over nested categories, article codes, descriptions, photos, weight, and dimensions. A price is required, and the cost price is set equal to it.
+
+**Prices**:
+
+- Enter a number without “руб.” or “₽”: `1 234,50`. Separate the decimal part with a dot or comma and thousands with a space: CRM reads `1,000` and `1.000` as 1, not as one thousand. Ruble prices can have no more than two decimal places.
+- The currency of the file must match the store currency: import does not convert amounts at an exchange rate.
+- CRM skips a row with an empty, negative, or invalid price. Enter `0` for a free product.
+
+## Upload the catalog { #upload }
+
+1. Under “Loading data”, choose the file type and upload the file. For CSV, set “Entity type” to “Product” or “Category”: one import loads one of them.
+2. For CSV, under “Import configuration”, match CRM fields to file columns. Skip the fields you do not need, but choose the price: without it, all products get the price 0.
+3. If rows with the same name in one category are variants of one product, enable “Combine rows with the same product name” and choose the columns that differ, such as weight or size. A “Цвет” (color) column does not work here: [set up the color selector](product-colors.md) after the import.
+4. Under “Review before saving”, correct the entries and check the photos. The price appears in the product window that opens from the product name. The catalog does not change until you save.
+5. When the photos have loaded, click “Save to catalog”. CRM shows a success message, and the products appear in **Catalog → Products**.
+
+If the review step shows a number of errors, some data was not loaded. CRM does not say which rows were skipped: compare the entries with the file, correct it, and upload it again before saving.
 
 ???+ example "Example: importing two products from CSV"
 
@@ -29,11 +53,17 @@ The catalog does not change until the last step.
     [![Importing products from CSV: CSV and Product are selected and catalog-products.csv is uploaded; in the import settings the name, sale price and category take the Name, Price and Category columns; the product window shows the Drinks category and a price of 250.00 for the green tea; saving shows a success message, and the catalog lists the green tea and the ground coffee first.](../../media/crm/crm-catalog-import.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-catalog-import.en.gif)
     </figure>
 
+## After the import { #after-import }
+
+- [Set the stock](inventory.md#by-store): the quantity is 0 in every store. If “Assortment with zero quantity” is on in **Settings → General**, customers see the new products at once, marked “Out of stock”.
+- [Assign a category](products-and-categories.md#categories) to uncategorized products: they are not visible in the catalog, but the app search finds them. Categories named in CSV that did not exist in CRM are created automatically.
+- After a CSV import, [enter the weight](products-and-categories.md#delivery-weight) if a carrier delivers your orders.
+
 ## CSV example { #csv-example }
 
 [Download an example with two products](../../examples/catalog-products.en.csv). The product names and prices are examples for a store using RUB; replace them before uploading your own catalog.
 
-During configuration, map **Name** to the product name, **Price** to the selling price, and **Category** to the category. Skip the remaining fields and leave product merging disabled.
+During configuration, choose the **Name**, **Price**, and **Category** columns as in the screenshot. Leave product merging disabled.
 
 <figure markdown="1">
 
@@ -42,19 +72,4 @@ During configuration, map **Name** to the product name, **Price** to the selling
 <figcaption>Mapping the example file's three columns to CRM fields. The screenshot shows the Russian interface and the Russian CSV example.</figcaption>
 </figure>
 
-Before saving, check the result: **Green tea** priced at 250.00 and **Ground coffee** priced at 490.00 in **Drinks**. After saving, set [stock in the store](inventory.md#by-store).
-
-## Format and limitations { #format }
-
-In CSV, the first row must contain headers. The delimiter is detected automatically: comma, semicolon, tab, or “|”. YML skips configuration and imports nested categories, article codes, photos, weight, and dimensions; cost price is set equal to the price.
-
-Prices retain the fractional precision of the store currency. Negative amounts, excess significant decimal places, and invalid prices appear in the error report; CRM skips those rows. The export currency must match the store currency: import does not convert amounts at an exchange rate.
-
-In CSV, use a dot or comma for the decimal part and spaces to separate thousands. For example, `1 234,50` means 1234 rubles and 50 kopecks when the store currency is RUB. CRM treats a single dot or comma as the decimal separator.
-
-!!! warning "Check prices, categories, and stock"
-    In CSV, skipping the price field during import configuration sets the product price to 0. If you map a price column, enter a numeric value; use `0` for a free product. YML requires a price.
-
-    Without a category, a product goes to the uncategorized category, which buyers cannot see. A category named in CSV is created if it does not exist in CRM.
-
-    Imported products have quantity 0 in every store. Assign [categories](products-and-categories.md#categories) and set [stock](inventory.md#by-store) before offering products to buyers.
+Before saving, check the result: **Green tea** priced at 250.00 and **Ground coffee** priced at 490.00 in **Drinks**.

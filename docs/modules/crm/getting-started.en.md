@@ -1,60 +1,63 @@
 ---
-description: "Launch a Tellem store in order: access, fulfillment and payment, catalog, notifications, and a test order."
+description: "Launch a Tellem store in order: access, store, products, a test order, and preparing to open."
 ---
 
 <span id="-"></span>
 
 # Store launch checklist { #store-launch-checklist }
 
-Set up your store in this order, then place a test order. Create fulfillment and payment methods under **Settings** first, then enable them for the store. Set stock separately for each location.
+Steps 1–4 lead to your first test order with pickup and cash payment. Set up delivery, online payment, and design in step 5.
 
-```mermaid
-flowchart TB
-    A[Access] --> B[Store]
-    B --> C[Catalog]
-    C --> D[Test order]
-```
+## 1. Sign-in and country { #access }
 
-## 1. Access and general settings { #access }
+1. [Sign in to the CRM](../../getting-started/registration.md#signing-in-to-the-crm) and complete the **Welcome configuration** wizard.
+2. Open **Settings → General** and check the country. You cannot change it after creating the first store or order.
 
-1. **Sign in to the CRM** and complete **Welcome configuration**: [connection and first sign-in](../../getting-started/registration.md).
-2. **Settings → General.** Check the country before creating your first store or order; it becomes locked afterwards. [General store settings](general-settings.md).
+## 2. Store { #store }
 
-**Check:** the CRM opens, the wizard is complete, and the country is correct.
+1. Open **Catalog → Stores**, click **Create**, and choose **Single store**.
+2. Enter the name, city, and street.
+3. Turn on the **Pickup** fulfillment method. If no fulfillment method is on, customers cannot place orders.
+4. Save the store. Cash payment on receipt is already on.
 
-## 2. Store, fulfillment, and payment { #store }
+If you have several locations, [create a store chain](stores-and-delivery.md#store-or-chain).
 
-1. **Settings → Delivery.** Choose the required fulfillment methods or connect a carrier: [delivery and pickup setup](delivery.md).
-2. **Settings → Payments.** Choose payment on receipt or add online payment using **New service**. Check it with **Generate a test payment link**; enable it for the store after a successful test payment. [Connecting payments](payment-providers.md).
-3. **Catalog → Stores.** Create a store or store chain and enable fulfillment and payment methods. Without an available fulfillment method, customers cannot place orders. [Store setup](stores-and-delivery.md).
+## 3. Products and stock { #catalog }
 
-**Check:** the required fulfillment and payment methods are enabled for the store; the online payment credentials passed the check, if connected.
-
-## 3. Catalog and notifications { #catalog }
-
-1. **Catalog → Categories and Products**, or **Import**. [Add the catalog manually](products-and-categories.md) or [import a file](catalog-import.md).
-2. **Catalog → Inventory.** Set quantities at each location; customers see products with no stock as **Out of stock**. [Managing stock](inventory.md).
-3. **Catalog → Design.** Set up [the home screen and app colors](main-page.md).
-4. **Settings → Notifications.** Add new-order recipients and select their stores; without a selected store, notifications will not arrive. Employees need an app account to appear in **Clients**. [Employee notifications](crm-notifications.md).
-5. **Integrations, optional.** Connect a [Telegram bot](../../getting-started/bot-setup.md), [VK community](vk.md), or [iiko](iiko.md) if you plan to use them.
-
-**Check:** the app shows the intended categories and products; an available product can be added to the cart.
+1. [Add a category and products](products-and-categories.md) or [import your catalog from a file](catalog-import.md). One product is enough for the test order.
+2. In **Catalog → Inventory**, [set the quantity](inventory.md) at each location. Customers cannot order a product that is out of stock.
 
 ## 4. Test order { #test-order }
 
-1. In the CRM user menu, open **Go to app**. Place an order with payment on receipt.
-2. In the CRM, open **Orders**, find the **New** order, open it, and click **Accept order** in the **Order details** panel.
-3. Check that the employee received a notification. For the next actions, see [order processing](orders.md).
-4. If you accept online payments, also complete the [real-order payment check](payment-providers.md#testing): the test link does not check order status updates.
+1. In the CRM user menu, choose **Go to app** and [sign in as a customer](../app/account.md#sign-in-and-registration).
+2. In the CRM, open **Settings → Notifications** and [add your account as a recipient](crm-notifications.md#seller-recipients) of the **New order** event. Select locations: without them, messages do not arrive.
+3. In the app, add a product to the cart and place an order with pickup and cash payment.
+4. Check that the order notification has arrived.
+5. In the CRM, open **Orders** and click the order with the **New** status. Compare the contents and total, click **Accept order**, and confirm.
+
+For the next actions, see [Orders](orders.md).
 
 ???+ example "Example: a test order from checkout to acceptance"
 
-    Example with demo data. The recording shows the Russian interface. The chain has several open warehouses, so an accepted order waits for distribution in “Pending processing”.
+    Example with demo data. The recording shows the Russian interface. The chain has several stores, so an accepted order waits for distribution in “Pending processing”.
 
     <figure markdown="span">
     [![A test order: in the app a cappuccino goes to the cart and is ordered for pickup with cash on receipt; in the CRM the New order is found under Orders, opens in the Order details panel and is accepted with Accept order; in the app, My orders shows the order as Pending processing.](../../media/crm/launch-test-order.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/launch-test-order.en.gif)
     </figure>
 
-**Check:** the order appears in the CRM, the employee receives a notification, and the contents and total match checkout in the app.
+If the app shows **Ordering is unavailable**, check that **Pickup** is on in the store and that a chain has the **Opened** status. Find other cases in [Help](../../troubleshooting.md#store-owners).
 
-If the app shows **Ordering is unavailable**, return to [store settings](#store) and check fulfillment methods. Find other cases in [Help](../../troubleshooting.md#store-owners). For a launch offer, [create your first promo code](first-promo-code.md).
+## 5. Before opening { #before-launch }
+
+Be sure to check:
+
+- **Fulfillment.** [Set up delivery](delivery.md) if you deliver orders, and turn it on in the store.
+- **Online payment.** [Connect a payment service](payment-providers.md) and turn it on in the store after a successful test payment. Then run the [real-order check](payment-providers.md#testing): the test link does not check order status updates.
+- **Opening hours.** Set up [scheduled ordering](stores-and-delivery.md#order-hours); otherwise orders are accepted around the clock.
+- **Contact with the store.** Add a [support contact](general-settings.md#support) so customers can ask questions.
+
+Optional:
+
+- set up [the home page and app colors](main-page.md);
+- connect a [Telegram bot](../../getting-started/bot-setup.md), a [VK community](vk.md), or [iiko](iiko.md);
+- create your [first promo code](first-promo-code.md).

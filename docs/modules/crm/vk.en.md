@@ -6,7 +6,7 @@ description: "Connect a VK community to Tellem: access key, messaging permission
 
 # VK: connect a community { #vk }
 
-Your store's community sends order status messages and marketing mailings to customers in their VK private messages.
+Your store's community sends order status messages and mailings to customers in their VK private messages.
 
 Open **Integrations → VK** as the CRM owner or a full administrator. The screenshots below show the Russian interface.
 
@@ -16,23 +16,21 @@ Open **Integrations → VK** as the CRM owner or a full administrator. The scree
 
 ## 1. Prepare the community { #prepare-community }
 
-Open VK in a browser, signed in as an administrator of your store's community.
+If you do not have a community, create one first. Then open VK in a browser, signed in as a community administrator.
 
 1. In the community, select **Manage → Messages**.
 2. Enable **Community messages** and save the change.
-3. Go to **Manage → Advanced → API usage → Access tokens**.
+3. Go to **Manage → Advanced → API usage → Access keys**. The location of **API usage** in the VK menu may differ.
 
-![API settings: the Access tokens tab and Create token button](../../media/vk-setup/vk-access-keys.png)
+    ![API settings: the Access keys tab and Create key button](../../media/vk-setup/vk-access-keys.png)
 
-4. Click **Create token**. Select only **Allow the application to access community messages**, then click **Create**. Complete any confirmation requested by VK.
+4. Click **Create key**. Select only **Allow the application to access community messages**, then click **Create**. Complete any confirmation requested by VK.
 
-![Creating a token with only community message access selected](../../media/vk-setup/vk-key-permissions.png)
+    ![Creating a key with only community message access selected](../../media/vk-setup/vk-key-permissions.png)
 
-5. Return to the token list, click **Show**, and copy the entire new token.
+5. Return to the key list, click **Show**, and copy the entire new key.
 
-If you do not have a community, create one first. The location of **API usage** in VK's management menu may differ.
-
-!!! warning "Keep the token secret"
+!!! warning "Keep the key secret"
     Paste it only into CRM. Do not send it to customers or publish it in screenshots.
 
 <span id="2-connect-it-in-crm"></span>
@@ -41,16 +39,18 @@ If you do not have a community, create one first. The location of **API usage** 
 
 ## 2. Connect it in CRM { #connect-crm }
 
-1. Open **Integrations → VK**.
-2. Enable the switch beside **VK community** to show the connection fields.
-3. Paste the token into **Community access token**, then leave the field.
-4. Wait for **Connected: …** and check the community name.
+1. In **Integrations → VK**, enable the switch beside **VK community**.
+2. Paste the key into **Community access key** and leave the field. Settings save by themselves; there is no **Save** button.
+3. Wait for **Connected: …** and check the community name.
 
-Settings save automatically; there is no separate **Save** button. CRM identifies the community from the token, so you do not need to enter its ID. **Check connection** repeats the check. It does not send messages to customers.
+**Check connection** repeats the check and does not send messages to customers.
+
+!!! warning "Do not change the community unless you need to"
+    If you paste a key from another community, VK messages stop for all customers until each of them allows messages again. A new key from the same community keeps their permissions.
 
 ![The VK community connection screen in CRM](../../media/vk-setup/crm-connection.png)
 
-VK ID sign-in and the community token are configured separately: the token is used for messages.
+The key is used only for messages. VK ID sign-in is configured separately.
 
 <span id="3-enable-customer-notifications"></span>
 
@@ -58,13 +58,11 @@ VK ID sign-in and the community token are configured separately: the token is us
 
 ## 3. Enable customer notifications { #customer-notifications }
 
-The token lets the store send messages, but each customer must separately allow messages from the community. After signing in with VK ID or linking VK, the application offers **VK notifications**. The customer confirms permission in that window.
+The key lets the store send messages, but each customer must allow messages from the community themselves. After signing in with VK ID or linking VK, the application offers **VK notifications**, and the customer gives permission in that window. Share the [connection guide with screenshots](../app/customer-notifications.md#vk). Customers do not need to follow the community's news.
 
-Share the [connection guide with screenshots](../app/customer-notifications.md#vk). Customers do not need to follow the community's news to receive order notifications.
+To receive [mailings](mass-mailings.md) too, a customer must have the **Mailings** switch enabled.
 
-Customers choose their [notification channels in their profile](../app/customer-notifications.md). Marketing mailings also require **Mailings** to be enabled; see [Send a mailing](mass-mailings.md).
-
-For staff, select VK under [**Settings → Notifications → Staff**](crm-notifications.md#seller-recipients). The staff member must also link their VK account and allow community messages. VK supports every event available in notification settings.
+Staff can also receive messages in VK: [choose this channel in notifications](crm-notifications.md#seller-recipients).
 
 <span id="if-the-connection-fails"></span>
 
@@ -72,10 +70,9 @@ For staff, select VK under [**Settings → Notifications → Staff**](crm-notifi
 
 ## If the connection fails { #connection-errors }
 
+If CRM does not accept the key, it shows the reason. A new key from the same community with the **Community messages** permission usually helps.
+
 | What you see | What to do |
 |---|---|
-| The token is invalid or revoked | Create a new community token and replace it in CRM |
-| The token does not have the required access | Create a token with the Community messages permission |
-| Settings could not be checked or saved | Try the check again later and wait for Connected |
-| The customer does not see the prompt | Check the CRM connection and whether VK is linked to their store account; the prompt appears after linking or signing in again |
+| The customer does not see the prompt | Check the connection in CRM and whether VK is linked to their store account; the prompt appears after linking or signing in again |
 | The customer receives no messages | Check message permission in VK and whether VK notifications are enabled in the app profile; for mailings, also check that the customer has not opted out |

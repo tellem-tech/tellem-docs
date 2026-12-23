@@ -4,7 +4,7 @@ description: "Choose a marketing task in Tellem: promotions, promo codes, free d
 
 # Marketing { #marketing }
 
-Choose a task and open its guide. Set discount and messaging conditions before announcing an offer to customers.
+Choose a task and open its guide. Set up the offer in CRM first, then announce it to customers.
 
 <div class="grid cards" markdown="1">
 
@@ -34,9 +34,9 @@ Choose a task and open its guide. Set discount and messaging conditions before a
 
 - :material-link-variant: **Customer sources**
 
-    Create separate links for ads and partners and compare purchases by mark.
+    Create separate links for ads and partners and compare purchases by tag.
 
-    [Create a mark and link](utm-marks.md)
+    [Create a tag and link](utm-marks.md)
 
 - :material-chart-line: **Results**
 
@@ -46,4 +46,4 @@ Choose a task and open its guide. Set discount and messaging conditions before a
 
 </div>
 
-Before launch, check [how discounts combine](promo-codes.md#combining-discounts). For messages, consider [available channels and advertising consent](mass-mailings.md#recipients). See [campaign audiences](mass-mailings.md#recipients) for standard RFM groups and saved segments.
+Before launch, check [how discounts combine](promo-codes.md#combining-discounts) and [whom you can message](mass-mailings.md#recipients): advertising requires separate consent.

@@ -8,7 +8,7 @@ description: "Configure Tellem general settings, support contacts, profile secti
 
 # General settings, support, and PWA { #general-settings }
 
-Configure catalog behavior, customer messages, and support contacts. Most changes on the **General** and **PWA** screens save immediately.
+Most changes on the **General** and **PWA** screens save immediately.
 
 <span id="_1"></span>
 
@@ -16,19 +16,25 @@ Configure catalog behavior, customer messages, and support contacts. Most change
 
 Open **Settings → General**.
 
-- Choose the country before creating stores or orders: you cannot change it afterward.
-- Choose catalog sorting. With **Automatically create assortment** enabled, a new product appears in every store with zero quantity. Configure sold-out product visibility using the [inventory guide](inventory.md).
-- Enable **Product reservation** to hold products in carts. Set the customer's inactivity timeout after which the cart is cleared. **Reserve products instead of purchasing** lets customers reserve without paying for an order.
-- Enable age confirmation when opening the app if needed.
-- Enable **Multilingual editor** to enter names and descriptions in the app's languages. With it disabled, customers see the same text.
+!!! warning "Check the country before you start"
+    You cannot change it after creating the first store or order.
+
+| Setting | What changes |
+| --- | --- |
+| **Automatically create assortment** | A new product immediately appears in every store with zero quantity. |
+| **Assortment with zero quantity** | Whether customers see sold-out products. See the [inventory guide](inventory.md#remove-a-product-from-sale) for details. |
+| **Product reservation** | A product in the cart is held for the customer. If they are inactive for longer than the set time, the reservation is released and the quantity in the cart becomes zero. |
+| **Reserve items instead of buying** | Customers place orders without paying: the choice of payment method disappears for all orders, and the button is called **Reserve**. |
+| **Adult warning** | Customers confirm their age when opening the app. |
+| **Multi-language editor** | You can enter names and descriptions in each app language. Without it, all customers see the same text. If you turn it off and then edit a text, its translations are deleted. |
 
 <span id="store-customer-notice"></span>
 
 <span id="_2"></span>
 
-### Store customer notice { #customer-notice }
+### Store alert { #customer-notice }
 
-Create a message, such as an order delay notice, select a chain, and enable **Active** in the table or notice editor. A chain has one active notice: enabling another disables the others. Only signed-in customers of that chain see it on the app's home screen, below the **Catalog** and **Favorites** buttons.
+Create a message, such as an order delay notice, select a chain, and turn on **Active**. Only signed-in customers of that chain see it on the app's home page. A chain has one active alert: a new one turns off the previous one.
 
 ??? example "Example: an order preparation time notice"
 
@@ -46,17 +52,21 @@ Create a message, such as an order delay notice, select a chain, and enable **Ac
 
 <span id="_3"></span>
 
-### Additional information in the customer profile { #profile-sections }
+### Additional information for users { #profile-sections }
 
-Add a section with a name and content, such as store rules. Enable **Public section** to show it to guests too; otherwise only signed-in customers see it.
+Add a section with a name and content, such as store rules. It appears in the profile of signed-in customers. To show it to guests as well, turn on **Public section**.
 
 <span id="_4"></span>
 
 ## Support { #support }
 
-Open **Settings → Support → Add contact**. In **Customer**, select the staff member's account and enter a display name and description. They must sign in to the app first; each account can be added once.
+Add an employee customers can write to:
 
-Customers see the contact in their profile and orders: the name, description, and available Telegram and email icons. The contact's phone number is hidden from customers. Until contacts are added, the app hides **Support**.
+1. Ask the employee to sign in to the app so that they have an account.
+2. Open **Settings → Support** and click **Add contact**.
+3. In **Customer**, select their account and enter a display name and description.
+
+In their profile and orders, customers see the name, the description, and Telegram and email icons if the employee has them. The phone number is not shown. Until you add a contact, the app has no **Support** item.
 
 ???+ example "Example: a support contact"
 
@@ -66,15 +76,15 @@ Customers see the contact in their profile and orders: the name, description, an
     [![Adding a support contact: in Settings, Support the staff member's account is chosen in Customer, the display name and description are entered and saved; in the app, the Support row in Profile opens the contact card.](../../media/crm/crm-support-contact.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-support-contact.en.gif)
     </figure>
 
-Contacts with Telegram also receive iiko order error messages. Configure [CRM notification recipients](crm-notifications.md#seller-recipients) separately.
+A support contact receives no service messages. Add the people who should get new orders and iiko errors to the [notification recipients](crm-notifications.md#seller-recipients).
 
 <span id="pwa_1"></span>
 
 ## PWA { #pwa-settings }
 
-A PWA is an app customers [install from their browser](../app/account.md). Under **Settings → PWA**, set:
+A PWA is an app customers [install from their browser](../app/account.md#installation). Under **Settings → PWA**, set:
 
-- **App name**, up to 64 characters. If empty, the store's subdomain name is used, with Tellem as the fallback.
-- **Icon**, a PNG up to 2 MB. Use a square image of at least 512×512 pixels.
+- **App name**: up to 64 characters. If empty, the store address without `.tellem.store` is used.
+- **Icon**: a square PNG of at least 512×512 pixels, up to 2 MB.
 
 Names and icons on devices where the app is already installed take time to update.

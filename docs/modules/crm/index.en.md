@@ -4,7 +4,7 @@ description: "Launch a store, manage orders and customers, and set up the catalo
 
 # CRM { #crm }
 
-Owners and employees use the CRM to set up the store and process orders. On your first visit, start with [connection and first sign-in](../../getting-started/registration.md), then follow the [store launch checklist](getting-started.md).
+Owners and employees use the CRM to set up the store and process orders. On your first visit, start with [sign-up and sign-in](../../getting-started/registration.md), then follow the [store launch checklist](getting-started.md).
 
 <div class="grid cards" markdown="1">
 
@@ -36,7 +36,7 @@ Owners and employees use the CRM to set up the store and process orders. On your
 
     Sales, repeat purchases, and customer sources.
 
-    [Dashboard and analytics](analytics.md)
+    [Home and analytics](analytics.md)
 
 - :material-tune-variant: **Change settings**
 

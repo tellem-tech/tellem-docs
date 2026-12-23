@@ -6,49 +6,44 @@ description: "Review sales, repeat purchases, RFM groups, cohorts, customer sour
 
 # Home and analytics { #home-and-analytics }
 
-Use Home and Analytics to review sales, repeat purchases, and customers. Home and Overview show the same metrics when their filters match.
+Home gathers the main metrics for a period; detailed reports are in the Analytics menu.
 
-Where: **Home** and **Analytics**.
+| What to find out | Where | Filters |
+| --- | --- | --- |
+| Main metrics | [Home](#home) | Period, points |
+| Sales by location, day, and time; registrations | [Analytics → Overview](#overview) | Period, points, city, order type |
+| Who buys often and who has stopped | [Analytics → Customers](#rfm) | Points |
+| Customers matching your own conditions | [Analytics → Segments](#audience-segments) | Location |
+| When customers buy again | [Analytics → Repeat orders](#repeat-orders) | Period, points, city, order type, platform |
+| Where customers came from | [Analytics → Sources](#tags) | Tag group, period |
+| Warehouse stock | [Reports](#reports) | None |
 
-<span id="_2"></span>
-
-## Filters and calculations { #filters-and-calculations }
-
-Select the period, locations, city, order type, and platform. For another period, choose “Custom dates” and enter “From” and “To”. Filters are saved in the link.
-
-A single location is selected automatically. With several locations, an empty selection means the whole chain.
-
-Purchase metrics include only completed orders, using the order date in the CRM time zone. Revenue includes delivery and payment fees, with redeemed points deducted. Cancellations, returns, and payment failures do not count as purchases. Editing an old order changes the metrics for its original period.
-
-A new customer placed their first completed order across the chain in the selected period. A location or platform filter does not change that first purchase date. For a small audience, some shares and percentage changes are hidden; absolute values appear instead. “—” means a metric or comparison cannot be calculated.
+If you have several locations, all of them are selected under “Points” at first: a report covers the whole chain. A filter with nothing to choose from is hidden: for example, “Points” for a store with one location.
 
 <span id="_3"></span>
 
 ## Home { #home }
 
-Use the information button to read metric formulas. Changes are compared with the preceding period of the same length. “View guests” on a card opens the corresponding customer list.
+- The information button on a card shows how the metric is calculated.
+- Changes are compared with the preceding period of the same length.
+- **“View customers”** on the new customers card opens their list.
+- **“Time to order”** shows how many customers are due for a reminder about their next purchase. Click the number to open the list. [Repeat orders](#repeat-orders) explains how CRM selects them.
 
-??? example "Example: Home metrics"
+<span id="_5"></span>
 
-    Example with demo data. The image shows the Russian interface.
+## Overview { #overview }
 
-    <figure markdown="span">
-    [![Metric cards on Home; the new customers card with its change arrow and the button that opens the guest list is highlighted.](../../media/crm/crm-dashboard.en.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-dashboard.en.png)
-    </figure>
+In **Analytics → Overview**, compare locations and review sales breakdowns and registrations.
 
-Inactive guests have no completed orders in the 90 days ending at the selected period's end, or at the current moment if earlier. Without filters, the chain-wide base includes guests who have never purchased. With a location selected, including the only location selected automatically, or a city, order type, or platform filter, it includes all-time buyers in that selection.
+- **“Inactive customer share”**: those who had not bought for 90 days by the end of the period. Without filters, the share is taken from all registered customers. With a filter, or if the store has one location, it is taken only from those who already placed an order matching the filter.
+- **“Registrations”** include customers without purchases, but the order type filter keeps only buyers with such orders. **“First known attribution”** shows which [tag](utm-marks.md) brought the customer; “Unknown” means there is no tag.
+- **“Download CSV”** exports data with the current filters. The customer list exports in full, not only the open page.
 
-## Sales by day and time { #sales-by-time }
+### Sales by day and time { #sales-by-time }
 
-In **Analytics → Overview**, choose a period and locations. Above the revenue total, select:
+Above the revenue, select a breakdown: **“Over time”**, **“By weekday”**, or **“By time of day”** (before 11:00, from 11:00 to 16:00, and after 16:00).
 
-- **Over time**: totals by date, week or month, depending on the length of the period.
-- **By weekday**: totals for Mondays, Tuesdays and the other weekdays within the selected period.
-- **By time of day**: **Start of day [00:00,11:00)**, **Middle of day [11:00,16:00)** and **End of day [16:00,24:00)** in the CRM time zone.
-
-Each breakdown shows revenue and the number of completed orders. These are period totals: a partial week can give some weekdays more occurrences than others. Use the purchase distribution to plan promotions; the chart does not measure the effect of mailing send times.
-
-The card’s **Download CSV** button exports the selected breakdown with the current filters. The new and returning customers chart and the Home sales chart keep their date grouping.
+The chart shows totals for the period, not averages. To compare weekdays, choose a period of full weeks; otherwise it contains more of some weekdays than others.
 
 ??? example "Example: revenue breakdowns and CSV"
 
@@ -60,37 +55,39 @@ The card’s **Download CSV** button exports the selected breakdown with the cur
 
 ## Customers and RFM { #rfm }
 
-In **Analytics → Customers**, buyers are grouped by how recently they purchased, how often they buy, and how much they spend. This grouping method is called RFM. Select a segment to view its customers, then open a guest's record. “All customers” beside the matrix also includes guests without purchases in the chain-wide view.
+**Analytics → Customers** divides buyers into segments by how recently, how often, and for how much they bought. This grouping is called RFM. It covers purchases for all time, so there is no period filter here.
 
-???+ example "Example: from the RFM matrix to a customer's orders"
+1. Under **“Customer segments”**, click a segment to see its customers.
+2. In the customer's row, click **“Open customer”** to view their [record](clients.md#customer-record).
 
-    Example with demo data. The recording shows the Russian interface.
+Customers without completed orders belong to no segment. Look for them under [Customers](clients.md).
 
-    <figure markdown="span">
-    [![Analytics, Customers: the RFM matrix, the champions segment, the segment's customer list, opening a guest, the customer portrait window and its Orders tab.](../../media/crm/crm-rfm-drilldown.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-rfm-drilldown.en.gif)
-    </figure>
-
-The matrix calculates RFM over the entire history of the selected locations: a customer's purchases are combined, and each customer counts once. Mailings and saved segments use a separate all-time calculation for each location, updated separately, including after saving **Settings → RFM analytics**. The groups can therefore differ. Guests without completed orders receive no RFM segment.
+!!! info "Why a mailing shows a different number of customers"
+    This report adds up a customer's purchases across all selected locations. [Mailings](mass-mailings.md) and [saved segments](segments.md) treat each location separately and update the calculation once a day. To compare the numbers, leave only one location in the filter.
 
 ### Audience segments { #audience-segments }
 
-To select customers using your own conditions and estimate whether you can contact them, open **Analytics → Segments**. See [Segments](segments.md) for steps and limitations.
+To select customers by your own conditions and see how many you can contact, open **Analytics → Segments**. [Segments](segments.md) describes the steps.
 
 ## Repeat orders { #repeat-orders }
 
-In **Analytics → Repeat orders**, select one location and a period.
+In **Analytics → Repeat orders**, select a period and leave only one location in the filter: the reminder day is not shown for several locations.
 
-- **Repeat purchase funnel** shows how many customers placed their first order during the period and how many reached each later step by the end of the period. Click a count to open the customer list. Customers who first bought near the end of the period had less time to order again.
-- **When customers buy again** shows the median gap between orders and the suggested reminder day for each step. Half the gaps are at or below the median and half are at or above it.
-- **Who to remind** compares the time since the last purchase with the typical gap at that location. With the default settings, **“Due”** means the gap has reached the typical interval, and **“Asleep”** means it has reached twice that interval. When there is too little data to calculate a status, CRM lists those customers separately.
+- **“Repeat purchase funnel”**: how many customers first bought at the location during the period and how many of them placed a second, third, and later orders. Click a number to open the list. Customers who first bought near the end of the period had less time to return.
+- **“When customers buy again”**: the usual time to the next order and the suggested reminder day.
+- **“Who to remind”**: customers by time since their last order. **“Due”** means that the usual interval for this location has passed; **“Asleep”** means that two such intervals have passed. Customers with one order are included. If there is too little data for a calculation, customers are shown separately.
 
-If fewer than 50 customers in the funnel reached their second order, CRM shows counts and hides percentages, intervals, and the suggested reminder day. Choose an offer and an audience in the [repeat-purchase guides](repeat-purchases/index.md).
+The interval is based on customers of the location with a similar number of orders, not on the customer's own purchases. You can change the thresholds and the reminder day in **Settings → RFM analytics**, under **“Repeat order rhythm”**.
+
+If fewer than 50 customers placed a second order, CRM shows only customer counts and hides shares, intervals, and the reminder day.
+
+The [repeat-purchase guides](repeat-purchases/index.md) show what to offer customers from this report.
 
 <span id="_4"></span>
 
-## Cohorts { #cohorts }
+### Cohorts { #cohorts }
 
-In **Analytics → Repeat orders**, under “Cohort analysis”, compare repeat purchases by customers who first bought in the same month. This group is called a cohort.
+**“Cohort analysis”** on the same screen shows how many customers return one, two, or more months after their first purchase. A cohort is customers who first bought in the same month.
 
 ??? example "Example: cohort table"
 
@@ -100,24 +97,14 @@ In **Analytics → Repeat orders**, under “Cohort analysis”, compare repeat 
     [![Cohort retention table: the May 2026 row is highlighted — 10 customers, 100% in M+0 and 60% (6 of 10) in M+1.](../../media/crm/crm-cohorts.en.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-cohorts.en.png)
     </figure>
 
-- Each row is the month of the first completed purchase; “Customers” shows the group size.
-- “M+0” is 100%. Later months show the share of returning customers and “N of M”. Each customer counts once per month; future months show “—”.
-- “Cohort year” selects the first purchase year. Repeat purchases also count in the following year. Completed orders from all stores count by their completion date.
+- “M+0” is the month of the first purchase and is always 100%. Later months show the share of customers who bought again.
+- Only points, city, and **“Cohort year”**, meaning the year of the first purchase, affect the table. The period, order type, and platform do not change it.
+- The month depends on the date the order was completed, not placed.
 - Cohorts cannot be selected for mailings.
-
-<span id="_5"></span>
-
-## Overview { #overview }
-
-In **Analytics → Overview**, you can view sales metrics, location comparisons, detailed breakdowns, and registrations. Under **Order diagnostics**, **Failed payments** shows the share of orders with a payment error among all orders in the selected period.
-
-“Registrations” includes guests who registered during the period, including those without purchases. Order type and platform filters keep guests with matching purchases. Without tags, “First known attribution”, meaning the first known customer source, shows “Unknown”; it is not inferred from the order platform.
-
-Without purchases, charts are hidden, but registrations and inactivity remain available. CSV exports use the current filters; the guest list exports in full, including other pages. See [Customers](clients.md) for working with a customer record.
 
 <span id="_6"></span>
 
-## Tags { #tags }
+## Sources { #tags }
 
 In **Analytics → Sources**, compare [first and repeat purchases by tag](utm-marks.md#effectiveness). The charts below show [invitation link assignments](utm-marks.md#tag-links), including existing customers.
 
@@ -125,4 +112,14 @@ In **Analytics → Sources**, compare [first and repeat purchases by tag](utm-ma
 
 ## Reports { #reports }
 
-Open **Reports → Stock reports**, choose “Warehouse stock”, and click “Download”. Excel buttons on the orders, customers, products, and inventory screens export their tables.
+Open **Reports → Amount reports**, select «Остатки на складах» (Warehouse stock; the report name is always in Russian), and click “Download”. The Excel button on the orders, customers, products, and inventory screens exports their tables.
+
+<span id="_2"></span>
+
+## How metrics are calculated { #filters-and-calculations }
+
+- A purchase is a completed order. Cancellations, returns, and orders with a payment error do not count.
+- An order belongs to the day it was placed, in the CRM time zone. Correcting an old order changes the metrics of that period.
+- Revenue includes delivery and payment fees. Redeemed points are deducted.
+- A new customer placed their first completed order across the whole chain in the selected period. Someone who bought at another location earlier does not count as new.
+- When there are few customers, numbers appear instead of percentages. “—” means that the metric cannot be calculated.

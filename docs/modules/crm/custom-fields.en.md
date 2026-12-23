@@ -28,10 +28,12 @@ Configure first name, last name, phone, and email for each method under **Go to 
 
 ## Additional order fields { #additional-order-fields }
 
-1. Click **Create** and choose what the field applies to: **Fulfillment method** for the whole order, or **Product variant** for selected products. For the first option, you must select a fulfillment method.
+1. Click **Create** and choose what the field applies to: **Delivery type** for the whole order, or **Product variant** for selected products. For the first option, you must select a fulfillment method.
 2. Choose the field type: text, number, checkbox, date and time, or a drop-down list of values. For a drop-down list, add at least two values.
-3. Set a unique name using Latin letters and digits, the **Display name** customers see, and a display order greater than zero. Leave the integration key empty unless a connected integration needs it. Do not change the unique name after connecting an integration.
+3. Enter **Unique name** using Latin letters and digits, such as `intercom`, **Display name**, which customers see, and **Display order** greater than zero.
 4. Click **OK** and check the field on the [checkout screen](../app/checkout.md).
+
+If a connected integration uses the field, do not change its unique name. Otherwise, leave **Integration key** empty.
 
 ???+ example "Example: an intercom field for courier delivery"
 
@@ -42,4 +44,6 @@ Configure first name, last name, phone, and email for each method under **Go to 
     </figure>
 
 !!! warning "Confidential data"
-    This option applies only to **Product variant** fields. After order completion, cancellation, return, or payment failure, CRM replaces their values with **DELETED**. Account for this if you will need the details after processing the order.
+    The **Confidential data** checkbox applies only to **Product variant** fields. After order completion, cancellation, return, or payment failure, CRM permanently replaces their values with **DELETED**: use the data before that.
+
+    Values of **Delivery type** fields stay in the order even with this checkbox.

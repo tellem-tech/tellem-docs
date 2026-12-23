@@ -17,9 +17,9 @@ Where: **Catalog → Inventory**.
 
 ## Change stock in a store { #by-store }
 
-1. Open “By stores” and select a store. Filter by product if needed.
-2. Change “Quantity” or “On sale” in the row. Changes are saved immediately.
-3. For several rows, use the quantity action under “Actions”: set a value, add a number, or multiply the quantity. Check the selected rows before applying.
+1. On the **By stores** tab, select a store and, if needed, a product.
+2. Change **Quantity** or **On sale** in the row. Changes are saved immediately.
+3. To change several rows, select them and click **Actions → Change amount**: you can set a value, add a number, or multiply the quantity. Check the selected rows before applying.
 
 ???+ example "Example: cappuccino stock in a store"
 
@@ -29,9 +29,12 @@ Where: **Catalog → Inventory**.
     [![Store stock: choosing the store and product, changing a quantity from 0 to 25, turning on sale, then adding 10 to two rows with the quantity action, which leaves 35 and 110.](../../media/crm/crm-inventory-by-store.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-inventory-by-store.en.gif)
     </figure>
 
-If a product is missing, click “Add”: the new row has quantity 0. The same stock entries are available under “Assortment” in the product record.
+If a product is not in the list, click **Add** and select it: a row with quantity 0 appears. You need this:
 
-New products appear with quantity 0 in all stores when automatic assortment creation is enabled; this always happens after [import](catalog-import.md). A store created after the products has no stock entries yet: add them. The “Assortment with zero quantity” setting in **Settings → General** determines whether buyers see sold-out products marked “Out of stock” or do not see them in the catalog.
+- in a store created after the products;
+- for new products, if **Automatically create assortment** is off in **Settings → General**. After an [import](catalog-import.md), the rows always appear.
+
+You can also change the same stock in the product details, on the **Assortment** tab.
 
 <span id="by-store-chain"></span>
 
@@ -39,9 +42,14 @@ New products appear with quantity 0 in all stores when automatic assortment crea
 
 ## Check chain availability { #check-chain-availability }
 
-Under “By retail chains”, review available stock and export the table to Excel. Change quantities under “By stores”.
+The **By retail chains** tab shows how much of a product is available to customers. Change quantities on the **By stores** tab. Both tables can be exported to Excel.
 
-A chain counts stock from open stores with “On sale” enabled, subtracts products in “New” and “Pending processing” orders, and also subtracts carts when reservation is enabled. Items on the iiko stop list are unavailable. A store's stock can therefore exceed the quantity available to the buyer.
+Customers may have less available than the store holds. CRM does not count as available:
+
+- products in “New” and “Pending processing” orders;
+- products in carts, if reservation is on;
+- products in closed stores and with **On sale** off;
+- items on the iiko stop list.
 
 <span id="removing-a-product-from-sale"></span>
 
@@ -49,15 +57,16 @@ A chain counts stock from open stores with “On sale” enabled, subtracts prod
 
 ## Remove a product from sale { #remove-a-product-from-sale }
 
-| Action | Where | How to restore |
-| --- | --- | --- |
-| Disable “On sale” or set quantity 0 | “By stores”, in every store in the chain | Enable sales or set a quantity |
-| Archive the product | **Catalog → Products → Actions → Archive** | **Catalog → Archive → Publish** |
-| Disable “Show in catalog” for a variant | Product record → “Main” → variants | Enable it and save the record |
+| Action | Where | What customers see | How to restore |
+| --- | --- | --- | --- |
+| Turn off **On sale** or set quantity 0 | **By stores**, in every store of the chain | The “Out of stock” label | Turn sales on or set a quantity |
+| Archive the product | **Catalog → Products → Actions → Archive** | The product is not in the catalog | **Catalog → Archive → Publish** |
+| Turn off **Show in catalog** for a variant | Product details → **Main → Product's variants** | The variant is not in catalog lists but can be selected inside the product card, as in the [color example](product-colors.md) | Turn it on and save the product |
 
-For [iiko products](iiko.md#import-products), manual archiving and restoration are unavailable; the menu import manages their state.
+The “Out of stock” label appears when no store of the chain has the product. To remove such products from the catalog, turn off **Assortment with zero quantity** in **Settings → General**.
 
-Changing quantity or sale availability leaves an “Out of stock” label when “Assortment with zero quantity” is on and hides the product when it is off. A product is sold out when no store of the chain has it. Archiving hides it regardless of stock. A variant's checkbox removes it from catalog lists; it remains selectable inside the product card, as in the [color example](product-colors.md).
+!!! warning "Products added from the iiko menu"
+    Of the actions in the table, only **On sale** suits them. The next [menu update](iiko.md#import-products) reverses quantity 0 and a turned-off **Show in catalog**, and such a product cannot be archived manually. For other ways, see [Remove a dish from sale](iiko.md#stop-selling).
 
 ??? example "Example: a product sells out"
 
@@ -66,5 +75,3 @@ Changing quantity or sale availability leaves an “Out of stock” label when �
     <figure markdown="span">
     [![The iced cappuccino quantity is set to 0 and the app shows it as out of stock; after “Assortment with zero quantity” is turned off the product is gone from the catalog; after entering 10 it is back with the add button.](../../media/crm/crm-stop-sale-effect.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-stop-sale-effect.en.gif)
     </figure>
-
-The [iiko](iiko.md) stop list limits availability separately from manually entered stock. For products added from the menu, a manually entered quantity applies until the next successful [full iiko menu update](iiko.md#import-products).

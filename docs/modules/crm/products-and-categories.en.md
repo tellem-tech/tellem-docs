@@ -14,11 +14,15 @@ Where: **Catalog → Categories**, **Catalog → Products**, **Catalog → Archi
 
 ## Create categories { #categories }
 
-1. In **Catalog → Categories**, click “Create”, enter a name, and add an image if needed.
-2. For a nested category, select “Parent category”; without one, the category is at the top level. Selecting a category before creation makes it the parent.
-3. Save. To change the order, drag a category to the top edge of another row; to nest it, drop it on the middle of a row. Dropping it on the uncategorized row moves it back to the top level.
+1. In **Catalog → Categories**, click “Create” and enter a name. Add a square image up to 10 MB if needed.
+2. For a nested category, select “Parent category”. If a category is selected in the list before creation, the field is already filled in: clear it to create a top-level category.
+3. Save.
 
-If buyers in the selected chain can’t see any products in a category or its subcategories, the category stays hidden in both the catalog and home page collections. [How to check stock in a chain](inventory.md#check-chain-availability).
+Change the order and nesting by dragging:
+
+- Swap two categories of the same level: drag one to the top edge of the other.
+- Nest a category: drop it on the middle of another row.
+- Move it back to the top level: drag it to the uncategorized row.
 
 ??? example "Example: creating and nesting a category"
 
@@ -28,14 +32,12 @@ If buyers in the selected chain can’t see any products in a category or its su
     [![Creating a category: Create, the image, the name, the empty parent category field and Save; dragging the new row above the desserts category and onto it, the subcategory in the list and in the app.](../../media/crm/crm-category-create.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-category-create.en.gif)
     </figure>
 
-Use a square image up to 10 MB. The selected category's products appear to the right of the list; on a narrow screen, use “Actions → View products”; “Remove from category” moves them to the uncategorized category.
+While a category and its subcategories have no products visible to customers in the selected chain, it stays hidden in both the catalog and home page collections. [How to check stock in a chain](inventory.md#check-chain-availability).
 
-The catalog hides the uncategorized category by default. Assign products a category so buyers can find them in the catalog tree.
+“Remove from category” makes a product uncategorized. The catalog does not show uncategorized products, but the app search finds them. To stop sales, [change the availability](inventory.md#remove-a-product-from-sale) or [archive the product](#archive).
 
 !!! warning "Deleting a category removes its products from sale"
-    Deleting a category also deletes its subcategories. Their products are archived and become uncategorized. To restore them for buyers, publish the products from the archive and assign a new category.
-
-    You cannot delete a category while it or its subcategories contain active [iiko products](iiko.md#import-products). For iiko products that are already archived, deleting the category preserves their state and makes them uncategorized.
+    Deleting a category also deletes its subcategories. Their products are archived and become uncategorized. To restore them for customers, publish the products from the archive and assign a new category.
 
 <span id="_3"></span>
 
@@ -46,12 +48,15 @@ In **Catalog → Products → Create**, choose the appropriate method:
 | Method | When to use it |
 | --- | --- |
 | “Create single” | A separate product without a color, size, or other variant selector |
-| “Create variants” | Variants of one product differ by color, size, price, article code, or photo |
+| “Create variants” | One product with a choice of color, size, or volume. Each variant has its own price, article code, and photo |
 | “Add from iiko” | Products from the restaurant menu. While the [integration](iiko.md#products) is connected, this is the only method |
 
-For a simple product, enter a category and sale price under “Main”. You can add up to 6 photos of up to 10 MB each; a 1:1 ratio is recommended. Buyers see the product's characteristics in its card. Set quantities by store under “Assortment”; CRM offers to configure zero quantities on the first save. Answering “No” saves the product with zero quantity in those stores.
+A single product:
 
-In “Description”, you can use headings, lists, alignment, blockquotes, code blocks, links, and text emphasis. The app preserves this formatting for buyers. The CRM editor lets you insert images in the description. The app skips these images, so add photos for buyers using the product's separate photo fields.
+1. On the “Main” tab, enter the name, category, and sale price.
+2. Under “Images”, add up to 6 photos of up to 10 MB each; a 1:1 ratio is recommended. Customers do not see pictures inserted in “Description”.
+3. On the “Assortment” tab, set the quantity by store.
+4. Save. If some stores still have zero quantity, CRM offers to set it. Answering “No” saves the product without stock in those stores.
 
 ???+ example "Example: creating a simple product"
 
@@ -61,30 +66,37 @@ In “Description”, you can use headings, lists, alignment, blockquotes, code 
     [![Creating a simple product: Create, then Create single, the name, price, category, article code and photo, the quantity in a demo store, then Save; the new product is the first row of the list.](../../media/crm/crm-product-create.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-product-create.en.gif)
     </figure>
 
-Enter prices in the store currency with its allowed number of decimal places. For example, a ruble price can be `79.90`. CRM rejects excess significant decimal places when saving a price.
+To let customers order gift wrap or another extra with a product, [add a modifier](product-modifiers.md).
 
-To offer gift wrap with a product, [add a modifier](product-modifiers.md).
+### A product with variants { #product-variants }
 
-For a product with variants, add at least one variative attribute and set each variant's price, article code, and photo. Attribute combinations must be unique. See [Combining two products by color](product-colors.md) for an example of a color selector and merging existing products.
+A “variative attribute” is the property customers use to choose a variant: color, size, or volume. Add at least one and set the price, article code, and photo of each variant. You cannot create two variants with the same set of values, such as “red, M”.
 
-For [iiko products](iiko.md#products), CRM creates variants from the menu sizes. Manage those sizes in iiko; you cannot add, delete, or copy these variants manually in CRM.
+[How to set up a color selector and merge existing products](product-colors.md).
 
-If using carriers, enter the weight in grams. It affects [delivery calculations](delivery.md); length, width, and height do not. These fields are in the variant record. For a simple product, open it with “Edit” in “Display products list” mode.
+### Weight for delivery { #delivery-weight }
+
+If a carrier delivers your orders, fill in “Weight, g”: the [delivery calculation](delivery.md) depends on it. For a product without a weight, CRM uses the default weight from the delivery settings. The product's length, width, and height are not used in the calculation.
+
+The field is in the variant record. For a single product, turn on “Display products list” above the list, select the product, and click “Edit”.
 
 <span id="list-actions"></span>
 
 <span id="_4"></span>
 
-## Change or remove products { #change-or-remove-products }
+## Find and change products { #change-or-remove-products }
 
-In **Catalog → Products**, enter all or part of a name, category, or article code (SKU) in the search field. Article code searches ignore letter case. The ungrouped list shows matching variants. In the grouped list, each group with a match appears once.
+In **Catalog → Products**, search by all or part of a name, category, or article code (SKU). To see article codes on a wide screen, click the gear above the table and turn on “Article”. The arrow in a product row opens its variants.
 
-On a wide screen, click the gear above the grouped list and enable the “Sell price” and “Article” columns. For a simple product, you’ll see both values in its row. For a product with variants, click the arrow in the group row to see each variant’s price and article code.
+To change several products at once, select their rows and open “Actions”. Check the whole selection before changing price, quantity, or category.
 
-Select rows and the required action under “Actions”. Check the whole selection before changing price, quantity, or category. When duplicating products, photos are copied only with “Product photos” enabled.
+Duplicating a product does not copy its article code, weight, dimensions, stock, or modifiers: fill them in for the new product. Photos are copied only with “Product's photos” checked.
 
-A product used in an order cannot be deleted from the regular list; archive it instead. Archiving hides it regardless of stock. See [Inventory](inventory.md) for other ways to remove a product temporarily.
+## Remove and restore a product { #archive }
 
-For products linked to iiko, the [menu import](iiko.md#import-products) manages archiving and restoration. You cannot copy, delete, manually archive, restore, or merge these products or their groups. Remove them from a mixed selection before applying an action to regular products.
+- **Stop sales temporarily:** [change the availability](inventory.md#remove-a-product-from-sale).
+- **Hide regardless of stock:** select the product and choose “Actions → Archive”. To restore it, click “Publish” in **Catalog → Archive**.
+- **Delete:** a product used in an order cannot be deleted from the regular list, so archive it first. It can be deleted from the archive if it is not in an unfinished order.
 
-In **Catalog → Archive**, “Publish” restores a product. Deletion from the archive is available if the product is not in an unfinished order.
+!!! info "If iiko is connected"
+    Manage dishes in the iiko menu: [how to remove a dish from sale](iiko.md#stop-selling), [sizes and extras](iiko.md#sizes-and-extras). You cannot create, copy, or merge products in CRM, and you also cannot delete, archive, or restore iiko products. Clear the selection of iiko products before an action on regular products. You cannot delete a category with active iiko products.

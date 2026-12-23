@@ -10,8 +10,8 @@ In this example, a coffee shop offers DEMO250: an iced cappuccino costs RUB 250 
 
 Where: **Marketing → Promo codes**. First [create the product](products-and-categories.md#products), set its regular price, and [add stock](inventory.md#by-store).
 
-!!! note "One use does not enforce a first-order restriction"
-    A customer limit of 1 allows one order with this code. If the buyer does not enter it on their first purchase, the code remains available for a later order. Give buyers the code before their first purchase and state this condition in the offer.
+!!! note "The code does not check that the order is the first"
+    A customer limit of 1 allows one order with this code, but not necessarily the first: the buyer can apply the code later. Give buyers the code before their first purchase and state this condition in the offer.
 
 ???+ example "Example: the DEMO250 promo code"
 
@@ -30,19 +30,19 @@ Where: **Marketing → Promo codes**. First [create the product](products-and-ca
 
 ## 1. Set the code and limits { #1-set-the-code-and-limits }
 
-Click “Create” and enter these example values:
+Click “Create” and fill in the fields:
 
-| Field | Value |
-| --- | --- |
-| “Promo code name” | Demo: iced cappuccino for RUB 250 |
-| “State” | “Active” |
-| “Start date” | Current date and time |
-| “End date” | Empty for an indefinite code, or the offer's end date |
-| “Code for customers” | DEMO250; letter case matters |
-| “Maximum uses” | Empty, without a total limit |
-| “Maximum uses for client” | 1 |
+| Section | Field | Value |
+| --- | --- | --- |
+| About the promo code | “Promo code name” | Demo: iced cappuccino for RUB 250 |
+| About the promo code | “State” | “Active” |
+| About the promo code | “Code for customers” | DEMO250; letter case matters |
+| Period and usage limits | “Start date” | Current date and time |
+| Period and usage limits | “End date” | Empty, or the offer's end date |
+| Period and usage limits | “Maximum uses” | Empty |
+| Period and usage limits | “Maximum uses for client” | 1 |
 
-A total limit of 1 would allow only one use across the store. For one use per buyer, leave the total limit empty.
+“Period and usage limits” is below the products in the form. The total limit covers the whole store: with a value of 1, the code would work only once.
 
 <span id="3-select-the-product"></span>
 
@@ -53,14 +53,14 @@ A total limit of 1 would allow only one use across the store. For one use per bu
 
 ## 2. Select the product and final price { #2-select-the-product-and-final-price }
 
-1. In “Discount and products”, choose the fixed-price option.
+1. In “Discount and products”, choose “Fixed price”.
 2. Use **Add products → Select from the list** to select a product. This example uses an iced cappuccino priced at RUB 300.
-3. Enter 250 in “Price with promo code” and move to another field. Check the final price of RUB 250 in the selected product table.
+3. Enter 250 in “Price with promo code” and move to another field. Check the final price of RUB 250 in the table.
 
-For your own product, subtract the discount from the regular price. The result must be at least RUB 1. Entering 50 in the price field would mean selling it for RUB 50.
+For your own product, enter the price after the discount rather than the discount amount: if you enter 50, the product sells for RUB 50.
 
-!!! note "State the offer conditions"
-    The example discounts each unit of the selected product by RUB 50: two units give RUB 100 off. Other products keep their regular prices. This is not a fixed RUB 50 discount on any cart. State the product and quantity rule alongside the offer.
+!!! note "Tell buyers what the code applies to"
+    The discount applies to each unit of the selected product: two units cost RUB 100 less. The code does not apply to other products. State this alongside the offer.
 
 <span id="5-save-and-check"></span>
 
@@ -68,10 +68,8 @@ For your own product, subtract the discount from the regular price. The result m
 
 ## 3. Save and check { #3-save-and-check }
 
-Check the code, active status, selected product, price, and customer limit of 1, then click “Save”.
+1. Check the code, status, product, price, and customer limit, then click “Save”.
+2. In the application, add one unit and apply DEMO250 at [checkout](../app/checkout.md#promo-code). The price becomes RUB 250.
+3. Do not confirm the order: a created order consumes a [use](promo-codes.md#usage-limits), even if it is cancelled later.
 
-In the application, add one unit and apply DEMO250 at [checkout](../app/checkout.md). The example price becomes RUB 250.
-
-To check, apply the code before confirming the order. Creating an order consumes a use; cancellation does not restore it. For repeated checks, use a separate test buyer or test code.
-
-To stop the offer, open the promo code, choose “Finished”, and save. See the general [pricing and limit rules](promo-codes.md#promo-codes).
+To stop the offer, open the promo code, choose “Finished”, and save. Other settings are described in [promo codes](promo-codes.md#promo-codes).

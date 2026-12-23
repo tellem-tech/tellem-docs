@@ -6,67 +6,54 @@ description: "Create a Telegram bot with BotFather: choose a name, get a token, 
 
 # Creating a Telegram bot { #creating-a-telegram-bot }
 
-Create a bot for your store or venue so customers can open the catalog, sign in to the app, and receive notifications.
-
-You need the owner's Telegram account, a customer-facing name, and an available username, the name used in search and the bot link. Have access to your CRM ready for the next step.
+Customers use the bot to open the catalog, sign in to the app, and receive notifications. You create the bot in Telegram itself, then [connect it to the CRM](bot-setup.md).
 
 !!! info "Already have a bot?"
-    You do not need another one. Using the owner's account, open [@BotFather](https://t.me/BotFather), send `/mybots`, select your bot, and click **API Token** to copy its current token. Then [connect it to the CRM](bot-setup.md). You do not need to delete a working bot or regenerate its token to configure it again.
+    You do not need a new one. Copy its token: in [@BotFather](https://t.me/BotFather), send `/mybots`, select the bot, and click **API Token**. You do not need to regenerate the token. Then [connect the bot](bot-setup.md).
 
 <span id="1-botfather"></span>
 
 ## 1. Open BotFather { #1-open-botfather }
 
 1. Sign in to Telegram with the account that should own the bot.
-2. Open [@BotFather](https://t.me/BotFather) using the link or Telegram search.
-3. Check the exact username **@BotFather** and the verification badge. Open the chat and click **Start**, if shown.
-
-Screenshots show the Russian interface.
+2. Open [@BotFather](https://t.me/BotFather). If you use search, check the exact name **@BotFather** and the verification badge.
+3. Click **Start**, if shown.
 
 ![The official BotFather in Telegram search, with a verification badge next to its name.](../media/telegram/botfather-search.png)
-
-[View the full-size screenshot](../media/telegram/botfather-search.png).
 
 <span id="2-username"></span>
 
 ## 2. Choose a name and username { #2-choose-a-name-and-username }
 
-1. Send `/newbot` to BotFather.
-2. When it says **“Please choose a name for your bot”**, send the name customers will see. For example: **My Store | Catalog and Orders**. The display name can use your customers' language.
-3. Answer the next question with an available username, such as **my_shop_order_bot**. Do not enter `@`.
+1. Send the `/newbot` command.
+2. Send the name customers will see. For example: **My Store | Catalog and Orders**.
+3. Send a username, the bot's name for search and links. For example, **my_shop_order_bot** gives you the link `https://t.me/my_shop_order_bot`.
 
 ![The /newbot command and BotFather's two questions: the display name, then the unique username. The owner's replies are hidden.](../media/telegram/botfather-newbot.png)
 
-[View the full-size screenshot](../media/telegram/botfather-newbot.png).
+[Under Telegram's rules](https://core.telegram.org/bots/features#creating-a-new-bot), a username has 5 to 32 characters: Latin letters, digits, and underscores. It ends in **bot**. If the name is taken, send another one.
 
-The username is used for search and links such as `https://t.me/my_shop_order_bot`. It must contain **5 to 32 characters**: Latin letters, digits, and underscores, and end in **bot**. Try another name if it is taken. These are [Telegram's rules](https://core.telegram.org/bots/features#creating-a-new-bot).
+!!! warning "Choose a permanent username"
+    You cannot change it later through BotFather, and it is part of the bot's link. You can change the display name at any time.
 
 <span id="3"></span>
 
 ## 3. Copy the token { #3-copy-the-token }
 
-After creating the bot, BotFather sends **“Done! Congratulations on your new bot”**, a link to the bot, and its access token.
-
-1. Find the line below **“Use this token to access the HTTP API”**.
-2. Copy the entire token: the digits, colon, and every character after it, without spaces or line breaks.
-3. Keep the token for the **Bot token** field when connecting the CRM. A `t.me/…` link, username, or display name does not work in this field.
+BotFather sends the message **“Done! Congratulations on your new bot”**. Copy the token from it: the entire line below **“Use this token to access the HTTP API”**, with the digits, the colon, and the characters after it, without spaces.
 
 ![BotFather's successful bot creation message. The token appears below Use this token to access the HTTP API; its value is hidden in this example.](../media/telegram/botfather-token.png){ width="470" }
 
-[View the full-size screenshot](../media/telegram/botfather-token.png).
-
 !!! warning "Treat the token like a password"
-    It allows control of the bot. Do not publish it in chats, instructions, or screenshots. The examples here hide the token and the owner's details.
+    It allows control of the bot. Do not publish it in chats or screenshots.
 
 <span id="4"></span>
 
 ## 4. Add an avatar and description { #4-add-an-avatar-and-description }
 
-This optional step helps customers recognize your store. In the BotFather chat, send a command, select your new bot, and follow the prompts:
+This step is optional. Send BotFather a command, select the bot, and follow the prompts:
 
-- `/setuserpic` — upload a logo or another image for the bot's avatar.
-- `/setdescription` — explain what customers can do with the bot. For example: “My Store catalog and orders. Press Start to begin.”
+- `/setuserpic` — the bot's avatar, such as a logo.
+- `/setdescription` — the description shown before the bot is started. For example: “My Store catalog and orders. Press Start to begin.”
 
-The description appears before the bot is started. The welcome message shown after **Start** is configured separately in the CRM.
-
-**Next: [connect the bot to the CRM, set up the welcome message, and check that the catalog opens](bot-setup.md).**
+Next: [connect the bot to the CRM and set up the welcome message](bot-setup.md).

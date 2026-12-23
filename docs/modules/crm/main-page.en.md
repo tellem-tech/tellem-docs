@@ -6,7 +6,7 @@ hide:
 
 <span id="_1"></span>
 
-# Appearance { #appearance }
+# App design { #appearance }
 
 Configure the application's home screen and store colors. Buyers see saved changes without a separate publication step.
 
@@ -18,8 +18,8 @@ Where: **Catalog → Design**.
 
 1. Open “Main page” and select a store for the preview if there are several.
 2. Click “Add a section” and choose a product collection, category collection, or banner. For a regular promotion, use “Upper sales banner”; a [personal birthday discount](promo-codes.md#birthday) cannot be added to it.
-3. Select the chains where the block should appear in “Stores”. You can then add products from their assortments. Enter a name and content; also add an image for a banner.
-4. Under “Content and order”, reorder blocks with the arrows. Top banners stay first and the catalog of top-level categories stays last. The arrows do not reorder items within the top banner.
+3. In “Stores”, select the chains where the block should appear. Then add the content: products from the assortments of these chains or categories, plus an image for a banner. Always enter a name: without it, the block is visible in the preview but not to buyers.
+4. Under “Content and order”, reorder blocks with the arrows. Top banners always stay first, and the arrows do not reorder the items inside them. The catalog of top-level categories is always last.
 5. Check the result in the phone preview. The pencil opens a block's settings; × deletes it after confirmation.
 
 ???+ example "Example: product collections"
@@ -30,7 +30,7 @@ Where: **Catalog → Design**.
     [![Creating a product collection, reordering blocks with arrows, and checking the result in the phone preview.](../../media/crm/home-screen-editor.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/home-screen-editor.en.gif)
     </figure>
 
-Without a name, a block is visible in the preview but hidden from buyers. A top promotion banner takes its name from the promotion. With the [multilingual editor](general-settings.md) enabled, enter a name for each language.
+A top promotion banner takes its name from the promotion. With the [multilingual editor](general-settings.md) enabled, enter a name for each language.
 
 Images have a 10 MB limit. Recommended proportions are 2:3 for top banners, for example 600×900, and 2:1 for feed banners, for example 1200×600. Small GIF files load faster.
 

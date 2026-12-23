@@ -17,28 +17,21 @@ Open **Integrations** and choose the service your store needs.
 | iiko | [Order transfer, tables, and stop lists](iiko.md) |
 | Custom | Actions on order status changes, configured by the Tellem team |
 
-Disabling Telegram or VK stops messages to that channel and hides its switch in customer profiles. Another channel is not enabled automatically: check the [notifications available to customers](../app/customer-notifications.md).
+Disabling Telegram or VK stops messages to that channel and hides its switch in customer profiles. Another channel is not enabled automatically: check the [notifications available to customers](../app/customer-notifications.md#channels).
 
 ## AI { #ai }
 
-1. In **Integrations → AI**, enable **AI integration**, choose a model, and paste an API key from your OpenAI account. Keep the key secret.
-2. Click **Test connection**. Settings save immediately.
-3. Reload the page: **AI chats**, marked with a magic wand, appears in the CRM header. **Write with AI** becomes available in mailings.
+1. In **Integrations → AI**, turn on **AI Integration**, choose a model, and paste an API key from your OpenAI account. Settings are saved immediately. Keep the key secret.
+2. Click **Test connection**.
+3. Reload the page. A magic wand icon appears in the CRM header: this is **AI Chats**. The [**Write with AI**](mass-mailings.md#ai) button appears in mailings.
 
-The CRM does not show a saved key. To replace it, paste a new key into the same field. To delete the key, click **Remove key** and confirm: AI does not work without a key.
+CRM does not show a saved key. To replace it, paste a new key into the same field. To delete the key, click **Remove key** and confirm: AI does not work without a key.
 
-Review responses before using them. Chats are deleted after two weeks.
+In **AI Chats**, you can ask whom to write to, how segments changed, and how past mailings performed. Specify a location and dates, for example: “Compare last month's mailings for this location and suggest a new one for loyal customers.” The assistant only gives advice: create [mailings](mass-mailings.md) and [segments](segments.md) yourself.
 
+Before you use an answer, check its location, dates, and figures. Gaps in the history mean that data is missing, and a change in segment size does not show which customers moved into it. More purchases after a mailing do not mean that the mailing caused them: [how to evaluate the result](mass-mailings.md#campaign-result).
 
-In **AI chats**, store owners can ask which audience to contact, how segment sizes changed over a period,
-or how past campaigns compare. Specify a location and dates, for example:
-“Compare last month’s campaigns for this location and suggest a mailing for loyal customers.”
-The assistant gives advice and can estimate an eligible audience after consent, channel, and frequency checks.
-Create campaigns and segments yourself in [Mailings](mass-mailings.md).
-
-Check the location, period, and calculation dates in the answer. Missing history means insufficient data.
-Changes in segment sizes do not show which customers moved between segments. Purchases by a campaign
- audience alone do not prove that the mailing caused them or paid for itself.
+A chat is deleted two weeks after it is created, even if you are still using it. Save the answers you need elsewhere.
 
 ## Addresses { #addresses }
 
@@ -52,11 +45,11 @@ If the app has no **Address search** field or shows few suggestions, connect DaD
 
 If **Address search** appears but shows no suggestions, check the key and the remaining request limit in your DaData account.
 
-The CRM does not show a saved key. To replace it, paste a new key into the same field. To turn DaData off, click **Remove key** and confirm.
+CRM does not show a saved key. To replace it, paste a new key into the same field. To turn DaData off, click **Remove key** and confirm.
 
 ## Custom { #пользовательские }
 
 The Tellem team configures actions that run when an order enters selected statuses. These actions may send order data to external systems. Store owners can check the result through **REST request history** for the selected integration.
 
 !!! warning "Running an action again"
-    **Run again** repeats the action in the external system. Check the first attempt's result before repeating it. If the integration issues digital codes, check the order's **System attributes**: you can send a saved code to the customer manually without issuing a second one.
+    **Retry** repeats the action in the external system. Check the first attempt's result before repeating it. If the integration issues digital codes, check the order's **System attributes**: you can send a saved code to the customer manually without issuing a second one.

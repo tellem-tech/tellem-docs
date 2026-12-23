@@ -13,7 +13,7 @@ Open **Analytics → Customers** and select a location. Under **“Customer segm
 <figcaption>Open «Чемпионы» (Champions), then click «Покупки» (Purchases) to sort customers by purchase count.</figcaption>
 </figure>
 
-Open **“Orders”** in a customer record. Look up an order by number in the **Orders** section and [review its items](../orders.md#check-the-order). Check a few more orders. Choose a product that goes well with an item you see often.
+Open a customer record and its **“Orders”** tab. Note the numbers of several orders, find them under **Orders** in the menu, and [review their items](../orders.md#check-the-order). Choose a product that goes well with an item you see often.
 
 ???+ example "Watch how to find orders from Champions"
 
@@ -38,9 +38,3 @@ Under **Marketing → Mailings**, open **“Result”** for the new and [previou
 
 - **Order value rose and the share of buyers held steady or grew.** Buyers spent more per order. Check the order items to see whether people bought the suggested products together. If they did, repeat the offer.
 - **Order value stayed flat or fell, or the share of buyers dropped.** Try an item that’s a closer match for the usual purchase or costs less. Check both figures again.
-
-???+ example "Watch how to compare the results of two mailings"
-
-    <figure markdown="span">
-    [![The final campaign reports show where to find average order value and compare the share of buyers in the Russian interface.](../../../media/crm/repeat-champions-result.en.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-champions-result.en.gif)
-    </figure>

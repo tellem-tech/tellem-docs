@@ -47,6 +47,8 @@ hide:
 
 <div class="grid cards tellem-home-actions" markdown="1">
 
+- :material-rocket-launch-outline: [Launch your store](modules/crm/getting-started.md)
+
 - :fontawesome-brands-telegram: [Connect Telegram](getting-started/bot-setup.md)
 
 - :material-package-variant-plus: [Add a product](modules/crm/products-and-categories.md#products)
@@ -93,7 +95,7 @@ hide:
 
     CRM access and your first order.
 
-    [Registration](getting-started/registration.md) · [Launch checklist](modules/crm/getting-started.md)
+    [Sign-up and subscription](getting-started/registration.md) · [Launch checklist](modules/crm/getting-started.md)
 
 - :material-clipboard-list-outline: **Orders and clients**
 
@@ -129,7 +131,7 @@ hide:
 
 <div class="tellem-home-help" markdown="1">
 
-[Find a solution](troubleshooting.md) · [Contact support](https://t.me/tellem_tech_bot)
+[Contact support](https://t.me/tellem_tech_bot)
 
 </div>
 
@@ -148,8 +150,8 @@ Screenshots may show the Russian interface; the steps describe the same actions.
 
 - [tellem.tech](https://tellem.tech): product information and inquiries.
 - [Personal account](https://tellem.tech/lk): registration, subscription, and payment.
-- CRM: `<subdomain>.tellem.store/crm`.
-- Customer app: `<subdomain>.tellem.store`.
+- CRM: `<store address>.tellem.store/crm`.
+- Customer app: `<store address>.tellem.store`.
 
 <div id="crm"></div>
 
@@ -157,8 +159,9 @@ Screenshots may show the Russian interface; the steps describe the same actions.
 
 - The **Help** menu item opens this documentation site.
 - The **?** icon in the header opens tips for the current section and support contacts.
+- **Send feedback** in the user menu sends a message to the Tellem team. If the item is missing, contact support.
 
-Support: [Telegram](https://t.me/tellem_tech_bot), [VK](https://vk.link/tellem_it), or [tellem.tech](https://tellem.tech).
+Support: [Telegram bot](https://t.me/tellem_tech_bot). Tellem news: [VK](https://vk.link/tellem_it).
 
 </details>
 

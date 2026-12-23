@@ -1,10 +1,10 @@
 ---
-description: "Set up Tellem stores and chains, addresses, fulfillment and payment methods, links, and QR codes."
+description: "Set up Tellem stores and chains: addresses, ordering hours, fulfillment and payment methods, links, and QR codes."
 ---
 
 <span id="_1"></span>
 
-# Stores { #stores }
+# Stores and QR codes { #stores }
 
 Create sales locations, enable fulfillment and payment methods, then share a store link or QR code.
 
@@ -14,13 +14,14 @@ Open **Catalog → Stores**.
 
 ## Store or chain { #store-or-chain }
 
-Click **Create**, or **Actions → Create** on a phone. Choose **Single store** for one location or **Store chain** for locations sharing fulfillment and payment methods.
+1. Click **Create**; on a phone, **Actions → Create**.
+2. Choose **Single store** for one location or **Store chain** for locations that share fulfillment and payment methods.
+3. Fill in the details:
+    - for a store, enter the name and, in the address, the city and street. The upper **City** field is optional: it is used to filter analytics;
+    - add at least one store to a chain. **Add store** opens the list of existing stores; on a computer, you can also create a new one there with **Create**.
+4. Enable the [fulfillment](#fulfillment-methods) and [payment methods](#payment-methods) and save.
 
-- Enter the store's name, city, and street. Its warehouse and pickup point are created with it; add products through [Inventory](inventory.md).
-- Add at least one store to a chain. **Add store** selects an existing one; **Create** in the selection window adds a new one. A store can belong to several chains; its name must be unique within a chain.
-- **Temporarily closed** keeps the chain in the customer's list and blocks checkout. Fill in **Store chain closure message**: customers see it on the home screen, in the catalog and at checkout. Without a message, they see “Ordering is unavailable”. Change the status back to **Opened** to accept orders again. **Archived** hides the entire chain.
-- **Accept orders on a schedule** in the **Ordering hours** block limits checkout to working hours. When you turn it on, every day gets 10:00 AM–10:00 PM, and **Time zone** gets your browser's time zone; for a location in another city, select its time zone. Clear the days off and set **From** and **To** for working days. A **To** earlier than **From** extends ordering into the next day: Friday from 6:00 PM to 2:00 AM accepts orders until 2:00 AM on Saturday, even if Saturday is a day off. A **To** equal to **From** means 24 hours from the start, and midnight to midnight means the whole day. Ordering is already closed at **To**: with 10:00 AM–10:00 PM, an order cannot be placed at 10:00 PM.
-- Outside the schedule, customers see the catalog and their cart but cannot place an order. On the home screen, in the catalog and at checkout they see, for example, “Ordering is closed. We open tomorrow at 10:00.” and the hours for each day. If their device uses another time zone, the time is labeled with the store's time zone, for example “store time (UTC+4)”. Orders already placed are not cancelled when ordering closes. The schedule does not reopen a chain with the **Temporarily closed** status. The schedule has no breaks within a day and no holidays: close the chain for a holiday with this status.
+A store's warehouse and pickup point are created with it; add products through [Inventory](inventory.md). A store can belong to several chains, but names must not repeat within one chain.
 
 ???+ example "Example: a single store"
 
@@ -38,11 +39,42 @@ Click **Create**, or **Actions → Create** on a phone. Choose **Single store** 
     [![Creating a chain: Create, then Create chain, the name, Add store with a store selected, turning on pickup and saving; the chain appears in the list.](../../media/crm/crm-chain-create.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-chain-create.en.gif)
     </figure>
 
+## Ordering hours { #order-hours }
+
+1. In the store or chain details, in the **Ordering hours** block, turn on **Accept orders on a schedule**. Every day gets the hours 10:00 AM–10:00 PM.
+2. Check **Time zone**: it starts with your browser's time zone. For a location in another city, select its time zone.
+3. Clear the days off and set **From** and **To** for working days. At least one day must stay selected.
+
+Outside the schedule, customers see the catalog, their cart, and the opening time, but cannot place an order. Existing orders are not canceled.
+
+- Ordering is already closed at **To**: with 10:00 AM–10:00 PM, an order cannot be placed at 10:00 PM.
+- If the location works at night, set **To** earlier than **From**: Friday 6:00 PM–2:00 AM accepts orders until 2:00 AM on Saturday, even if Saturday is a day off.
+- Identical **From** and **To** mean 24 hours from that time. For round-the-clock ordering, set midnight to midnight.
+- The schedule has no breaks within a day and no holidays. To close for a holiday, see [below](#temporary-closure).
+
+### Close for a holiday or temporarily { #temporary-closure }
+
+**Store chain**
+
+1. In the chain details, select **Temporary closed** under **State**.
+2. Fill in **Retail chain closing message**. Customers see it on the home screen, in the catalog, and at checkout; without a message, they see “Ordering is unavailable”.
+3. To accept orders again, change the state back to **Opened**.
+
+A temporarily closed chain stays in the list, but its products are hidden and orders are not accepted, even within the ordering hours. To keep the catalog visible, use the schedule. The **Archived** state hides the entire chain.
+
+**Single store**
+
+You cannot change the state of a single store. Close the day in the schedule instead:
+
+1. Turn on the [schedule](#order-hours) and check the hours of the other days.
+2. Clear the day of the week you need.
+3. When that day is over, restore the previous settings: the schedule repeats every week.
+
 <span id="_3"></span>
 
 ## Fulfillment methods { #fulfillment-methods }
 
-Enable the required methods in **Manage fulfillment methods**. Create missing ones under [Settings → Delivery](delivery.md).
+Enable the required methods in **Delivery methods management**. Create missing ones under [Settings → Delivery](delivery.md).
 
 !!! warning "Method restrictions"
     Customers cannot check out without an enabled method. **Online** is incompatible with other methods: enabling one disables the other. A chain using **Online** can contain only one store.
@@ -59,7 +91,7 @@ Enable the required methods in **Manage fulfillment methods**. Create missing on
 
 ## Payment methods { #payment-methods }
 
-Under **Manage payment methods**, enable services created in [Settings → Payments](payment-providers.md). New chains have **Cash on receipt** and **Card on receipt** enabled. Two methods of the same type, such as two YooKassa configurations, cannot be enabled together.
+Under **Payment methods management**, enable services created in [Settings → Payments](payment-providers.md). New stores and chains have **By cash upon receipt** and **By card upon receipt** enabled. Two methods of the same type, such as two YooKassa configurations, cannot be enabled together.
 
 <span id="qr-code-and-link"></span>
 

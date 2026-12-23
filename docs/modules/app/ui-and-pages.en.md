@@ -6,15 +6,17 @@ description: "Find and choose products in the Tellem app, select variants, use f
 
 # Storefront and cart { #storefront-and-cart }
 
-Choose products in the catalog and add them to your cart. Guests can browse products, choose variants and extras, and edit the cart. The app asks you to [sign in](account.md) at checkout or when opening favorites and orders.
+Choose products in the catalog and add them to your cart. You can do this without signing in. You need to [sign in](account.md#sign-in-and-registration) to place an order or open your favorites and orders.
 
-If the store shows **18+ content**, continue only after confirming **I am 18 or older**.
+If the store shows **Adult content**, you can continue only after confirming **I am 18 or older**.
 
 <span id="_2"></span>
 
 ## Home screen { #home-screen }
 
-Tap the name and address in the header to choose a store or store chain (sales area). The catalog and stock depend on your choice. A guest opening a store-specific link or QR code goes to that store's catalog.
+Tap the name and address in the header to choose a store or store chain (sales area; the app calls it a **sales zone**). The catalog and stock depend on your choice.
+
+A store link or QR code opens that store's catalog if you are not signed in. If you are signed in, the sales area from your account stays: check the store name in the header. A QR code on a table selects the venue in both cases.
 
 ??? example "Example: choosing a sales area"
 
@@ -24,9 +26,9 @@ Tap the name and address in the header to choose a store or store chain (sales a
     [![The home screen: tapping the name and address in the header, the sheet for choosing a sales area listing two areas, choosing the second one, and the updated home screen with its catalog.](../../media/app/app-zone-switch.en.gif){ width="960" height="540" loading=lazy }](../../media/app/app-zone-switch.en.gif)
     </figure>
 
-Open **Catalog** to choose products, **Favorites** for saved items, or **Previously ordered** to find past purchases. Home screen blocks and warnings depend on store settings; the store warning appears only after sign-in.
+**Catalog** opens the list of categories, **Favourites** opens saved products. The **Previously ordered** block with past purchases appears after sign-in if you have orders. The store warning is also visible only after sign-in.
 
-Search is at the bottom. The cart button appears when it contains products and shows their quantity and amount.
+Search is at the bottom of the screen. The cart button appears there when the cart contains products.
 
 ??? example "Example: the home screen with a cart"
 
@@ -40,13 +42,13 @@ Search is at the bottom. The cart button appears when it contains products and s
 
 ## Catalog and search { #catalog-and-search }
 
-Choose a category or enter a search query; product and category results appear as you type. If there are no matches, change the query or check the selected sales area.
+Choose a category or enter a search query: products and categories appear as you type. A category shows its subcategories first, then products. If nothing is found, change the query or check the selected sales area.
 
 <span id="_4"></span>
 
 ## Product card { #product-card }
 
-Check the description, specifications, price, and availability. If the product has variants, such as size or color, choose one before adding it. Tap a photo to open it full screen or the SKU, the product's code, to copy the code.
+If the product has variants, such as size or color, choose one first. Then check the price and availability.
 
 ??? example "Example: product variants in the card"
 
@@ -57,32 +59,31 @@ Check the description, specifications, price, and availability. If the product h
     </figure>
 
 - **Buy** adds the product and opens the cart with only that product selected.
-- **Add to cart** adds it without opening the cart. For an item already added, **Go to cart** opens the cart; adjust the quantity beside it, up to available stock.
-- Products with no stock show an inactive **Out of stock** button. When stock is low, the card shows the exact quantity.
+- **Add to cart** adds the product and closes the card. If the product is already in the cart, **Go to cart** opens the cart, and you can change the quantity beside it, up to available stock.
+- **Add to cart for …** with a price appears for products with options or sizes. Each tap adds one more item.
+- **Out of stock** means the product has run out and cannot be added. When stock is low, the card shows the exact quantity.
 
-**Share** opens the system share menu or copies a link. For signed-in customers, the link opens the product inside Telegram if the store connected a bot; otherwise, it opens the website.
+Tap a photo to open it full screen or the SKU (the product's code) to copy it. **Share** sends or copies a link. If you are signed in and the store connected a bot, the link opens the product inside Telegram; otherwise, it opens the website.
 
 ### Product options { #dish-options }
 
-On the product card, you can choose options such as gift wrap for a candle or oat milk for coffee. If the product comes in several sizes, select a size first. A star marks required options. The label beside it tells you how many you can choose. Use **−** and **+** when you can add more than one.
+Options are, for example, gift wrap for a candle or oat milk for coffee. If the product comes in several sizes, select a size first. A star marks required options, and the label beside it tells you how many you can choose. Use **−** and **+** when you can add more than one.
 
-Check the price with your options before adding the product to the cart. If a required option is marked **Unavailable**, you cannot add the product to the cart until the option is available again. For dishes from an iiko menu, promotions and birthday discounts reduce the price of the dish or selected size. Extras keep their price.
+Check the price with your options before adding the product. If a required option is marked **Unavailable**, you cannot add the product to the cart for now. For dishes from an iiko menu, promotions and birthday discounts reduce the price of the dish or size, but not the price of extras.
 
 <span id="_5"></span>
 
 ## Favorites { #favorites }
 
-Tap the heart on a product card to save it to **Favorites**. **Clear** removes the entire list after confirmation.
+Tap the heart on a product card to save it to **Favourites**. **Clear** removes the entire list after confirmation.
 
 <span id="_6"></span>
 
 ## Cart { #cart }
 
-Your guest cart stays in this browser when you reload or return from sign-in. Each sales area has its own guest cart. Clearing browser data removes it.
-
-1. Select the products for your order. All items are selected when you open the cart; unselected items stay there.
-2. Check quantities, which cannot exceed available stock. After reducing a quantity to zero, you can use **Restore** while the button is visible. If a selected item is out of stock, it shows **Out of stock**. If a selected line has a quantity of zero or more than is in stock, it shows **Not available in this quantity**. While such lines are selected, the order button is inactive: change the quantity, unselect them or remove them.
-3. Check **Total** for the selected items and click **Place order for <amount>**. If you have not signed in, sign in or confirm your email to create an account. You then continue to [checkout](checkout.md), where you can apply promo codes, bonus points, and personal discounts. Your guest cart is added to your account cart: quantities of identical variants with identical extras are summed; different extras stay on separate lines. Check the updated prices before placing the order.
+1. Select the products for your order. All of them are selected when you open the cart; unselected items stay there.
+2. Check the quantities. If you are not signed in, you can change them on the [product card](#product-card). If you reduce a quantity to zero, the item disappears in a few seconds; to keep it, tap **Restore**.
+3. Check **Total** and click **Place order for …**. If you have not signed in, the app first asks you to sign in or create an account. Then [checkout](checkout.md) opens, with promo codes, bonus points, and personal discounts.
 
 ???+ example "Example: from the catalog to the cart"
 
@@ -92,24 +93,33 @@ Your guest cart stays in this browser when you reload or return from sign-in. Ea
     [![Choosing a category in the catalog, the cappuccino card with the 400 ml size, adding it to the cart, quantity 2, and the button to place the order for 700 RUB.](../../media/app/app-catalog-to-cart.en.gif){ width="960" height="540" loading=lazy }](../../media/app/app-catalog-to-cart.en.gif)
     </figure>
 
-!!! warning "Deleting products"
-    **Delete** removes all selected items after confirmation. You cannot undo this deletion.
+To take products out of the cart, select them and tap **Remove**.
 
-Guest products are not reserved. If the store reserves products in a signed-in customer’s cart, the reservation and cart quantities reset after a period of inactivity. Check your cart again before checkout.
+!!! warning "Removing products"
+    **Remove** deletes all selected items after confirmation. You cannot undo this.
 
-To change your options, tap **Edit** beside the item in the cart. A product with gift wrap and the same product without it appear on separate lines. Quantities add up when both the product and its options match. The order retains the size and options.
+To change the options or size, tap **Edit** beside the item. Identical products with different options appear on separate lines.
 
-If an option becomes unavailable before you sign in, a notice in the cart shows your previous selection. Tap **Open item** to choose again or **Dismiss** to hide the notice. You can check out with your other items.
+### Cart without signing in { #guest-cart }
 
-If the store has fewer items in stock than your guest cart held when you sign in, your account cart receives what is available. An item that has run out stays in the cart marked **Out of stock**. A notice in the cart lists these items with the quantity you added. If you signed in while ordering such an item, the cart opens first: check the quantities and tap the order button again.
+A cart built without signing in is stored in this browser, separately for each sales area. Clearing browser data removes it. Its products are not reserved.
+
+After sign-in, it is added to your account cart. Identical products with identical options are combined; the rest stay on separate lines. Prices are recalculated: check them before ordering.
+
+### If an item has run out or changed { #cart-changes }
+
+| What happened | What to do |
+|---|---|
+| The order button is inactive, and the item shows **Out of stock** or **Not available in this quantity** | Change the quantity, unselect the item, or remove it |
+| The quantity is lower after sign-in: the store has fewer items than you added | Check the quantity and tap the order button again |
+| After sign-in you see **Options have changed for some items**: the selected option is unavailable | Tap **Open item** and choose the options again, or tap **Dismiss** to hide the notice. You can check out with your other items |
+| The quantity is reset to zero: you were away for a long time, and the store released the reservation | Enter the quantity again |
 
 <span id="_7"></span>
 
 ## Profile, orders, documents, and theme { #profile-orders-documents-and-theme }
 
-Addresses, bonus points, language, theme, and installation are available in your [profile](account.md). See [Checkout and orders](checkout.md#orders) for order statuses and actions.
-
-[Tellem legal documents](../../legal/index.md) are linked in the app: in the footers of the home screen, profile, and **About the app**, during sign-in and checkout, and in the cookie banner. Documents open in the interface language.
+Addresses, bonus points, language, theme, and app installation are in your [profile](account.md#profile). For order statuses and actions, see [Checkout and order statuses](checkout.md#orders). The [Tellem legal documents](../../legal/index.md) are linked at the bottom of the home screen and profile.
 
 !!! info "For store owners"
-    Set up [product options in CRM](../crm/product-modifiers.md) or import dish sizes and extras from the [iiko menu](../crm/iiko.md#sizes-and-extras). You can also configure [product color variants](../crm/product-colors.md) and [the home screen and app colors](../crm/main-page.md). Warnings, reservations, and profile information sections are under [general settings](../crm/general-settings.md). Get a location's link and QR code from its [store card](../crm/stores-and-delivery.md).
+    Set up [product options in CRM](../crm/product-modifiers.md) or import dish sizes and extras from the [iiko menu](../crm/iiko.md#sizes-and-extras). You can also configure [product color variants](../crm/product-colors.md) and [the home screen and app colors](../crm/main-page.md). Warnings, reservations, and profile information sections are under [general settings](../crm/general-settings.md). Get a location's link and QR code in the [store list](../crm/stores-and-delivery.md#qr-links).

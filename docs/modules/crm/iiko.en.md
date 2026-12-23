@@ -1,37 +1,41 @@
 ---
-description: "Connect iiko to Tellem, map terminals and payments, import a menu, and set up table QR codes and stop lists."
+description: "Connect iiko to Tellem, map terminals and payments, import the menu, and set up table QR codes and stop lists."
 ---
 
 # iiko { #iiko }
 
-Connect iiko to send orders to the checkout, select tables by QR code, and hide unavailable dishes.
+Connect iiko to sell dishes from the restaurant menu, send orders to the till, select tables by QR code, and hide dishes on the stop list. Only **In establishment** and **Pick up** orders are sent to the till.
 
 Open **Integrations → iiko**.
 
-## What you need in iiko { #iiko_1 }
+!!! warning "Once iiko is connected, only dishes from its menu are sold"
+    Customers cannot order your previous CRM products until you link them to iiko and import the menu. Prepare the menu in advance and complete the [remaining steps](#after-saving) right after connecting.
 
-- The restaurant's **API key**, an access key from iikoWeb for the required organizations.
-- **App ID** and **App Secret**, the connection identifier and secret supplied by the Tellem team; the CRM field for App Secret is **Client secret**.
-- A published external menu with prices, an active iikoFront terminal group, and order types for dine-in and pickup.
-- A payment type for each online payment method; dining areas and tables if you need table QR codes.
+## What to prepare { #iiko_1 }
 
-!!! note "Who provides the credentials"
-    Obtain the API key from iiko or your service partner. The Tellem team provides App ID and App Secret. Restaurants do not need to register an application on the iiko developer portal. Keep the credentials secret.
+- The restaurant's **API key** from iikoWeb. iiko or your service partner provides it. The key must have access to every iiko organization that will receive orders.
+- **App ID** and **App Secret**. The Tellem team provides them; you do not need to register an application on the iiko developer portal. In CRM, the field for App Secret is **Client secret**.
+- In iiko: a published external menu with prices, an active iikoFront terminal group, order types for dine-in and pickup, and a payment type for each online payment method. Table QR codes also need dining areas and tables.
+- In CRM: [stores](stores-and-delivery.md) with **In establishment** and/or **Pick up** and the required payment methods. For online payments, [connect a payment provider](payment-providers.md) first.
+- If CRM already has products that iiko also sells, make their article codes the same as the dish codes in iiko beforehand. After connecting, you will [link the products](#link-existing-products) by these codes.
 
-Before starting the wizard, [create stores](stores-and-delivery.md), enable **In establishment** and/or **Pickup**, and the required payments. For online payments, [connect a payment provider](payment-providers.md) first.
+Keep the credentials secret.
 
 ### Prepare an external menu in iikoWeb { #external-menu }
 
-The steps below use the Russian iikoWeb labels.
+The steps below use the Russian labels of iikoWeb and iikoOffice.
 
-1. Open **Внешние заказы → Внешние меню** (external orders and menus). If you already have a suitable menu, open it and skip to step 3.
-2. Click **Добавить** (Add) and enter a name, such as “Menu for Tellem”. In **Ресторан для загрузки цен**, choose the restaurant whose prices you want to use. Set **Источник цен** (price source) to **Базовый прайс-лист** (base price list). Choose **Сгенерировать меню** (generate menu), then click **Сохранить** (Save). iikoWeb builds the menu from dishes and products that have a price and a place of sale.
-3. Open **Список блюд** (dish list). Check that the menu includes the items, sizes, and extras you need. In iikoOffice, open **Прейскурант → Прейскуранты товаров и услуг** (Price list → Goods and services price lists) and select a date. Compare prices for dishes, sizes, and paid extras with the **Цена** (price) column of the restaurant's base price list. You can also compare the amounts from a regular dine-in sale in iikoFront.
-4. Under **Настройки Cloud API → Интеграции** (Cloud API settings → Integrations), open the integration whose API key you use for Tellem. On the **Основное** (General) tab, choose the prepared menu and set **Источник цен → Внешнее меню** (price source → external menu). On the **Подключенные точки** (connected locations) tab, check that the right restaurant is selected. Save your changes.
+1. In iikoWeb, open **Внешние заказы → Внешние меню** (external orders and menus). If you already have a suitable menu, open it and go to step 4.
+2. Click **Добавить** (Add) and enter a name, such as “Menu for Tellem”. In **Ресторан для загрузки цен**, choose the restaurant whose prices you want to use. Set **Источник цен** (price source) to **Базовый прайс-лист** (base price list).
+3. Choose **Сгенерировать меню** (generate menu) and click **Сохранить** (Save). iikoWeb builds the menu from dishes and products that have a price and a place of sale.
+4. Open **Список блюд** (dish list) and check that the menu includes the items, sizes, and extras you need.
+5. Check prices in iikoOffice: open **Прейскурант → Прейскуранты товаров и услуг** (Price list → Goods and services price lists), select a date, and compare dishes, sizes, and paid extras with the **Цена** (price) column of the restaurant's base price list.
+6. Return to iikoWeb, open **Настройки Cloud API → Интеграции** (Cloud API settings → Integrations), and select the integration whose API key you use for Tellem.
+7. On the **Основное** (General) tab, choose the menu and set **Источник цен → Внешнее меню** (price source → external menu). On the **Подключенные точки** (connected locations) tab, check the restaurant and save your changes.
 
-If the restaurant already uses Tellem, compare the new menu with the current CRM assortment and check which prices will change before switching. Items and sizes missing from the new menu may be removed from the assortment during a [full import](#import-products).
+If the restaurant already uses Tellem, compare the new menu with the CRM catalog before switching: the [import](#import-products) replaces prices and removes items missing from the new menu.
 
-???+ example "Example of creating a menu in iikoWeb"
+??? example "Example of creating a menu in iikoWeb"
 
     The recording shows the Russian interface.
 
@@ -39,117 +43,108 @@ If the restaurant already uses Tellem, compare the new menu with the current CRM
     [![Creating an external menu from the base price list and reviewing the dishes in iikoWeb](../../media/crm/iiko-external-menu-setup.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-external-menu-setup.en.gif)
     </figure>
 
-### What an iiko organization and terminal mean { #terms }
-
-A **Tellem store** is a location where customers place orders; stores and chains appear under **Order destinations** in the wizard.
-
-An **iiko organization** is the venue that owns the menu, payment types, and checkout settings. A **terminal** in the wizard means the iikoFront terminal group receiving orders. Confirm it with the iiko administrator: several physical checkouts can belong to one group.
-
 ## Connection { #_1 }
 
-For a new connection, click **Add integration**. To switch menus on an existing connection, click **Configure** on its card. Complete the four steps using **Next**, which validates the current step. **Back** returns to the previous step. Click **Save** on the last step.
+Click **Add integration** and complete four steps. To change the menu, terminal, or payments of an existing connection, click **Configure** on its card. Changes are saved only by **Save** on the last step.
+
+Map all CRM stores in one connection: the wizard requires a completed row for each of them, and a second connection for the same stores cannot be saved.
 
 ### 1. Connection { #credentials }
 
-Enter a connection name, API key, App ID, and Client secret. For several restaurants, first confirm with your iiko partner that the key can access all required organizations.
+Enter a connection name, API key, App ID, and Client secret, then click **Next**. If the check fails, [check credentials and access](iiko-errors.md#connection).
 
-Click **Next**. If the check fails, [check credentials and access](iiko-errors.md#connection). If a restaurant is missing, ask your iiko partner to check the key's access to its organization.
+<span id="terms"></span>
 
 ### 2. Venue connections { #terminals }
 
-Under **Order destinations**, first select the **iiko organization** for each store or chain. The **iiko terminal** field then lists only that organization’s terminals. Select a terminal even if there’s only one.
+An **iiko organization** is your restaurant in iiko. An **iiko terminal** is the iikoFront terminal group that receives orders; it can include several physical tills. Ask the iiko administrator which group to use.
 
-Changing or clearing the organization clears the terminal in that row only. If a saved terminal is no longer valid, the wizard shows its name or ID below the field. Check the organization and select a terminal again.
-
-When you save, the CRM checks every row with iiko. If it can’t verify a single mapping, none of your changes are saved. Correct the indicated row or [check the connection](iiko-errors.md#connection) and try saving again.
-
-Under **Menus and prices**, select an **External menu** for each organization. If only one menu is available, it is selected automatically. To use the external menu's own prices, leave **Price category** empty. The field shows **Menu prices**. All terminals of one organization within this connection share the same menu and price category. Save the connection and run a [full import](#import-products).
+1. Under **Order destinations**, select the **iiko organization** for each store or chain, then the **iiko terminal**. Select a terminal even if there is only one. If an organization is missing, ask your iiko partner to check the key's access to it.
+2. Under **Menus and prices**, select an **External menu** for each organization. To use that menu's own prices, leave **Price category** empty.
 
 | Operating setup | Mapping |
 |---|---|
-| One restaurant handles orders together | Store → restaurant organization → its group |
-| Independent restaurants | A separate store for each → its organization and group |
-| Two storefronts share a checkout | Both → one organization and group; their stop list is shared |
-| Separate groups for dine-in and pickup | Separate Tellem stores with matching mappings; agree on the setup with the Tellem team |
+| One restaurant | Store → restaurant organization → its terminal |
+| Independent restaurants | A separate store for each → its organization and terminal |
+| Several stores with a shared till, separate or in one chain | All → one organization and terminal. They share a stop list, but [stock from iiko is not updated](#stock). Agree on the setup with the Tellem team |
+| Different tills for dine-in and pickup | Separate Tellem stores, each with its own terminal. Agree on the setup with the Tellem team |
 
-!!! note "Mapping limits"
-    Complete every row shown in the wizard. Each store has one organization and one group; orders are not distributed by checkout or fulfillment method. A second configuration does not add another terminal to the store.
+Each store has one iiko terminal: CRM cannot distribute its orders by till or fulfillment method.
+
+When you save, CRM checks every row with iiko. If even one cannot be confirmed, none of your changes are saved. Correct the indicated row or [check the connection](iiko-errors.md#connection) and save again.
 
 ### 3. Payments { #payments }
 
-For each **online payment by link** method, select an **iiko payment method** for the corresponding store's organization.
+For each online payment method that uses a link, select an **iiko payment method**. Agree on two options with the person responsible for the till:
 
-Agree on two options with the person responsible for the checkout:
+- **Payment processed outside iiko**: another system has already collected the payment.
+- **Receipt issued outside iiko**: another system also issues the fiscal receipt. Leave this off if iiko issues it.
 
-- **Payment processed outside iiko**: an external system has already collected payment.
-- **Receipt issued outside iiko**: an external system also issues the fiscal receipt. Leave this off if iiko issues it.
-
-With payment on receipt only, there is nothing to map: continue, and the cashier will collect payment. Any online method added later needs its own mapping.
+If customers pay only on receipt, there is nothing to map: continue to the next step.
 
 ### 4. Notifications { #notifications }
 
-Add responsible staff, stores, and channels using the [notification recipient guide](crm-notifications.md#seller-recipients). These are the same settings as **Settings → Notifications → iiko errors**.
+Add the staff who should learn about failures and [choose their stores and channels](crm-notifications.md#seller-recipients). Without recipients, nobody receives error messages. The same list is available under **Settings → Notifications → iiko errors**.
 
-??? example "Recipient channels and stores"
+Click **Save**.
 
-    The shared recipient settings with demo data. The interface is in Russian.
+## After saving { #after-saving }
 
-    <figure markdown="span">
-    [![Recipient settings: Telegram and email selected for the demo store.](../../media/iiko-setup/notifications.en.png){ width="1280" height="720" loading=lazy }](../../media/iiko-setup/notifications.en.png)
-    </figure>
+1. If CRM already has products, [link them by article code](#link-existing-products) right away. CRM imports the menu by itself every hour. If a product's article code does not match the iiko code by then, a new card appears for the dish, and the old one can no longer be linked to it.
+2. [Import the menu](#import-products).
+3. [Check the stop lists](#setup-stop-list).
+4. [Place a test order](#launch-check).
 
-You can save the connection without recipients, but nobody will receive error messages.
+!!! warning "If you add a store or online payment method later"
+    Open **Configure** and complete the new rows: the connection card does not warn you about them. Until then, the new store shows no products, and orders paid by the new method are not sent to the till.
 
-Click **Save**. CRM validates all steps and returns to any incomplete step.
+### Check the stop lists { #setup-stop-list }
 
-### Check stop lists after saving { #setup-stop-list }
+On the connection card, open **Actions → Stop lists**. Each venue must have a last update time. **Not loaded yet** does not mean that the stop list is empty: click **Refresh now** and open the stop lists again to see the result. For details, see [how stop lists work](#-).
 
-On the connection card, open **Actions → Stop lists**. Check each venue and its successful update time. **Not loaded yet** does not confirm an empty stop list. **Refresh now** queues a request; reopen stop lists to see its result.
+### Place a test order { #launch-check }
 
-**Hourly** mode means instant updates are not connected; see [how stop lists work](#-).
+Place an order in each store and check that:
 
-### Check before the first production order { #launch-check }
-
-For each store → organization → terminal mapping, place an agreed test order and check:
-
-- The receiving checkout, items, and total.
-- Payment collected by the cashier on receipt, or the correct online payment type.
-- Receipt issuance as agreed and the status returning to CRM.
-- The current stop list and error recipients for the required store.
-
-New stores or online methods are not connected automatically: open **Configure** and complete new rows. The card shows incomplete setup and stop list update problems. Deleting the configuration stops order transfer for its stores.
+- the order reached the right till with the correct items and total;
+- the cashier collected payment on receipt, or the order has the correct online payment type;
+- the receipt was issued as agreed;
+- the order status returned to CRM.
 
 <span id="products"></span>
 
-## Products { #_2 }
+## Menu and products { #_2 }
 
-While iiko is connected, products come from the restaurant menu. You cannot create, copy, or upload from a file an ordinary product: [add products from the menu](#import-products) or [link your existing catalog](#link-existing-products). Buyers cannot check out a product without an iiko link: CRM checks the whole order before creating it and before payment, and the cart is kept if the check fails. A store without a [link to an iiko venue](#terminals) shows no products.
-
-Change linked product data in iiko: the menu import updates the name, description, price, article code, category, weight, nutrition facts, sizes, and extras. In the CRM product card you can change only:
-
-- the variant photo, if iiko had no photo for this dish or size during the import. Once iiko has a photo, the import replaces the main photo and photo editing becomes unavailable;
-- the [store quantity](inventory.md#by-store). It applies until the next full menu import.
-
-**Catalog → Products → Create → Add from iiko** opens the list of connections: choose a restaurant and import its menu or link products. Orders use Tellem prices.
+Manage dishes in iiko: the menu import transfers them to CRM. While iiko is connected, you cannot create or copy an ordinary product or upload one from a file.
 
 <span id="import-menu"></span>
 
-### Add or update a restaurant menu { #import-products }
+### Update the menu { #import-products }
 
-After you save the connection, CRM updates the configured restaurants' menus once an hour and when iiko sends a menu change event. No open window is required. If events are not connected or are missed, hourly updates continue. To start an update manually, follow the steps below. View the results under **Integrations → iiko → Operation history**.
+CRM updates the menu once an hour and when iiko reports a menu change. To avoid waiting, start an import yourself:
 
-Open an import's **Details** in history to see created and changed menu items, automatic archiving and restoration, reasons, and links to products. Totals cover the entire menu. If there are too many diagnostic rows, the report shows how many were omitted; all created and changed menu items are retained.
+1. In **Integrations → iiko**, click **Import products** in the restaurant's row.
+2. Under **Entire menu**, click **Add products from iiko**. Keep the window open until the report appears: closing it stops the import.
+3. Review errors and warnings in the report. Compare the prices of dishes, sizes, and paid extras with the iiko menu.
 
-!!! warning "Import enables product visibility"
-    Publish the menu in iiko when it is ready for sale. A full import, including an automatic update, can immediately show new items in the storefront if they are visible in iiko and in stock. The import enables **Show in catalog** for items visible in iiko, including product cards previously hidden in CRM. To change a linked product's name, description, or price, make the change in iiko and repeat the import.
+Reports of all imports, including automatic ones, are kept in **Operation history**: select a record and click **Details**.
 
-1. In **Integrations → iiko**, find the restaurant on the connection card and click **Import products** in its row.
-2. Under **Entire menu**, click **Add products from iiko**. The import starts when the results window opens.
-3. Review created and updated products, skipped items, errors, and warnings in the report. Find a product by name or article code and select its row to preview the photo, price, stock, extras, and sizes. Where available, compare the price of a regular item, the prices for each size of a dish, and the price of a paid extra with the external menu. Use the button that opens the product card to check it in the catalog.
+!!! warning "Publish a menu in iiko only when it is ready for sale"
+    New dishes visible in iiko may appear to customers immediately. If iiko confirms that the menu is empty, CRM removes the previous dishes. If loading fails, the assortment is kept; if the menu is incomplete, CRM does not remove missing dishes.
 
-If the import stops, read the message in the results window. If iiko returned no menus, check that the menu is published in iiko and that the connection can access it. If CRM asks you to select an external menu, select it under **Menus and prices** in the connection settings. If iiko denied access, check the connection's permissions for the selected restaurant and menu. Then run the import again.
+What the import does with CRM data:
 
-???+ example "Example: selecting and importing the entire menu"
+| Data | Result |
+|---|---|
+| Name, description, category, price, article code, weight, nutrition facts, sizes, extras | Replaced with iiko data. You cannot change them in CRM |
+| Main photo | Replaced with the iiko photo. You can upload your own only if iiko has none |
+| **Show in catalog** | Turned on for all dishes visible in iiko, even if the card was hidden |
+| **On sale** | Turned off for dishes hidden in iiko and turned on when they are shown again. If you turned it off yourself, the import does not turn it on |
+| Quantity | Replaced for products added from the menu. Kept for linked products whose quantity you manage manually |
+
+CRM takes the category order from the iiko menu groups. A group photo is added only to a category without its own image.
+
+??? example "Example: selecting and importing the entire menu"
 
     The recording shows the Russian interface.
 
@@ -157,69 +152,83 @@ If the import stops, read the message in the results window. If iiko returned no
     [![Selecting the external menu, starting a full import, and viewing the results in CRM](../../media/crm/iiko-menu-import.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-menu-import.en.gif)
     </figure>
 
-CRM adds missing products and categories, including dishes with sizes and supported extras. Categories with the same name are reused. Repeating the import updates names, descriptions, categories, prices, photos, sizes, extras, and availability without duplicates. Prices retain the fractional precision of the store currency. If iiko has no photos or the complete set cannot be downloaded, the existing CRM card keeps its photos.
+### Remove a dish from sale { #stop-selling }
 
-During a full import, CRM uses the external iiko menu's group order when one is set. Categories stay in their existing branches. To change the order, rearrange the groups in iiko, publish the menu, and repeat the import. Changing the order of a shared category affects every menu that uses it.
+**Temporarily.** Add the dish to the iiko stop list or turn off **On sale** under [**Catalog → Inventory → By stores**](inventory.md#remove-a-product-from-sale). Do not set the quantity to 0 for a product added from the menu: the next import replaces it.
 
-During a full import, CRM adds group photos from the iiko menu to categories without images and keeps existing category photos. If a photo is missing, check the group's name and image in the published iiko menu, then repeat the import.
+**Permanently.** Remove the dish from the iiko menu: the import takes it off sale in this restaurant. If no restaurant has the dish, its card is archived. Return the dish to the menu, and the card is restored. You cannot copy, delete, archive, or restore iiko products manually.
 
-If a dish or size is missing from the catalog, open the import's **Details**. If one size has an error, CRM continues updating the other sizes. If the report shows an error, correct the data in iiko and repeat the import.
+### A dish did not appear or disappear { #missing-dishes }
 
-If an extra has no price, CRM removes it from the available choices. For example, coffee and the other syrups stay on sale if the remaining choices meet the selection rules. If the rules can't be met, CRM skips the dish or size. For an existing item, CRM takes it off sale and keeps its product card and stock. You can find the dish, size, and extra in the report. After correcting the price in iiko, repeat the import or wait for the hourly update.
+If an import does not start or stops, follow the message in its window. Otherwise, open **Details** in the operation history:
 
-Confirmed removal of a dish or size from the selected menu removes it from the restaurant's assortment. When no store retains it in its assortment, CRM archives the product. If the restaurant shares a warehouse with another store, CRM preserves the shared assortment and notes this in the report. Returning a dish or size with its original iiko link restores the same card and preserves order history. You cannot copy, delete, manually archive, or restore linked products or their groups in CRM. Change the menu in iiko and update it in CRM. Stop lists and zero stock do not archive products by themselves.
+| What you see | Cause | What to do |
+|---|---|---|
+| The dish is missing; the report says “Article code is already used in CRM” | The catalog has a product with this article code that is not linked to iiko | [Link the product by article code](#link-existing-products). A dish with sizes cannot be linked: change the article code of the old product |
+| An extra cannot be selected; a dish or size is not sold | The extra has no price. If the selection rules cannot be met without it, the whole dish or size goes off sale | Set the extra's price in iiko |
+| A dish was removed from the iiko menu but is still sold | While the report has an error, conflict, or stock warning, CRM does not remove missing dishes. A dish also stays if the warehouse is shared with another restaurant | Resolve the cause shown in the report |
+| Stock warning | CRM did not receive the stop list or could not determine the warehouse. The previous quantity is kept | Check the [stop lists](#setup-stop-list) and [warehouses](#stock). If the warning concerns a stock transfer from an old warehouse, contact [support](https://t.me/tellem_tech_bot) |
+| The photo did not change | The iiko menu has no photo, or it could not be loaded | Check the photo in iiko |
 
-Restaurants of one connection with the same **External menu** and **Price category** settings share dish cards, while each store keeps its own availability and stop list. If a dish's data differs between their menus, the report shows a mismatch for that dish: CRM keeps its card unchanged until the data matches and updates the rest of the menu. Both stores keep the dish's previous price, while each store takes availability from its own restaurant's menu: a hidden or removed size goes off sale in that store only. A dish the store does not have yet appears there once the data matches. If a card is already used by another iiko connection or by a restaurant with another menu or price category, the report shows a conflict: CRM does not overwrite shared data. If one of the restaurants sharing cards gets another external menu or price category, imports of both stop with a conflict until the settings match again. If the previous assortment's source is unconfirmed, CRM does not remove that assortment. Check restaurant bindings before repeating the import.
+After correcting the cause, repeat the import or wait for the hourly one.
 
-The import updates inventory at the warehouse of the store linked to the iiko terminal. If one terminal serves several points of sale, set them to use the same warehouse. Use a separate warehouse for each terminal binding. Check the result under **Catalog → Inventory → By stores**.
+### Stock { #stock }
 
-CRM rounds positive iiko limits down to whole units, sets zero for stopped items, and shows a nominal quantity for items without a limit. That quantity may differ from the actual number of portions. CRM tracks quantities per size. A full import replaces quantities for imported items, including values entered manually. CRM keeps the quantities for previously linked products whose stock you manage manually in CRM.
+CRM records stock from iiko in the warehouse that is created together with a store. Each iiko terminal must have exactly one such warehouse. The import does not update stock if:
 
-CRM enables **On sale** for new items that are visible in iiko. If you hide a group, dish, or size in iiko, the import turns off **On sale** for those items under **Inventory**. When you show an item in iiko again, the import turns the setting back on only where it previously turned it off.
+- the terminal is mapped to different stores or to a chain with several stores;
+- the same store is mapped to two terminals: on its own and as part of a chain.
 
-If you see a stock warning, CRM keeps the product cards and previous quantities for the affected terminals. Open **Details** in the operation history and check the store's warehouse mapping and the iiko stop list. After fixing the issue, repeat the import or wait for the hourly update. If the warning concerns a transfer from an old warehouse, contact support.
+During the import, CRM takes quantities from the iiko stop list, separately for each size:
 
-!!! warning "An empty menu removes products from sale"
-    If loading fails, CRM keeps the existing assortment. If the menu is incomplete, CRM waits for a complete import before removing missing items. If iiko confirms that the selected menu is empty, CRM removes the previous items. Check a menu's contents before switching to it.
+- a dish with a limit gets the whole part of the limit;
+- a stopped dish gets 0;
+- a dish without a limit gets 999. This is a nominal stock level, not the number of portions.
 
-Closing the window stops the import started from that window while preserving completed work. An independent automatic update continues running. Running the import again adds the remainder without duplicates. The summary shows processed sizes and extras; after a stop or errors, review the unprocessed part.
+For a dish with sizes, set a limit in iiko for each size. If the limit is set only for the whole dish, sizes without their own limit get 0 and are not sold.
 
-### Link existing products { #link-existing-products }
+### Link products that are already in CRM { #link-existing-products }
 
-In the restaurant row, click **Import products → By article code**. Linking starts when the results window opens.
+!!! warning "The import replaces prices, descriptions, and photos"
+    Linking itself does not change product cards. But the next import, manual or hourly, [replaces their data](#import-products) with iiko data. Before linking, check prices, descriptions, and photos in the iiko menu. You cannot change or undo a link in CRM.
 
-Each product or variant's article code must exactly match its iiko code, including leading zeros, case, and spaces. The whole catalog is checked, including hidden and archived items. Dishes with sizes cannot be linked this way: use [menu import](#import-products).
+1. Check article codes. The code of a product or of each variant must exactly match the dish code in iiko, including leading zeros, case, and spaces.
+2. In the restaurant's row, click **Import products**, then **Link existing products** under **By article code**.
+3. Review skipped products in the report, correct the causes, and repeat. Existing links are kept.
+4. [Import the menu](#import-products). Until then, customers cannot order the linked dishes.
 
-Linking preserves product cards, prices, photos, stock, and history; no new products are created. Review linked and skipped items in the report. Correct empty or ambiguous codes and other reported causes, then repeat: existing links remain. If menu retrieval fails, the catalog is unchanged. To load extras for linked products, run a [full import](#import-products), allowing for its effect on prices and product visibility.
+CRM checks the whole catalog, including hidden and archived products. Dishes with sizes cannot be linked this way: the menu import adds them.
 
 ### Sizes and extras { #sizes-and-extras }
 
-A full import creates dish sizes as product variants with their own prices and stock. Change the size selection in iiko: after the next full import, removed sizes become unavailable, while returning sizes keep their existing cards. You cannot create or delete these variants manually in CRM.
+Dish sizes become product variants with their own price and stock. You cannot create or delete such a variant in CRM: change the sizes in iiko and [update the menu](#import-products). Extras do not become separate products.
 
-Open the linked product’s **Modifiers** tab and click the name of an extra. The window shows its **Sale status**, prices by size, and photo if the menu includes one. Expand **Selection rules** to check how many units a customer can add. CRM updates the status when it imports the iiko menu. If a price is missing, **Reason for unavailability** tells you where to set it. To change the extra, edit it in iiko and [update the menu](#import-products).
+To check an extra, open the **Modifiers** tab of the product card and click the extra's name. If the extra cannot be selected, see **Reason for unavailability**. Extras are also changed in iiko.
 
-??? example "View an extra imported from iiko"
+Customers choose sizes and extras in the [product card and cart](../app/ui-and-pages.md#product-card). Promotions and birthday discounts reduce the price of the dish or size, but not of extras.
 
-    <figure markdown="span">
-    [![An administrator opens an imported iiko extra and checks its price and selection rules.](../../media/crm/iiko-modifier-detail.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-modifier-detail.en.gif)
-    </figure>
+??? note "Several restaurants with one menu"
 
-Customers cannot order a linked dish before the first full import. Extras do not create separate catalog products.
+    Restaurants with the same **External menu** and **Price category** share dish cards. Each keeps its own availability and stop list.
 
-Customers choose sizes and extras in the [product card and cart](../app/ui-and-pages.md#product-card). CRM orders show the selected size, extras, and their quantities. Promotions and birthday discounts reduce the dish or selected size price; extras are added without that discount.
+    - **The dish's data differs in iiko.** The card and price do not change until the data matches, and the dish does not appear in a restaurant that did not have it yet. The rest of the menu is updated. Make the dish's data identical in iiko.
+    - **Restaurants have different menus or price categories but share a dish.** The import stops with a conflict. If you changed the menu of one restaurant that shares cards, both imports stop. Select the same menu and price category for both.
 
 ## Orders { #_3 }
 
-Mapped stores send orders without a separate custom integration. **In establishment** and **Pickup** are supported. In iikoFront, the number is **T** followed by the CRM number, with **Tellem** as the source; customer contacts and comments are included.
+At the till, the order number is **T** followed by the CRM number, and the source is **Tellem**. Items at Tellem prices, customer contacts, and the comment are sent.
 
-| Payment | When the order is sent | Further processing |
+| Payment | When the order is sent to the till | Who closes the bill in iiko |
 |---|---|---|
-| On receipt | Immediately as **New**, without payment | The cashier collects payment and closes the order |
-| Online by link | After **Paid** | Closes automatically; [payment mapping](#payments) is required |
+| On receipt | Immediately, as **New** | The cashier, after collecting payment |
+| Online by link | After **Paid** | CRM, as soon as iiko accepts the order. [Payment mapping](#payments) is required |
 
-An order closed in iiko becomes **Completed** in CRM; a canceled or deleted one becomes **Canceled**. CRM also checks statuses if an event is delayed; closing again does not award bonuses twice.
+- An order closed in iiko becomes **Completed** in CRM; a canceled or deleted one becomes **Canceled**.
+- For an order paid online, **Completed** means that the bill is closed, not that the order was handed over. Check readiness and handover at the till.
+- Canceling an order in CRM does not cancel it at the till: cancel it in iiko as well.
 
-If iiko accepted an order but reported an error, its status becomes **Pending processing**, or **Getting ready** with one open warehouse. The reason appears in history and a notification. [Check the order at the checkout](iiko-errors.md#first-check) before resending; a transfer error does not mean the customer needs to pay again.
+!!! warning "The order list does not show a failed transfer"
+    The status stays the same or changes to **Pending processing**, or to **Getting ready** if there is only one store. An **iiko errors** notification and the operation history report the failure. CRM does not send the order again: [check the till and follow the instructions](iiko-errors.md#first-check). The customer does not need to pay again.
 
 ## Tables and QR codes { #qr- }
 
@@ -227,14 +236,14 @@ If iiko accepted an order but reported an error, its status becomes **Pending pr
 
 ## Stop lists { #- }
 
-A stop list contains dishes whose sale is restricted by the checkout. At zero or lower quantity, CRM hides the dish in every store using that terminal, even if showing products with zero stock is enabled. A positive quantity limits purchases at checkout. A size-specific stop applies to that size; a general dish stop applies to all its sizes. Hiding individual extras through the stop list is not supported.
+CRM hides a dish with a quantity of zero or less in every store that uses this terminal, even if showing products with zero stock is enabled. A positive quantity limits purchases at checkout. A size stop applies only to that size; a dish stop applies to all sizes. Extras are not hidden by the stop list.
 
-After a stop is removed, CRM availability settings apply again: manual disabling, warehouse stock, and reservations. A stop list update alone does not overwrite warehouse stock; products added from the menu receive stock updates during [import](#import-products).
+Changes arrive from iiko immediately. If the connection card says “Stop lists update once an hour”, instant updates are not connected, for example because iiko already has another event recipient: Tellem does not replace it. If an update fails, the last received list stays in effect. You can refresh it manually in the [connection's stop lists](#setup-stop-list).
 
-Updates arrive through iiko events and hourly checks. If iiko already has another event recipient, Tellem preserves it and uses hourly checks. On failure, the last successful list stays in effect. For a manual check, open the [connection's stop lists](#setup-stop-list).
+If a stop was removed but the dish did not return, check that **On sale** is turned on. Then wait for the hourly import or [update the menu](#import-products): the quantity is updated with it.
 
-CRM checks the cart before creating an order and payment link. If a dish is unavailable, the customer must remove it or reduce its quantity; if the check fails, they must try checkout later.
+At checkout, CRM checks availability in iiko once more. If there is not enough of a dish, the customer must remove it or reduce the quantity. If iiko does not respond, the order cannot be placed.
 
 ## If something does not work { #_4 }
 
-Open the [instructions for the error cause](iiko-errors.md). Under **Integrations → iiko → Operation history**, find the record by order and time. A successful operation does not confirm that the order reached the checkout: [check with the cashier](iiko-errors.md#first-check) before resending.
+Open the [instructions for the error cause](iiko-errors.md). A **Success** result in the operation history does not confirm that the order reached the till: [check with the cashier](iiko-errors.md#first-check).

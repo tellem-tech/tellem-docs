@@ -8,7 +8,7 @@ description: "Set up a free delivery example in Tellem: order value threshold, c
 
 # Set up free delivery { #set-up-free-delivery }
 
-Set the amount at which the store pays for delivery on the buyer's behalf. At checkout, buyers see how much more is needed to reach the threshold.
+Set the amount from which the store pays for delivery instead of the customer. At checkout, customers see how much more is needed to reach the threshold.
 
 Where: **Settings → Delivery → required fulfillment method → General**.
 
@@ -26,11 +26,17 @@ Where: **Settings → Delivery → required fulfillment method → General**.
 
 ## Set the threshold { #set-the-threshold }
 
-1. Enter an amount in “Free delivery from”, for example ₽1,500, and click “OK”. The currency appears next to the field: enter a number only.
-2. Check that the method is [enabled for the required chain](stores-and-delivery.md).
-3. Review the [calculation rules and restrictions](delivery.md#free-delivery), then open checkout in the application.
+1. In **Free delivery from**, enter an amount, for example 1500, and click **OK**. An empty field or 0 turns the condition off.
+2. Check that the method is [enabled in the required chain](stores-and-delivery.md#fulfillment-methods).
 
-Each fulfillment method, your own or a carrier's, has its own threshold. An empty field or 0 disables the condition and hint. For free delivery, the store pays the carrier's charge, so account for this expense when choosing the amount.
+Each fulfillment method, your own or a carrier's, has its own threshold. With free delivery, the store pays the carrier's charge: take it into account when you choose the amount.
+
+How CRM applies the threshold:
+
+- the product total is counted after discounts and with the payment method's fee, but without delivery and before bonuses are redeemed;
+- the threshold takes priority over the prices on the **Price** tab;
+- for [CDEK pickup points](delivery.md#cdek), the threshold applies only in the default delivery country; in other countries, the customer pays the price calculated by CDEK;
+- existing orders are not recalculated when you change the threshold.
 
 <span id="what-the-buyer-sees"></span>
 
@@ -41,8 +47,4 @@ Each fulfillment method, your own or a carrier's, has its own threshold. An empt
 
 ## Check in the application { #check-in-the-application }
 
-For example, with a ₽1,500 threshold and ₽1,200 in products, the hint suggests adding another ₽300.
-
-Delivery becomes free when the threshold is reached. In this example, ₽1,600 in products meets the condition: the hint changes to “Free delivery”, and “Cost details” shows delivery at ₽0.
-
-The hint updates when products, discounts, and payment methods change. Switching fulfillment methods uses that method's threshold. While the application recalculates the amount, buyers see the general condition “Free delivery on orders from …”.
+Add products to the cart and open checkout. With a ₽1,500 threshold and ₽1,200 in products, the customer sees that ₽300 more is needed for free delivery. With ₽1,600 in products, “Free delivery” appears, and “Cost details” shows delivery at ₽0.

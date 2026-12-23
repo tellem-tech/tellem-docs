@@ -1,74 +1,58 @@
 ---
-description: "Configure Tellem fulfillment and free delivery, connect carriers, and manage shipments."
+description: "Set up fulfillment methods and free delivery in Tellem, connect carriers, and manage CDEK and Yandex Delivery shipments."
 ---
 
 <span id="_1"></span>
 
 # Delivery { #delivery }
 
-Order fulfillment methods include your own courier delivery and pickup, as well as CDEK, Yandex, Ozon, and Russian Post. CRM creates shipments and updates order statuses for CDEK and Yandex Delivery.
+Set up order fulfillment methods: your own, such as a courier or pickup, or through CDEK, Yandex, Ozon, and Russian Post. For CDEK and Yandex Delivery, CRM creates [shipments](#shipments) and updates order statuses itself.
 
-Open **Settings → Delivery** to configure a method. Check shipments created in CRM under **Delivery information** in the order.
+Open **Settings → Delivery**.
 
 <span id="_2"></span>
 
 ## Fulfillment methods { #fulfillment-methods }
 
-Select **New method → Custom fulfillment method**, **CDEK**, **Ozon**, **Yandex**, or **Russian Post**. A new method is disabled in every store chain: enable it in the store chain's settings ([Stores](stores-and-delivery.md)). Built-in methods and methods used in orders cannot be deleted.
+1. Click **New method → Custom delivery method**.
+2. On the **General** tab, set the name, type, delivery time, and base price. The type determines [which details the customer enters](../app/checkout.md#delivery-method).
+3. If the price depends on the order amount, add **From order amount → Delivery price** thresholds on the **Price** tab. The highest reached threshold applies; below all thresholds, the base price applies. For example, a courier costs ₽300 and is free from ₽2,000.
+4. For the **Delivery** type, list the regions and cities you deliver to on the **Regions** tab. An empty list means delivery everywhere; an empty field in a row means any value. The restriction does not apply to other types of custom methods.
+5. Save the method and [enable it in every chain that needs it](stores-and-delivery.md#fulfillment-methods): a new method is off everywhere.
 
-To change the order at checkout, select a method under **Settings → Delivery** and click **Move up** or **Move down**. On a phone, use the **Actions** menu. The order is saved immediately and applies to all store chains; customers see the methods enabled for their chain. The app selects the first suitable method, including pickup point delivery that still requires a city or point selection.
-
-For a **Custom fulfillment method**:
-
-1. Under **General**, set a name, type, conditions, and base price. The type determines [which details the customer enters](../app/checkout.md).
-2. Under **Price**, add **Order amount from → Delivery price** thresholds if needed. The highest reached threshold applies; below all thresholds, the base price applies. Example: courier delivery costs ₽300 and is free from ₽2,000.
-3. Under **Geography**, limit regions and cities. An empty list allows the method everywhere; an empty field in a row means any value.
-
-???+ example "Example: a custom fulfillment method"
+???+ example "Example: a custom delivery method"
 
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating a fulfillment method: New method, then Custom fulfillment method, the name, the Delivery type, time and base price, a price threshold on the Price tab; the method is turned on in the chain, and the app shows its price and time among the fulfillment methods.](../../media/crm/crm-delivery-method.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-delivery-method.en.gif)
+    [![Creating a fulfillment method: New method, then Custom delivery method, the name, the Delivery type, time and base price, a price threshold on the Price tab; the method is turned on in the chain, and the app shows its price and time among the fulfillment methods.](../../media/crm/crm-delivery-method.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-delivery-method.en.gif)
     </figure>
 
-**Carriers**:
+Checkout starts with the first suitable method selected, so put the most popular one higher. Select a method in the list and click **Move up** or **Move down** (on a phone, use the **Actions** menu). The order is saved immediately and applies to all chains.
 
-| Carrier | What the customer gets | Type | Shipments in CRM |
-|---|---|---|---|
-| CDEK | A rate for delivery to the door or a pickup point | Delivery or Pickup, depending on the rate | Yes |
-| Yandex (Across Russia) | A pickup point | Pickup | Yes |
-| Ozon | A pickup point | Pickup | No |
-| Russian Post | Delivery to an address, calculated by postal code | Delivery | No |
-
-For CDEK and Yandex pickup points, the customer selects a city from suggestions, then finds a point by street, name, or code. A home address is not required ([Checkout](../app/checkout.md)). **Geography** restrictions use the location of the selected pickup point.
-
-The carrier calculates price and delivery time; **Geography** restrictions still apply. Under **Integration**:
-
-- Disable **Test mode** for live CDEK and Yandex credentials. Ozon has no test mode; for Russian Post, it does not affect the calculation.
-- Set a default product weight and box dimensions. The order is calculated as one package: CRM sums product weights including quantities, using the default for missing weights. One set of dimensions applies to the order.
-
-Keep carrier passwords and keys secret; do not include them in screenshots.
-
-**Check connection** calculates a sample delivery and shows its price and delivery time. This check never creates a shipment.
-
-Changing the CDEK account, Yandex token, or **Test mode** stops tracking existing shipments: their status becomes **Needs attention**. Complete active deliveries first or arrange the change with the Tellem team.
+Built-in methods and methods used in orders cannot be deleted. Turn off a method you do not need in the chain, and customers will not see it.
 
 ## Free delivery for the customer { #free-delivery }
 
-Every fulfillment method has a **Free delivery from** field on the **General** tab.
-Enter an amount in the store's currency; leave the field empty or enter 0 to disable the condition.
-When the product total reaches the threshold, delivery costs the customer 0. The total includes discounts and payment fees,
-but excludes delivery and redeemed bonuses. This condition takes priority over the **Price** tab rules.
-The store pays the carrier's charge; an unavailable delivery method remains unavailable.
-
-At checkout, customers see how much more to add for free delivery. Each method has its own threshold; changing the setting does not recalculate existing orders.
-
-For [CDEK pickup points](#cdek), the threshold and tip apply only to the default country. In other countries, the customer sees the rate calculated by CDEK.
-
-[Example: use free delivery to increase order value](free-delivery.md).
+For each method, your own or a carrier's, you can set the product total from which delivery is free for the customer: [set the threshold](free-delivery.md). The store still pays the carrier's charge.
 
 ## Connect a carrier { #carrier-setup }
+
+| Carrier | What the customer gets | Type | Shipments in CRM |
+|---|---|---|---|
+| CDEK | Delivery to the door or to a pickup point | Delivery or Pick up, depending on the tariff | Yes |
+| Yandex (Across Russia) | A pickup point | Pick up | Yes |
+| Ozon | A pickup point | Pick up | No |
+| Russian Post | Delivery to an address | Delivery | No |
+
+1. Click **New method** and select the carrier.
+2. On the **Integration** tab, enter the carrier's details (see the tabs below). Keep passwords and keys secret and do not show them in screenshots.
+3. For CDEK and Yandex with live credentials, turn off **Test mode**: it is on in a new method.
+4. Set the default product weight and the box dimensions. CRM assumes that the whole order travels in one box: it adds up the product weights and uses the default weight for products without one.
+5. Click **Check connection**. CRM shows the price and time of a sample delivery; no shipment is created. Repeat the check whenever you replace the credentials: on saving, CRM does not notice, for example, a wrong Yandex token, and customers would be the first to see the error.
+6. Save the method and [enable it in the chains that need it](stores-and-delivery.md#fulfillment-methods).
+
+The carrier calculates the price and delivery time, and the **Regions** tab limits delivery as it does for custom methods. For CDEK and Yandex pickup points, CRM checks the address of the point, not of the customer.
 
 === "CDEK"
 
@@ -76,20 +60,18 @@ For [CDEK pickup points](#cdek), the threshold and tip apply only to the default
 
     ### CDEK { #cdek }
 
-    On the **Integration** tab, enter the **Account** and **Secret password** from your CDEK account and select a **CDEK rate**, such as **Parcel — warehouse to warehouse (136)**. **Refresh rates** reloads the list. Warehouse means a CDEK point; door means an address. The rate determines the method's type: door delivery is **Delivery**, and delivery to a pickup point is **Pickup**. Parcel locker rates are not supported. Automatic registration works only for rates from a door or warehouse to a door or pickup point.
+    1. On the **Integration** tab, enter the **Account** and **Secure password** from your CDEK account.
+    2. Select a **CDEK tariff**, for example “Посылка — склад-склад (136)” (parcel, warehouse to warehouse). Warehouse means a CDEK point; door means an address. A tariff to the door gives the Delivery type, a tariff to a pickup point gives Pick up. Tariffs to parcel lockers are not supported, and CRM does not create shipments with tariffs from parcel lockers.
+    3. Enter the **Sender postal code**: it is required.
+    4. For CRM to create shipments, also complete:
+        - **Sender name** and **Sender phone**;
+        - **Sender city**: the full city name;
+        - for tariffs from a warehouse, **CDEK drop-off point**, where you hand over parcels (this is not the customer's pickup point);
+        - for tariffs from a door, **Sender street address**.
 
-    For a pickup point rate, open the **General** tab. First check in your CDEK account that your contracted rate covers the countries you want to add. Add them under **Additional delivery countries**. Customers see the country list at [checkout](../app/checkout.md#delivery-method).
+    Without the details from step 4, the price is calculated, but no shipment is created after payment.
 
-    **Default delivery country** starts as Russia. If you select another country, the previous one moves to **Additional delivery countries**. To stop shipping to the previous country, remove it from that list.
-
-    **Sender postal code** is required. For automatic shipments, also complete:
-
-    - **Origin city**: the full city name.
-    - **Sender name** and **Sender phone**.
-    - For warehouse-origin rates, **CDEK origin point**, where you hand over the parcel. This is not the customer's pickup point.
-    - For door-origin rates, **Full sender address**.
-
-    If registration fails after payment because these details are missing, see **Diagnostic message** under [Delivery information](#delivery-information). Rate calculation can proceed without these details.
+    **Delivery to pickup points in other countries.** Check in your CDEK account that your contracted tariff covers the countries you need, then add them to **Additional delivery countries** on the **General** tab. If you change **Default delivery country** (Russia at first), the previous country moves to the additional ones. To stop delivering there, remove it from the list.
 
 === "Yandex"
 
@@ -97,22 +79,29 @@ For [CDEK pickup points](#cdek), the threshold and tip apply only to the default
 
     ### Yandex { #yandex }
 
-    Connect your company and accept the offer in your Yandex Delivery account ([Yandex guide](https://yandex.ru/support/delivery-profile/ru/other-day/how-to-join)). A successful rate check in CRM does not mean shipment creation is available.
+    1. In your Yandex Delivery account, connect your company and accept the offer ([Yandex guide](https://yandex.ru/support/delivery-profile/ru/other-day/how-to-join)). Without this, the price may be calculated, but shipments will not be created.
+    2. On the **Integration** tab, enter the **API token** for Across Russia delivery. A test token works only with **Test mode** on, a live token only with it off.
+    3. Select an **Origin station**: your warehouse or an acceptance point. The list appears after you enter the token.
+    4. In **Packaging weight, g**, enter the weight of the empty box: CRM adds it to the product weight.
 
-    Enter the **API token** for **Across Russia**, using the selected environment, then select an **Origin station**: a warehouse or acceptance point. After entering the token, use **Refresh stations**. **Packaging weight, g** is added to the product weight.
-
-    A Yandex shipment does not call a courier. If you use your own warehouse, configure dispatches in your Yandex account.
+    CRM does not call a Yandex courier. If you ship from your own warehouse, configure dispatches in your Yandex account.
 
 === "Ozon"
 
     ### Ozon { #ozon }
 
     1. In Ozon Delivery for Business, create a delivery method and note its identifier.
-    2. In the Ozon private applications section, create an application with `delivery-api.delivery`, `delivery-api.delivery-point`, and `delivery-api.order` access. Copy its Client ID and Client Secret.
-    3. Select **New method → Ozon** and complete **Client ID**, **Client secret**, and **Shipping method ID**. When saving, CRM requests a token from Ozon; invalid credentials cannot be saved. Each dispatch point needs its own configuration.
-    4. For **Check connection**, complete **Test recipient phone** with a number registered with Ozon, and **Test pickup point ID**. The sample calculation uses the default box; it does not confirm the final price for a real order.
+    2. In the Ozon private applications section, create an application with `delivery-api.delivery`, `delivery-api.delivery-point`, and `delivery-api.order` access; copy its Client ID and Client Secret.
+    3. On the **Integration** tab, enter **Client ID**, **Client secret**, and **Shipment method ID**. Create a separate method for each dispatch point.
+    4. For **Check connection**, complete **Test recipient phone** (a number registered with Ozon) and **Test pickup point ID**.
 
-    The customer needs a Russian phone number registered with Ozon. Frequent checks of different numbers temporarily make the method unavailable. An order cannot be placed with Ozon until the calculation succeeds. Pickup points take time to load after connection: customers may see **The Ozon pickup point list is loading. Try again in a minute.** Only pickup points are available; couriers and parcel lockers are not supported. The price includes delivery and insurance based on the product total. Ozon's final rate at acceptance may differ from the estimate.
+    Keep in mind:
+
+    - The customer needs a Russian phone number registered with Ozon. An order cannot be placed until the calculation succeeds.
+    - Frequent checks of different numbers temporarily make the method unavailable.
+    - Pickup points take time to load. Until then, customers see “Ozon pickup points are loading. Retry in a minute.”
+    - If customers find no pickup points in any city, check **Shipment method ID**.
+    - The price includes insurance based on the product total. Ozon's final rate at acceptance may differ from the estimate.
 
 === "Russian Post"
 
@@ -120,51 +109,51 @@ For [CDEK pickup points](#cdek), the threshold and tip apply only to the default
 
     ### Russian Post { #russian-post }
 
-    Only price and delivery time calculation through Russian Post's public calculator is supported. It uses the recipient's postal code, so the customer must include that code in their address. Russian Post pickup points are not available.
+    CRM calculates the price and delivery time with Russian Post's public calculator. The customer must include a postal code in the address; otherwise nothing is calculated.
 
-    Complete **Calculation object code** (the shipment type in the calculator) and **Sender postal code**. **Declared value** provides insurance: a fixed amount, the order amount, or a percentage of it, capped by **Maximum declared value**. The object code must support declared value. When insurance is enabled, CRM checks this with Russian Post and will not save an unsupported configuration.
+    1. Enter the **Calculation object code**, which is the shipment type in the Russian Post calculator, and the **Sender postal code**.
+    2. To insure the parcel, turn on **Declared value** and select a fixed amount, the order amount, or a percentage of it. **Declared value cap** limits the insured amount. If the object code does not support declared value, CRM will not save the settings.
+
+!!! warning "Do not change the account while deliveries are active"
+    After you change the CDEK account, the Yandex token, or **Test mode**, CRM stops tracking existing shipments: their status becomes **Needs attention**. If you have already changed the settings, restore the previous ones and [check with the carrier](#delivery-information) in each affected order. A new CDEK secure password does not affect tracking.
 
 <span id="_6"></span>
 
 ## Shipments { #shipments }
 
-CRM creates Yandex Delivery and CDEK shipments, including shipments to CDEK pickup points outside Russia. Create Ozon and Russian Post shipments in the carrier's account. Update those order statuses manually.
+CRM creates CDEK and Yandex Delivery shipments, including shipments to CDEK pickup points outside Russia. Create Ozon and Russian Post shipments in the carrier's account and change the status of those orders manually.
 
-The following rules apply to shipments in CRM.
+- **Creation.** CRM creates a shipment as soon as the order becomes **Paid**. The customer pays nothing on receipt; you pay for delivery under your contract with the carrier.
+- **Payment on receipt.** If the customer pays on receipt, or you accepted the order before it became **Paid**, no shipment is created. Create it in the carrier's account.
+- **Order status.** CRM requests the shipment status at the start of each hour. When the carrier accepts the parcel, the order becomes **In delivery**, and after delivery to the customer it becomes **Completed**. Arrival at a pickup point does not change the status. If you have already set **Pending pickup**, the order keeps it until delivery.
+- **Cancellation.** Canceling an order does not cancel its shipment: cancel it in the carrier's account. Manage waybills, labels, and parcel collection there too.
 
-- A shipment is created as soon as an order becomes **Paid**, without waiting for the hourly check. It is prepaid, with no cash on delivery: the customer pays nothing on receipt, and the carrier charges you under your contract.
-- If you accept an order before it becomes **Paid**, or use payment on receipt, no shipment is created automatically. Create it in the carrier's account. The order's section will show **Not created**.
-- CRM checks active shipments at the start of each hour. When the carrier accepts the parcel, the order becomes **In delivery**; when it is delivered, the order becomes **Completed**. Arrival at a pickup point does not complete the order. If the order is already **Pending pickup**, acceptance does not change its status, but delivery completes it.
-- Canceling an order does not cancel its shipment. Manage waybills, labels, and collections in the carrier's account.
+Checks stop when the parcel is delivered, not delivered, canceled, or needs attention, and when the order becomes **Completed**, **Canceled**, **Returned**, or **Payment error**.
 
 <span id="_7"></span>
 
 ### Delivery information { #delivery-information }
 
-The order's **Delivery information** section shows **Shipment status** and **Tracking number**. CRM checks the status automatically.
-
-If the status is **Needs attention**, check **Diagnostic message** in this section. If the shipment has not been created and **Retry after correction** is available, fix the issue and click the button.
-
-Expand **Technical delivery details** for information about other failures and the remaining manual actions. **Next check** shows when CRM will request an update.
-
-- **Create shipment**: available when shipment status is **Not created** and the order is **Paid**.
-- **Check with carrier**: available after a registration attempt while the order is not **Completed**, **Canceled**, **Returned**, or **Payment error**. It does not wait for the hourly check. If the response during creation was lost, it first looks for an existing shipment to avoid a duplicate. After a few seconds, click **Refresh displayed data** to reload the order details.
+The shipment status and tracking number are in the order details, in the **Delivery information** section.
 
 | Shipment status | Meaning and action |
 |---|---|
-| Not created | Payment is unconfirmed or payment on receipt is used. Wait for Paid or create the shipment with the carrier |
-| Awaiting registration, Registering | Creation is in progress; wait |
-| Registered | The carrier created the shipment but has not accepted the parcel. Prepare and hand it over; the order status does not change |
-| In delivery | The carrier accepted the parcel. The order is In delivery; the next change follows delivery to the customer |
-| Delivered | The order is Completed; checks stop |
-| Result being confirmed | The carrier's response was lost or the status is unknown. Click Check with carrier if available; otherwise wait for the hourly check |
-| Needs attention | The carrier rejected the shipment or required details are missing. Check Diagnostic message |
-| Not delivered, Canceled | Investigate in the carrier's account and handle the order manually; it is not marked successfully completed automatically |
+| Not created | Wait until the order is **Paid** or, if the customer pays on receipt, create the shipment with the carrier. For a paid order, click **Create shipment** |
+| Queued, Registration in progress | CRM is creating the shipment. Wait |
+| Registered | The carrier is waiting for the parcel. Prepare it and hand it over |
+| In transit | The carrier accepted the parcel. The order will be completed after delivery |
+| Delivered | The order is completed |
+| Awaiting clarification | The carrier did not respond or sent an unknown status. Request the status or wait for the hourly check |
+| Needs attention | The carrier rejected the shipment, details are missing, or the account was changed in the settings. The reason is under **Diagnostic message** |
+| Not delivered, Canceled | Investigate in the carrier's account and handle the order manually: it will not be completed automatically |
 
-**Examples under Diagnostic message**
+**Create shipment** and messages about other failures are under **Technical delivery details**. To request the status, click **Check with carrier** there and, a few seconds later, **Refresh displayed data**. This does not create a second shipment.
 
-- Yandex: **Complete company connection and accept the offer in your Yandex Delivery account** means the contract and offer steps are incomplete. Complete them, then click **Retry after correction**.
-- CDEK: the sender's name, phone, origin point, or address is missing, or the order has no recipient details.
-- **Shipment settings changed before registration; check them and retry after correction** means the fulfillment method or account changed while the shipment was awaiting creation.
+If the status is **Needs attention**, fix the cause and click **Retry after correction**. When this button is missing, the carrier may already have received the shipment: fix the cause and request the status.
 
-Checks stop after **Delivered**, **Not delivered**, **Canceled**, or **Needs attention**, and when the order becomes **Completed**, **Canceled**, **Returned**, or **Payment error**.
+Common causes under **Diagnostic message** (CRM shows the first two quoted messages in Russian):
+
+- “Завершите подключение компании и принятие оферты в кабинете Яндекс Доставки” (complete the company connection and accept the offer in your Yandex Delivery account): the Yandex setup is not finished;
+- for CDEK, the sender's name, phone, drop-off point, or address is missing, or the order has no recipient details;
+- “Настройки отправления изменены перед регистрацией; проверьте их и повторите после исправления” (shipment settings changed before registration; check them and retry): the fulfillment method or account was changed while the shipment was waiting to be created;
+- “Shipment account or environment changed; restore the original settings”: the account, token, or **Test mode** was changed. Restore the previous settings and request the status.

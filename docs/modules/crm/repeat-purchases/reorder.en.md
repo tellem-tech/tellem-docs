@@ -6,7 +6,7 @@ description: "Find buyers who are due to reorder, remind them about a familiar i
 
 ## 1. See who is due to reorder { #diagnose }
 
-Open **Analytics → Repeat orders** and select the location. Under **“Who to remind”**, click the count next to **“Due”**. The list shows customers who have reached their usual time to reorder.
+Open **Analytics → Repeat orders** and select the location. Under **“Who to remind”**, click the count next to **“Due”**. The list shows customers for whom the usual time between purchases at this location has passed. It is based on purchases at the location, not on the customer's own history.
 
 <figure markdown="span">
 [![Reminder groups in analytics and the Due status in the segment builder.](../../../media/crm/repeat-analytics-customer-groups.en.png){ width="504" height="694" loading=lazy }](../../../media/crm/repeat-analytics-customer-groups.en.png){ .glightbox }
@@ -17,8 +17,11 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 
 ## 2. Send the reminder { #launch }
 
-1. Under **Analytics → Segments → Create segment**, choose the location. Set **“Order count: from”** to **2** and **“Repeat purchase status”** to **“Due”**. For a reminder about a specific item, add **“Favourite product”**. Save the segment.
-2. [Create a mailing](index.md#prepare-campaign) for this segment under **“Saved”**. Choose **“Increase purchase frequency”**. Remind customers that they can order the item again, add its link and schedule the mailing.
+1. Under **Analytics → Segments → Create segment**, select the same location.
+2. Set **“Order count: from”** to **2** and **“Repeat purchase status”** to **“Due”**.
+3. For a reminder about a specific item, add **“Favourite product”**. Save the segment.
+4. [Create a mailing](index.md#prepare-campaign): choose the segment under **“Saved”** and the goal **“Increase purchase frequency”**.
+5. Remind customers that they can order the item again, add its link, and schedule the mailing.
 
 ???+ example "How to build the Due segment"
 

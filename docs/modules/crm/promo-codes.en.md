@@ -40,13 +40,12 @@ Where: **Marketing → Sales** and **Marketing → Promo codes**.
 
 1. In **Marketing → Sales**, click “Create promotion” and choose “Regular promotion”.
 2. Enter a name for buyers. With the [multilingual editor](general-settings.md) enabled, enter it for each store language.
-3. In “Discount and products”, choose a [price change type](#price-types). Add products through “Add products → Select from the list” or “From category”, or choose “Entire menu”.
-4. Set the overall period. Without an end date, the promotion is indefinite. “Active” starts it as soon as you save if the start date has already passed; choose “Await” for an automatic start; for a discount during certain hours, set a [daily schedule](#schedule).
-5. Check prices and conditions in the preview, then click “Save”. “Cancel” keeps the previous settings.
-
-Adding a category includes only its current products. “Entire menu” also includes products added later and supports percentage discounts only. Removing a row from a promotion does not delete the product from the catalog.
-
-For example, to offer 20% off the entire menu from 08:00 to 12:00, choose “Entire menu”, enter 20, and set daily hours:
+3. In “Discount and products”, choose a [price change type](#price-types), then “Entire menu” or specific products: “Add products → Select from the list” or “From category”.
+4. Set when it runs:
+    - period: without an end date, the promotion is indefinite;
+    - status: “Active” if the promotion starts now, or “Await” if it should start by itself on the start date;
+    - hours: if the discount does not apply all day, set a [daily schedule](#schedule).
+5. Check prices and conditions in the preview and click “Save”.
 
 ???+ example "Example: 20% off the entire menu from 08:00 to 12:00"
 
@@ -56,7 +55,9 @@ For example, to offer 20% off the entire menu from 08:00 to 12:00, choose “Ent
     [![Creating a morning discount: entire menu, a 20% discount, the Active status, a daily schedule from 08:00 to 12:00, the preview, saving, and discounted products in the app.](../../media/crm/crm-sale-happy-hours.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sale-happy-hours.en.gif)
     </figure>
 
-“Await”, “Active”, and “Finished” change according to the overall dates; updates can be delayed. Daily hours do not change the status: an active promotion gives no discount outside its schedule. To end it early, open it, choose “Finished”, and save.
+- “From category” adds only the category's current products. “Entire menu” also includes products you add later, but supports percentage discounts only.
+- The status changes according to the overall dates, sometimes with a delay. Hours do not affect it: an active promotion gives no discount outside its schedule.
+- To end a promotion early, open it, choose “Finished”, and save.
 
 <span id="fixed-price-for-individual-products"></span>
 
@@ -74,12 +75,14 @@ These options apply to both promotions and promo codes:
 | Percentage discount | Enter 1–99% | The price follows the current sale price. Individual row prices cannot be set |
 | Fixed price | Enter a final price of at least 1; change individual rows if needed | It does not follow the sale price. A new shared value overwrites prices in every row |
 
-Expand “Selected products: N” to check each product's price. Before saving, finish editing rows, fill in all fixed prices, and check that the end is not before the start.
+Expand “Selected products: N” to check each product's price.
 
 !!! warning "Check the final price"
     A fixed price is the product cost after the discount. For example, to reduce a price from RUB 500 to RUB 400, enter 400 rather than 100.
 
-    A discount applies only below the regular price. A higher price does not increase the product cost in the order.
+    If you enter a price above the regular one, the product sells at its regular price.
+
+For iiko dishes, the discount applies to the dish itself; paid extras keep their full price. A fixed price refers to the dish price in the catalog and changes in the same proportion for another size.
 
 <span id="coffee-30-off-from-0815-to-1200"></span>
 
@@ -93,7 +96,7 @@ Expand “Selected products: N” to check each product's price. Before saving, 
 
 ### Daily schedule { #schedule }
 
-Enable “Make this a timed promotion” and set “From” and “Until”. The schedule repeats daily within the promotion's overall period. Examples:
+Enable “Make this a timed promotion” and set “From” and “Until”. The schedule repeats daily within the promotion's overall period:
 
 | Setting | When the discount applies |
 | --- | --- |
@@ -101,9 +104,9 @@ Enable “Make this a timed promotion” and set “From” and “Until”. The
 | Start 20:00, empty end | From 20:00 until midnight |
 | 20:00–02:00 | From the evening until 02:00 the next day |
 
-Start and end times must differ. Times use the user's time zone saved when the schedule was enabled. Check the resulting condition below the preview. Overall dates also limit overnight promotions: they stop when the overall period ends.
-
-For a weekend promotion, set the overall period, for example Saturday 00:00 to Monday 00:00, and leave the daily schedule disabled.
+- Hours follow the time zone of the person who first enabled the schedule. The screen does not show the time zone: if the store is in another one, allow for the difference.
+- An overnight promotion stops when the overall period ends: if the period ends at 00:00, the hours after midnight no longer apply.
+- A weekend promotion needs no schedule: set the overall period, for example Saturday 00:00 to Monday 00:00.
 
 <span id="what-buyers-see"></span>
 
@@ -111,7 +114,7 @@ For a weekend promotion, set the overall period, for example Saturday 00:00 to M
 
 ### Show the promotion to buyers { #show-the-promotion-to-buyers }
 
-Buyers see the promotional price in the catalog and product card. To feature a regular promotion on the home screen, add “Upper sales banner” in **Catalog → Design** and select the promotion. See [Appearance](main-page.md#home-screen) for setup. Personal birthday discounts cannot be added to that banner.
+Buyers see the promotional price in the catalog and product card. To feature a regular promotion on the home screen, add “Upper sales banner” in [**Catalog → Design**](main-page.md#home-screen). Birthday discounts cannot be added there.
 
 <span id="what-buyers-see_1"></span>
 
@@ -121,9 +124,9 @@ Buyers see the promotional price in the catalog and product card. To feature a r
 
 The discount covers the entire menu, including new products, and does not change regular catalog prices.
 
-1. In **Marketing → Sales**, click “Create promotion”, choose “Birthday discount”, and click “Create discount”.
-2. Enable “Promotion enabled” and enter a discount from 1 to 99%.
-3. For a period around the birthday, enable “Several days around the birthday” and enter nonnegative whole numbers of days before and after. Without this setting, the discount applies only on the birthday.
+1. In **Marketing → Sales**, click “Create promotion”, choose “Birthday discount”, and click “Create discount”. If a birthday promotion already exists, even a disabled one, select it in the list and click “Edit”.
+2. Enable “Promotion enabled” and set the discount amount.
+3. For a discount longer than one day, enable “Several days around the birthday” and enter the number of days before and after it.
 4. Check the duration and click “Save promotion”.
 
 For example, 3 days before, the birthday, and 3 days after give 7 days. An October 15 birthday gives a period of October 12–18 inclusive.
@@ -136,13 +139,17 @@ For example, 3 days before, the birthday, and 3 days after give 7 days. An Octob
     [![The birthday discount form: a 10% discount, several days around the birthday turned on with 3 days before and 3 after; the line with the total of 7 discount days is highlighted, with Cancel and Save promotion at the bottom.](../../media/crm/crm-birthday-discount.en.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-birthday-discount.en.png)
     </figure>
 
-If a birthday promotion exists, open it with “Edit”, even if it is disabled. To replace it, delete the existing promotion first. Deleting it does not give buyers a second gift for a year already used.
+What to know:
 
-Only one gift can be enabled: a discount or [birthday points](bonus-system.md#birthday). Before changing the gift type, disable the previous one in its editor.
+- Buyers must save their birthday before their period begins. If they enter it later, the discount appears only next year.
+- The discount applies to every order placed on these days. The gift is given once a year, even if you delete the promotion and create a new one.
+- After the first discounted order, the discount amount and dates no longer change for that buyer. Disabling or deleting the promotion stops the discount for everyone.
+- Only one gift can be enabled: a discount or [points](bonus-system.md#birthday). Disable the previous one first.
+- The discount does not apply to delivery and [does not add up](#combining-discounts) with other discounts.
+- Days follow Coordinated Universal Time (UTC): for Moscow, the discount starts and ends at 03:00.
+- For February 29 birthdays, February 28 is used in a non-leap year.
 
-Buyers must save their date before their period begins; entering it later does not unlock a gift already in progress. February 29 uses February 28 in a non-leap year. Buyers see conditions and dates in **Personal data** of their [profile](../app/account.md#birthday).
-
-After the first order, gift conditions are saved for the current period. Disabling the original promotion stops the discount; a new promotion does not award a second gift for the same year. Delivery is excluded. Rules for comparing discounts appear [below](#combining-discounts).
+Buyers see conditions and dates in **Personal data** of their [profile](../app/account.md#birthday).
 
 <span id="_15"></span>
 <span id="create-a-promo-code"></span>
@@ -154,12 +161,15 @@ After the first order, gift conditions are saved for the current period. Disabli
 For a step-by-step numerical example, see [First promo code for a new store](first-promo-code.md).
 
 1. In **Marketing → Promo codes**, click “Create”.
-2. In “About the promo code”, enter a name, status, and unique “Code for customers”. Letter case matters. With the multilingual editor, enter a name for each language.
-3. In “Discount and products”, choose a [percentage or fixed price](#price-types) and add products from a list or category. At least one product is required.
-4. In “Period and usage limits”, set dates and limits. Without an end date, the code is indefinite. Choose “Await” for an automatic start, or “Active” for use after saving within the specified dates.
-5. Check the code, products, prices, and limits in the preview, then click “Save”.
+2. In “About the promo code”, enter a name and “Code for customers”. Letter case matters in the code. With the multilingual editor, enter the name for each language.
+3. Choose a status:
+    - “Await”: the code turns on by itself on the start date;
+    - “Active”: buyers can apply the code as soon as you save it, even if the start date has not arrived.
+4. In “Discount and products”, choose a [percentage or fixed price](#price-types) and add at least one product.
+5. In “Period and usage limits”, set the dates and [limits](#usage-limits). Without an end date, the code is indefinite.
+6. Check the code, products, prices, and limits in the preview and click “Save”.
 
-The code becomes active and ends according to its dates with a delay. To stop it early, choose “Finished” and save; promo codes cannot be deleted.
+The code turns on and ends according to its dates with a delay. To stop it early, choose “Finished” and save; promo codes cannot be deleted.
 
 <span id="code-and-limits"></span>
 
@@ -167,11 +177,11 @@ The code becomes active and ends according to its dates with a delay. To stop it
 
 ### Code and limits { #usage-limits }
 
-- “Maximum uses” limits all orders with the code in the store.
-- “Maximum uses for client” limits one buyer.
-- An empty limit means unlimited use. For example, an empty total limit and a customer limit of 1 let every buyer use the code once.
+- “Maximum uses” limits all orders with the code in the store. When the limit is reached, the code becomes “Finished”.
+- “Maximum uses for client” limits one buyer. A new promo code already has 1 here: clear the field if the code can be used many times.
+- An empty field means no limit.
 
-In the list, “Maximum uses” shows the configured limit; “Number of uses” shows how many uses have been consumed. Reaching the total limit sets the code to “Finished”.
+In the promo code list, “Maximum uses” shows the configured limit, and “Number of uses” shows how many times the code has been applied.
 
 ??? example "Example: limit and number of uses"
 
@@ -182,9 +192,9 @@ In the list, “Maximum uses” shows the configured limit; “Number of uses”
     </figure>
 
 !!! warning "Cancellation does not restore a use"
-    Creating an order consumes a use. To check the price, apply the code in the application without confirming the order. Cancelling an order does not restore the limit.
+    Creating an order consumes a use, and cancelling the order does not restore it. To check the price, apply the code in the application but do not confirm the order.
 
-Buyers enter the code at [checkout](../app/checkout.md). In CRM, an order links to its applied promo code record.
+Buyers enter the code at [checkout](../app/checkout.md#promo-code). In CRM, an order links to its applied promo code record.
 
 ## Combining discounts { #combining-discounts }
 

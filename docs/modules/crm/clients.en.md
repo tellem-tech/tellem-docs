@@ -19,49 +19,33 @@ Where: **Clients**. A buyer appears in the list after using the application; you
 
 ## Find and contact a customer { #find-and-contact-a-customer }
 
-Enter a query and press Enter: search matches first name, last name, patronymic, Telegram username, email, and phone number. You can enter a full or partial number in any format: with +7 or 8, brackets, or dashes. The Excel button exports the table.
+Enter a query and press Enter. Search matches first name, last name, patronymic, Telegram username, email, and phone number; you can enter part of the number in any format. The Excel button exports the table.
 
-Open the customer portrait and click “Contact” next to the customer's name: it opens Telegram or, if the customer has no Telegram username, your email application. If both are available, the envelope button beside it opens email. You can use an unverified email address to send a message. Use [Mailings](mass-mailings.md) to message several customers.
+To write to a customer, open their record and click “Contact” next to the name. It opens Telegram or, if the customer has no Telegram username, your email application. If both channels are available, the envelope button opens email. Use [mailings](mass-mailings.md) to message several customers.
 
 <span id="_4"></span>
 
 ## Customer record { #customer-record }
 
-Click a customer row, or select it and press Enter, to open the customer portrait. On a wide screen, it opens in the “Customer” panel on the right over the table, keeping the table's width; on a small screen, it opens in the “Customer portrait” dialog.
+Click a customer row to open their record. Above the tabs are the customer's segment, the number and total of completed purchases, and the days since the last one. The metrics refer to one location: if you have several, choose a “Sales area” in the summary.
 
-On a wide screen, drag the panel's left edge to change its width. Your chosen width remains when you switch customers or reopen the portrait, and after you leave the section it is kept for your next visit.
+- **Orders**: the customer's order history. To process an order, find it by number in [Orders](orders.md).
+- **Permissions**: here you can disable delivery or pickup orders for the customer. They stop seeing all methods of that type, including carriers. “Online” and “In establishment” remain available; “Browsing the catalog” has no effect on access.
+- **Contacts** on the “Profile” tab and the **Addresses** tab are read-only: the buyer changes this data in their [application profile](../app/account.md#personal-details-and-sign-in-methods).
 
-Close the portrait with its close button; Escape also closes the “Customer” panel. If you edited data, confirm whether to save or discard the changes before closing it or choosing another customer.
-
-???+ example "Example: customer search and record"
-
-    Example with demo data. The recording shows the Russian interface.
-
-    <figure markdown="span">
-    [![Searching for Anna with Enter and clicking her row opens the Customer panel on the right over the table, with the Champions segment. The panel is widened by dragging its left edge, then the Orders tab and the Bonuses tab with a balance of 100 and the bonus history are shown; the close button closes the panel.](../../media/crm/crm-client-card.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-client-card.en.gif)
-    </figure>
-
-When you open the portrait from an analytics list, CRM keeps the report's locations and period. If you open the portrait for a specific location, CRM keeps that location selected. Otherwise, CRM chooses the available location with the highest total R + F + M score from the [saved calculation](analytics.md#rfm), respecting the report's location filter. CRM selects a single location even without scores; with several locations and no scores, choose one manually.
-
-Above the tabs, review the RFM segment, completed purchases over all time, their total, and days without a purchase. The entire summary uses the segment color from [Analytics](analytics.md#rfm). With no purchases, the record explains this instead of showing zero metrics. Select a “Sales area” in the summary to review that location.
-
-Contacts and addresses are read-only: the buyer changes them in their [application profile](../app/account.md). On the “Permissions” tab, you can disable delivery or pickup orders. Buyers then stop seeing all methods of that type, including carriers. “Online” and “In establishment” remain available; the catalog-viewing permission has no effect on access.
-
-“[username unavailable]” in the Telegram contact means the buyer has linked Telegram, but the username is unavailable. This label does not indicate whether they receive bot messages. A dash means Telegram is not linked.
-
-The “Orders” tab shows the customer's order history. To process an order, find it by number in [Orders](orders.md).
+“[username unavailable]” for Telegram means the account is linked, but its username is unknown. This label does not show whether the customer receives bot messages. A dash means Telegram is not linked.
 
 ### Purchase profile { #purchase-profile }
 
-In **“Profile”**, review **“Purchase rhythm”**: the customer follows the usual rhythm, is due for an invitation, or has not purchased for a long time. The last purchase and the usual interval for customers at the selected location appear beside it. This is the location's benchmark, not the customer's personal schedule. With insufficient data, the assessment is unavailable.
+On the **“Profile”** tab, check **“Purchase rhythm”**: the customer buys as usual, is due for an invitation, or has not purchased for a long time. The comparison uses the usual interval of customers at the selected location, not the customer's personal schedule. With few purchases, there is no assessment.
 
-Day, time, product, and fulfillment preferences appear when the purchase history supports them. If the location's purchase count differs from the RFM summary, it appears separately. Historical report metrics do not overwrite the current marketing profile.
+Below it are the customer's preferences: days, time, products, and fulfillment method. They also appear once there are enough purchases.
 
 ### Campaigns { #campaigns }
 
-Select a location in the summary and open **“Campaigns”**. Select a row and click **“Open campaign”** to review the original settings and message.
+Open the **“Campaigns”** tab. It shows campaigns from all locations available to you, or from one if you selected it in the summary. Select a row: **“Open campaign”** shows the settings and message, and **“Campaign result”** shows its [results](mass-mailings.md#campaign-result).
 
-The history shows membership in the audience at launch. Opt-outs, new orders, and segment changes do not alter it; membership does not confirm delivery or reading. See [Campaigns and mailings](mass-mailings.md) for launch and repeat rules.
+The history shows who was in the audience at launch. It does not confirm that the customer received or read the message.
 
 ??? example "Example: a customer's campaign history"
 
@@ -73,12 +57,14 @@ The history shows membership in the audience at launch. Opt-outs, new orders, an
 
 ### Points { #bonuses }
 
-“Bonuses” is available when the loyalty program is enabled. Check the balance, next expiry, and transaction history there. Buyers who have not joined have no balance. Manual balance changes are available only for Tellem and appear as a manual adjustment in history. See the [loyalty program](bonus-system.md) for calculation and expiry rules.
+The “Bonuses” tab is available when the [loyalty program](bonus-system.md) is enabled. It shows the balance, next expiry, and transaction history. Buyers who have not joined the program have no balance.
+
+To correct the balance, click “Adjust”, enter the new number of points, and save the record. The change appears in history as a manual adjustment. This changes only the balance of the Tellem loyalty program.
 
 ### Birthday { #birthday }
 
-Enter or change the day and month without a year, then save before the gift period begins. If you delete the date manually, the application does not fill it again from an external service. Buyers see gift conditions in their [profile](../app/account.md#birthday).
+On the “Profile” tab, click “Edit date”, enter the day and month without a year, and save the record. For the buyer to receive a [gift](promo-codes.md#birthday), the date must be saved before the gift period begins. If you delete the date, it is not filled in again from an external service.
 
-When “Birthday gift” is set to “Birthday bonuses”, an owner or administrator can compensate for missed points with “Compensate birthday gift” in the contact block on the “Profile” tab. Review the [compensation conditions](bonus-system.md#birthday-compensation) before confirming.
+If a buyer did not receive their birthday points, an owner or administrator can award them there with “Compensate birthday gift”. The button appears when [birthday points](bonus-system.md#birthday) are enabled. Check the [compensation conditions](bonus-system.md#birthday-compensation) before confirming.
 
-Use [Segments](segments.md) to select an audience by purchase behavior, or [Analytics](analytics.md#rfm) to review customer metrics.
+To select customers by purchase behavior, open [Segments](segments.md); customer metrics are in [Analytics](analytics.md#rfm).

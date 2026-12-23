@@ -47,6 +47,8 @@ hide:
 
 <div class="grid cards tellem-home-actions" markdown="1">
 
+- :material-rocket-launch-outline: [Запустить магазин](modules/crm/getting-started.md)
+
 - :fontawesome-brands-telegram: [Подключить Telegram](getting-started/bot-setup.md)
 
 - :material-package-variant-plus: [Добавить товар](modules/crm/products-and-categories.md#products)
@@ -93,7 +95,7 @@ hide:
 
     Доступ в CRM и первый заказ.
 
-    [Регистрация](getting-started/registration.md) · [Чек-лист запуска](modules/crm/getting-started.md)
+    [Регистрация и подписка](getting-started/registration.md) · [Чек-лист запуска](modules/crm/getting-started.md)
 
 - :material-clipboard-list-outline: **Заказы и клиенты**
 
@@ -129,7 +131,7 @@ hide:
 
 <div class="tellem-home-help" markdown="1">
 
-[Найти решение проблемы](troubleshooting.md) · [Написать в поддержку](https://t.me/tellem_tech_bot)
+[Написать в поддержку](https://t.me/tellem_tech_bot)
 
 </div>
 
@@ -146,8 +148,8 @@ Tellem состоит из клиентского приложения, где �
 
 - [tellem.tech](https://tellem.tech): о продукте и заявка.
 - [Личный кабинет](https://tellem.tech/lk): регистрация, подписка и оплата.
-- CRM: `<поддомен>.tellem.store/crm`.
-- Клиентское приложение: `<поддомен>.tellem.store`.
+- CRM: `<адрес магазина>.tellem.store/crm`.
+- Клиентское приложение: `<адрес магазина>.tellem.store`.
 
 <div id="crm"></div>
 
@@ -155,8 +157,9 @@ Tellem состоит из клиентского приложения, где �
 
 - Пункт меню «Помощь» открывает этот сайт.
 - Иконка «?» в шапке открывает подсказки по текущему разделу и контакты поддержки.
+- Пункт «Обратная связь» в меню пользователя отправляет сообщение команде Tellem. Если такого пункта нет, напишите в поддержку.
 
-Поддержка: [Telegram](https://t.me/tellem_tech_bot), [ВКонтакте](https://vk.link/tellem_it), сайт [tellem.tech](https://tellem.tech).
+Поддержка: [Telegram-бот](https://t.me/tellem_tech_bot). Новости Tellem: [ВКонтакте](https://vk.link/tellem_it).
 
 </details>
 

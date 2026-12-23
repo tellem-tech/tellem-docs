@@ -6,26 +6,22 @@ description: "Choose an audience in CRM analytics, send a mailing and check whet
 
 ## Choose a campaign { #choose-a-campaign }
 
-Open **Analytics** and select the location you want to run a mailing for.
+Select the location you are preparing a mailing for in the report and find your case.
 
-| What you see | Whom to contact |
-| --- | --- |
-| In the repeat purchase funnel, many customers stop after their first order. | [Help them place a second order](second-order.md). |
-| Customers in the “Due” group have reached their usual reorder date. | [Remind them about an item they buy](reorder.md). |
-| Customers who used to buy regularly appear in the “Asleep” group. | [Give them a reason to return](asleep.md). |
-| Champions often buy items that go well with something else you sell. | [Suggest items to order together](champions.md). |
+| What you see | Where to look | What to do |
+| --- | --- | --- |
+| Many customers stop after their first order | **Analytics → Repeat orders**, “Repeat purchase funnel” | [Help them place a second order](second-order.md) |
+| Customers have reached the usual time to buy again | **Analytics → Repeat orders**, “Due” group | [Remind them about an item they buy](reorder.md) |
+| Customers have not ordered for twice the usual time | **Analytics → Repeat orders**, “Asleep” group | [Give them a reason to return](asleep.md) |
+| Regular customers buy items that go well with something else you sell | **Analytics → Customers**, “Champions” segment | [Suggest items to order together](champions.md) |
 
 ## Send the mailing { #prepare-campaign }
 
-1. Open **Marketing → Mailings → Create**. Under **“Audience and goal”**, name the campaign and select the location, segment and goal for your case.
+Advertising offers require the customer's [separate consent](../mass-mailings.md#recipients). [Create a mailing](../mass-mailings.md#create-and-send) and check three things:
 
-    <figure markdown="span">
-    [![The campaign form has Champions selected as its audience and Increase average order value as its goal.](../../../media/crm/repeat-campaign-form.png){ width="732" height="243" loading=lazy }](../../../media/crm/repeat-campaign-form.png){ .glightbox }
-    <figcaption>In the Russian interface, «Сегменты» sets the audience and «Цель» sets the campaign goal.</figcaption>
-    </figure>
-
-2. Under **“Message”**, choose the channel and write the offer. Check the link in the preview. Below it, review how many people you can contact. Open **“Excluded”** to see why others will miss the mailing. [Consent for mailings](../mass-mailings.md#recipients)
-3. Under **“Schedule”**, set the date and **“Observation window”**. To compare with a previous campaign, use the same window length. Click **“Schedule campaign”** and confirm.
+1. **“Audience and goal”** has the same location as the report, plus the segment and goal from your case.
+2. The link in the preview opens the right product, and **“Excluded”** shows who will miss the message and why.
+3. The **“Observation window”** matches the previous campaign you will compare the result with.
 
 ???+ example "How to check the audience before sending"
 

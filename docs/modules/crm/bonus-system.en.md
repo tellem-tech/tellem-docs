@@ -8,7 +8,7 @@ description: "Configure the Tellem bonus program: earning and spending points, g
 
 Buyers earn points for orders and use them to pay for part of their products. One point equals one unit of the store's currency, such as ₽1 for a store using rubles.
 
-Where: **Marketing → Bonuses**. See the [application profile](../app/account.md) for how buyers join.
+Where: **Marketing → Bonuses**. See the [application profile](../app/account.md#addresses-and-bonus-points) for how buyers join.
 
 <span id="defaults"></span>
 
@@ -22,56 +22,69 @@ Where: **Marketing → Bonuses**. See the [application profile](../app/account.m
 
 ## Enable and configure { #enable-and-configure }
 
-Rules and the “Configure” button appear when the loyalty program is on. Review the active earning percentages, redemption limits, welcome gift, and validity period. Contact the Tellem team about a third-party loyalty program.
+1. Enable the loyalty program with the switch. It starts working at once under the active rules. In a new store, this is a ready-made rule set with welcome points.
+2. Click “Configure” right away and check this set. While the program is off, there is no “Configure” button.
+3. In “Earn rules”, set the percentage to award and the order amount it starts from. At least one condition is required.
+4. In “Spend rules”, set the share of product cost payable with points. Decide whether to allow earning and spending in the same order.
+5. Enable welcome points if needed. Buyers receive them when joining the program, rather than when registering in the store.
+6. Click “Save rules”.
 
-???+ example "Example: bonus rules"
+!!! warning "Do not turn the program off while orders are in progress"
+    The switch stops the program immediately. While it is off, completed orders earn no points, cancelled orders do not return redeemed points, and accumulated points keep expiring. Turning it back on does not correct this: you will have to change the balance manually in the [customer record](clients.md#bonuses).
 
-    Example with demo data. The recording shows the Russian interface.
+To prepare different conditions, click “Create new rules”. Only one set is active: a new one remains a draft until you click “Make active” and then “Save rules”. “Delete rules” removes an inactive set immediately, without confirmation.
+
+???+ example "Example: a new rule set"
+
+    Example with demo data. The recording shows the Russian interface. It shows the switch at the end, but you need to start with it.
 
     <figure markdown="span">
     [![Bonus setup: Configure, then Create new rules, an earning condition from 0 at 5%, redemption up to 30%, 100 welcome points, Make active and Save rules, the program switch; in the app the customer joins the program and sees 100 points in the profile.](../../media/crm/crm-bonus-setup.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-bonus-setup.en.gif)
     </figure>
 
-1. Enable the loyalty program with the switch on the main screen. The same switch disables it immediately.
-2. For Tellem rules, click “Configure”. Rule sets open as tabs; to add a set, click “Create new rules”. Only one set can be active.
-3. Add at least one earning condition: an order amount from 0 and a percentage from 1 to 99. Set the maximum redemption percentage from 0 to 100 and decide whether to allow earning and redeeming together.
-4. Enable welcome points if needed. Buyers receive them when joining the program, rather than when registering in the store.
-5. For a new set, click “Make active”, then “Save rules”. Without the first action, the set remains a draft. Changes to active rules also apply after saving.
-
-!!! warning "Deleting rules"
-    Only inactive sets can be deleted. “Delete rules” removes the set immediately, without confirmation.
+To connect a third-party loyalty program, contact [Tellem support](https://t.me/tellem_tech_bot).
 
 <span id="_5"></span>
 
 ## How points are calculated { #how-points-are-calculated }
 
-- The calculation base is product cost after promotions, promo codes, and [payment method fees](payment-providers.md). Delivery is excluded.
-- Earning uses the highest percentage among conditions whose threshold does not exceed the base. If earning and redeeming together is allowed, the threshold and percentage use the base minus redeemed points. Otherwise, an order with redeemed points earns none.
-- The earned amount is rounded down and fixed when the order is created; later rule changes do not affect it. Buyers receive points after order completion.
-- Redemption is limited to the configured share of the base and the available balance. Points with the nearest expiry date are spent first.
-- Cancellation or return restores redeemed points and reverses points earned for a completed order. Restored points keep their original expiry date; if it has passed, they remain valid for another 7 days. Already expired points are not deducted again.
+Example: the products in an order cost RUB 1,000, earning is 5%, and redemption is up to 30%. The buyer can redeem up to 300 points if they have them. They redeem 300:
 
-A buyer's balance and transactions are available in the [customer record](clients.md#bonuses).
+- if earning and spending in the same order is allowed, they receive 5% of RUB 700, which is 35 points;
+- if it is not allowed, this order earns no points.
 
-The monetary base used to calculate whole points is rounded down to a whole currency unit; earning thresholds use the exact amount. For online payments, redemption is limited so that a positive balance meets the payment service minimum. A fully covered order is marked paid without opening a payment page.
+Calculation rules:
+
+- Points are calculated from product cost including discounts and the [payment method fee](payment-providers.md), without delivery.
+- If several earning conditions match, the highest percentage applies. The order amount for a condition also excludes redeemed points.
+- The earned amount is rounded down and fixed when the order is created: rule changes do not affect it. Buyers receive points after order completion.
+- Points that expire sooner are spent first.
+- For online payments, fewer points may be redeemed so that the rest is not below the payment service minimum. If points cover the whole order, it is marked paid and no payment page opens.
+- When an order is cancelled or returned, redeemed points come back and points earned for it are taken away. Restored points keep their original expiry date; if it has passed, they remain valid for another 7 days.
+
+A buyer's balance and transactions are shown in the [customer record](clients.md#bonuses).
 
 ## Birthday points { #birthday }
 
-In **Marketing → Bonuses → Configure**, open the active Tellem rule set, enable “Grant birthday bonuses”, enter a positive whole amount, and click “Save rules”. The loyalty program must be enabled.
+In **Marketing → Bonuses → Configure**, open the active rule set, enable “Grant birthday bonuses”, enter the gift amount, and click “Save rules”.
 
 The shared screenshot shows the Russian interface.
 
 ![Birthday gift settings in the active rule set.](../../media/birthday-rewards/crm-bonus-rule.png)
 
-Only one gift can be enabled: points or a [birthday discount](promo-codes.md#birthday). To change the gift type, first disable the previous one in its editor. Points already awarded remain available.
-
-A program member receives the gift if their birthday was saved before that day began. An account is not created automatically; buyers can [join the program](../app/account.md#birthday) on their birthday if they provided the date in advance. No purchase is required. Points may appear after a delay and have the same validity as new awards. Cancelling an order does not reverse the gift.
+- The gift goes to a program member who saved their birthday before the day began. They can [join the program](../app/account.md#birthday) on the day itself.
+- Points arrive on the birthday, sometimes with a delay. No purchase is required. They have the same validity as other awards.
+- Only one gift can be enabled: points or a [discount](promo-codes.md#birthday). Disable the previous one first; points already awarded remain available.
 
 ### Compensate for a missed gift { #birthday-compensation }
 
-Missed birthdays are not compensated automatically. In **Clients → customer record**, an owner or administrator can click “Compensate birthday gift” and confirm.
+A missed gift is not awarded automatically. An owner or administrator can award it manually: open **Clients → customer record → “Profile”**, click “Compensate birthday gift”, and confirm.
 
-Compensation is available for a saved customer for the most recent birthday, including one in the previous calendar year. The date must have been provided in advance, birthday points enabled, and a Tellem account already created. Confirming again does not award a second gift for the same year.
+Points are awarded for the most recent birthday, even if it was in the previous year. Conditions:
+
+- the buyer saved the date in advance and joined the loyalty program;
+- birthday points are enabled;
+- the gift for that year has not been awarded yet.
 
 ??? example "Example: compensating birthday points"
 
@@ -87,7 +100,7 @@ Compensation is available for a saved customer for the most recent birthday, inc
 
 ## Expiry and reminders { #expiry }
 
-In Tellem rules, enable “Limit bonus validity” and enter a positive whole number of days in “Valid for, days”.
+In the rule settings, enable “Limit bonus validity” and fill in “Valid for, days”.
 
 ??? example "Example: bonus validity"
 
@@ -97,12 +110,8 @@ In Tellem rules, enable “Limit bonus validity” and enter a positive whole nu
     [![The bonus validity block of the bonus settings window: Limit bonus validity is on and the validity is 90 days; the switch and the field are highlighted.](../../media/crm/crm-bonus-expiry.en.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-bonus-expiry.en.png)
     </figure>
 
-- Each new award, including a manual top-up, lasts this many days from crediting.
-- When expiry is first enabled, the existing balance receives the full period starting when the rules are saved.
+- Each new award, including a manual one, lasts this many days from crediting.
+- When expiry is first enabled, points already earned receive the full period, counted from saving the rules.
 - Changing or disabling expiry does not alter dates on points already awarded. Enabling it again assigns dates only to points without expiry.
 
-Under “Warn guests”, enable “Send expiration reminders” and set the lead time from one day to the full validity period. A reminder with the amount and expiry date in Coordinated Universal Time (UTC) goes to available, enabled Telegram, VK, and email channels; it may arrive after a delay.
-
-This is a service message: opting out of mailings and the Telegram “Mass mailing” notification setting do not disable it. Buyers check channel availability in their [profile](../app/account.md#channels).
-
-If points are spent before sending, the reminder is cancelled. Each available channel receives one reminder per expiry date; a channel connected later does not receive it. A channel disabled or unavailable at sending time also receives no message.
+To warn buyers, enable “Send expiration reminders” under “Warn guests” and enter how many days ahead. A reminder arrives once per expiry date in every channel that is [available and enabled](../app/customer-notifications.md#channels) for the buyer; it may be delayed. The date in the message is in Coordinated Universal Time (UTC). Opting out of mailings does not turn the reminder off.

@@ -6,36 +6,9 @@ description: "Prepare and send Tellem mailings, choose an audience, check availa
 
 # Campaigns and mailings { #mailings }
 
-Choose whom to contact and send a message now or on a schedule.
+Write to selected customers in Telegram, VK, or by email, now or at a scheduled time.
 
-Where: **Marketing → Mailings**. On a phone, choose **Actions → Create**.
-
-On a computer, **More** contains “Send now”, “Repeat”, and “Cancel”. On a phone, use **Actions**.
-
-<span id="_2"></span>
-
-## Recipients and channels { #recipients }
-
-Mailings go to customers with mailings enabled, through every available channel they have not disabled in their [profile](../app/account.md#channels):
-
-- Telegram: the integration is enabled, and the customer has started the bot and has not blocked it;
-- VK: the [store community is connected](vk.md), and the customer has linked VK ID and allowed messages;
-- email: the address is verified and email sending is available to the store.
-
-Choose a channel, **“Auto”**, or **“All channels”**. The latter two use all channels the customer has enabled. Images go only to Telegram; VK receives text and links, and email receives text. An image-only message goes only to Telegram. Mailings do not use push.
-
-In **“Segments”**, combine up to 20 standard RFM segments and [saved segments](segments.md) from one location. A customer matching several choices joins the audience once. RFM covers all time; the analytics report period does not change the audience. Archived segments cannot be selected or launched.
-
-CRM selects a single location automatically. Changing the location keeps standard RFM choices and clears incompatible saved segments.
-
-Review the available recipient count on the right. Expand **“Excluded”** for opt-outs, unavailable channels, and the frequency limit. CRM flags an audience smaller than 30 customers; you can still save the campaign.
-
-CRM sets the participant list at launch and checks again before sending that it can contact them. By default, a customer can take part in one campaign per location in seven days. The limit applies across all channels, even if CRM has yet to confirm sending.
-
-!!! warning "Advertising requires separate consent"
-    The mailing switch covers informational messages. It does not replace separate prior consent for advertising. Sellers obtain consent and are responsible for message content; see [Legal documents](../../legal/index.md).
-
-[Points expiry reminders](bonus-system.md#expiry) are configured separately and are unaffected by opting out of mailings.
+Where: **Marketing → Mailings**. On a phone, all commands are under **“Actions”**.
 
 <span id="create-a-mailing"></span>
 
@@ -43,10 +16,19 @@ CRM sets the participant list at launch and checks again before sending that it 
 
 ## Create and send { #create-and-send }
 
-1. Click **“Create”**. Under **“Audience and goal”**, set the name, location, purpose, and audience. **“Segments”** contains **“Standard”** and **“Saved”** groups.
-2. Under **“Message”**, select the channel and enter the text. The preview updates as you type. For “Auto” and “All channels”, switch **“Message appearance”** between Telegram, VK, and email; this does not change the sending channel.
-3. Under **“Schedule”**, set a date at least two minutes ahead and an **“Observation window”** of 7, 14, or 30 days. CRM uses this window to show the campaign result.
-4. Click **“Schedule campaign”**, check the audience and channel, then confirm. Sending starts within a minute after the scheduled time. For an early send, select **“Send now”** in the list and confirm.
+Before you start, check [whom you can contact](#recipients): advertising requires the customer's separate consent.
+
+1. Click **“Create”**.
+2. Under **“Audience and goal”**, set the name, location (**“Point”**), and goal.
+3. In **“Segments”**, select up to 20 groups: **“Standard”** ([RFM segments](analytics.md#rfm)) or **“Saved”** ([your segments](segments.md)).
+4. Under **“Message”**, select a channel and enter the text. Check the [channel requirements](#email-behavior).
+5. Check the preview, the recipient count, and the reasons under **“Excluded”**.
+6. Under **“Schedule”**, set a date at least two minutes ahead and an **“Observation window”** of 7, 14, or 30 days. CRM calculates the [campaign result](#campaign-result) over this period.
+7. Click **“Schedule campaign”**, check the audience and channel, and confirm.
+
+Sending starts within a minute after the scheduled time. To send without waiting, select the campaign in the list, click **More → Send now**, and confirm.
+
+You can edit or cancel a campaign only while its status is “Await”.
 
 ??? example "Example: create a campaign"
 
@@ -56,50 +38,75 @@ CRM sets the participant list at launch and checks again before sending that it 
     [![Creating a campaign: RFM segment selection, text, preview, date, and scheduling confirmation.](../../media/crm/campaign-creation.en.gif){ width="960" height="540" loading=lazy }](../../media/crm/campaign-creation.en.gif)
     </figure>
 
-Under **“Formatting”**, choose Markdown or HTML and open the help. The text limit is 4,000 characters, or 9,000 for VK. VK receives plain text and links. The form checks formatting before saving; correct any errors it reports.
-
-**“Add image”** accepts SVG, PNG, JPEG, GIF, WebP, BMP, or HEIC up to 10 MB. In Telegram, the image and text arrive in one card. HTML preserves emphasis, links, and line breaks. Markdown uses the previous Telegram rules, so saved mailings do not need to be rewritten.
-
-Only an “Await” campaign can be edited or cancelled; other campaigns are available for viewing. To repeat a campaign that has started, create a new one instead of editing the original.
-
 <span id="email"></span>
 
 <span id="_5"></span>
 
-### Email behavior { #email-behavior }
+### Text, image, and email { #email-behavior }
 
-The first line becomes the subject and heading, up to 100 characters. HTML keeps formatting; Markdown arrives as text without conversion. Tellem adds the layout and footer. Without text, no email is sent.
+| Channel | Image | Formatting | Without text |
+| --- | --- | --- | --- |
+| Telegram | Arrives with the text | Markdown or HTML | You can send an image alone |
+| VK | Does not arrive | Plain text and links only | Not sent |
+| Email | Does not arrive | HTML; Markdown arrives without conversion | Not sent |
+
+- Text: up to 4,000 characters, or 9,000 for the separate VK channel. Image: up to 10 MB.
+- If you added an image, remove it before selecting the separate VK channel; otherwise the campaign cannot be saved.
+- The first line of an email becomes its subject and heading: up to 100 characters. Tellem adds the layout and footer.
+- For “Auto” and “All channels”, the **“Message appearance”** switch changes only the preview, not the sending channel.
+
+<span id="_2"></span>
+
+## Recipients and channels { #recipients }
+
+Mailings go to customers who have mailings and at least one available channel enabled in their [profile](../app/customer-notifications.md#channels). When a channel is available:
+
+- Telegram: the integration is enabled, and the customer has started the bot and has not blocked it;
+- VK: the [store community is connected](vk.md), and the customer has linked VK ID and allowed messages;
+- email: the address is verified, and email sending is available to the store.
+
+**“Auto”** (“Automatic” in the mailing list and the confirmation) and **“All channels”** work the same way: the message goes to every available channel of the customer, who may receive it several times. To avoid this, select one channel. Mailings do not use push.
+
+Who joins the audience:
+
+- A customer from several selected segments counts once.
+- In seven days, a customer can take part in only one campaign per location, whatever its channel. Canceled and “Failed” campaigns do not count.
+- Standard segments cover purchases for all time. The analytics report period does not affect them.
+- CRM selects participants at launch, so their number may differ from the one in the form.
+- Changing the location clears saved segments of another location: check your selection again.
+
+!!! warning "Advertising requires separate consent"
+    The mailing switch covers informational messages. It does not replace separate prior consent for advertising. Sellers obtain consent and are responsible for message content; see [Legal documents](../../legal/index.md).
+
+[Points expiry reminders](bonus-system.md#expiry) are configured separately and are unaffected by opting out of mailings.
 
 <span id="list-and-statuses"></span>
 
 <span id="_3"></span>
 
-## Check the result { #results }
+## Check sending { #results }
 
-| Status | Meaning and next action |
-| --- | --- |
-| “Await” | Waiting for its date; edit, cancel, or send now |
-| “In progress” | Sending; wait for the result |
-| “Sent” | Every channel accepted the message for at least one customer; this does not confirm reading |
-| “Canceled” | Cancelled manually or nobody has an available channel |
-| “Failed” | CRM recorded a sending error or a pre-send check failed |
-| “Partially sent” | CRM confirmed some sends. For campaigns, the “Result” screen is available |
-| “Unknown result” | CRM could not confirm the sending outcome. Some messages may have arrived |
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| “Await” | Waiting for the scheduled time | You can edit, cancel, or send it now |
+| “In progress” | Sending | Wait until it finishes |
+| “Sent” | Every channel confirmed at least part of the send | [Assess the campaign](#campaign-result) |
+| “Partially sent” | Some channels confirmed the send; others failed or have an unknown outcome | Check the channels in the “Sending” column and [assess the campaign](#campaign-result) |
+| “Unknown result” | CRM could not confirm the send, but messages may have arrived | Do not create the same campaign: customers may have received the message. The “Repeat” command is unavailable |
+| “Failed” | No channel confirmed the send | Check the [channel connections](#recipients) and click **“Repeat”** |
+| “Canceled” | The campaign was canceled manually, or no available recipients remained at launch | Check the [recipient conditions](#recipients) and click **“Repeat”** |
 
-When the **“Sending”** column shows channel details, **57 of 63** means CRM included 57 of the 63 audience members in the send for that channel. A channel marked **“Sent”** confirmed at least part of the send. The **“Result”** screen shows each channel’s audience share as a bar. A person can count in more than one channel. Campaign metrics cover the entire original audience. Older mailings may have no count for a channel.
+**The date has passed, but the campaign is still “Await”.** Check whether its segment is archived: sending does not start with an archived segment. Open the campaign, replace the segment, and set a new date. CRM will not send it on its own the next day.
 
-**“Repeat”** creates a new campaign with the original text, image, format, all segments, location, and observation window. At launch, CRM selects the audience again and checks frequency. A repeat may send the message to the same customers again. The **“Repeat”** action is unavailable if the overall mailing status is **“Unknown result”**.
+**“57 of 63” in the “Sending” column** means that CRM passed messages for 57 of the 63 campaign participants to this channel. It is not the number of delivered or read messages.
+
+**“Repeat”** under **“More”** creates a new campaign with the same settings and message. CRM selects the audience again, and the same customers may receive the message once more.
 
 ## Assess a campaign { #campaign-result }
 
-Assess a mailing through its audience's actions: how many customers visited the store, how many
-bought, and how much revenue their orders generated. The share of buyers and revenue per participant
-help you compare campaigns with different audience sizes. Use the same observation window
-and wait for the final result when comparing.
-
-1. Under **“Marketing → Mass mailings”**, select a sent campaign and click **“Result”**.
-2. Compare **“Audience”**, **“Visited the store”**, and **“Made a purchase”**. The **“Share of buyers”** bar shows how much of the original audience placed an order.
-3. Review **“Revenue”** and **“Revenue per participant”**. The order count and average order value help explain the total.
+1. In the mailing list, select a “Sent” or “Partially sent” campaign and click **“Result”**.
+2. Check the result label. While the observation window is open, the result is preliminary: CRM updates it once a day, and **“Refresh”** requests current figures right away.
+3. When **“Final result”** appears, compare the campaign with a previous one by **“Share of buyers”** and **“Revenue per participant”**: they take audience size into account. The campaigns must have the same observation window.
 
 ???+ example "Example: assess a campaign result"
 
@@ -111,45 +118,31 @@ and wait for the final result when comparing.
     [![Assess a campaign: open its result, compare audience, visits and purchases, then review the share of buyers and revenue](../../media/crm/crm-campaign-result.en.gif){ width=960 height=540 loading=lazy }](../../media/crm/crm-campaign-result.en.gif)
     </figure>
 
-The preview next to the figures shows the selected mailing. Click **“Expand”** to read a long message
-in full; for multiple channels, you can switch its appearance. Click the short text in the mailing
-list to open the full message. You can also open the result from a
-[customer record](clients.md#campaigns): under **“Campaigns”**, select a row and click **“Campaign result”**.
+How CRM calculates the result:
 
-The 7-, 14-, or 30-day window includes the entire sending day and the following 6, 13, or 29 CRM
-calendar days. A morning visit and evening purchase on the day of an afternoon mailing both count.
-The sending time does not limit visits or purchases within that day. CRM counts only the campaign
-location and completed orders; an order with zero revenue still counts as an order.
+- Revenue shows participants' purchases, not additional income from the mailing: customers might have bought without it.
+- The window opens at the start of the sending day. A morning purchase before an afternoon mailing also counts.
+- Only completed orders at the campaign's location count. Returns and order corrections change even the final result.
+- Visitors are customers who signed in and opened a product or category. Some views may be missing from the statistics, and a purchase counts without a visit.
+- The audience includes all campaign participants, even if delivery is not confirmed. Unsubscribing after launch does not reduce it.
+- “—” means that there is no data, not zero. Older mailings may have no result.
 
-The share of buyers divides buyers by the original audience. Revenue per participant uses the
-same audience as its denominator; average order value uses the order count. Repeat views and visits
-on different days count as one visitor over the window. Visitors are signed-in customers who open
-a product or category; some views may be missing from the statistics. Purchases count independently.
+<span id="customer-history"></span>
 
-Results remain preliminary while the window is open. CRM refreshes them daily and includes later
-returns and order corrections after the window closes. For a preliminary result, click **“Refresh”**
-to request updated figures. Final results do not show this button.
-The screen keeps previous values during the update. When data is unavailable, it marks the saved
-values. “—” means a value is unavailable, including unavailable visit history.
-
-Audience means campaign participation without individual delivery confirmation. Unsubscribing
-after launch does not change the original audience size. Customers may receive other mailings or
-buy for other reasons, so these figures do not measure additional revenue caused by the campaign.
-For audiences of fewer than 30 customers, consider the small sample when comparing. Older mailings without
-a saved audience and campaigns with unconfirmed sending may have no result.
-
-The [repeat-purchase guides](repeat-purchases/index.md) show how to use analytics to choose an audience and compare campaign results.
+To see one customer's campaigns, open [their record](clients.md#campaigns). The [repeat-purchase guides](repeat-purchases/index.md) show how to choose an audience from a report.
 
 <span id="create-with-ai"></span>
 
 ## AI assistance { #ai }
 
-**“Write with AI”** appears when the [AI integration](integrations.md#ai) is enabled and has an API key. First select the campaign audience and location.
+**“Write with AI”** appears in the campaign form when the [AI integration](integrations.md#ai) is enabled.
 
-Select a purpose or **“Choose automatically”** to let AI suggest a purpose from all selected segment conditions. Add optional wishes of up to 1,000 characters and click **“Generate”**. Review the message and the **“Why this message”** explanation, then click **“Apply”**. The campaign purpose and text stay unchanged until you apply; AI does not change the audience or location. You can cancel the request or generate another version. For VK, AI drafts plain text.
+1. Select the campaign location and segments, then click **“Write with AI”**.
+2. Select a goal or leave the field empty: AI chooses one from the segment conditions.
+3. Add preferences if needed and click **“Generate”**.
+4. Review the text and the **“Why this message”** explanation, then click **“Apply”**. Until then, the campaign goal and text do not change.
 
-AI uses segment conditions, stores, catalog information, popular products, active promotions, and promo codes, including their codes. AI also considers daily segment history and past campaigns with the same location, purpose, channel, and observation window. The explanation describes facts, comparison limits, and a hypothesis for the new mailing. If history is missing or limited, AI still proposes a message and explains what is unknown. The recipient list is not included. Before applying, check prices, conditions, and codes against CRM.
+!!! warning "Check prices, terms, and promo codes"
+    AI uses the catalog, active promotions and promo codes including the codes themselves, segment conditions, and the history of the location's past campaigns. Before sending, compare the proposed text with the data in CRM.
 
-## Customer history { #customer-history }
-
-In the [customer record](clients.md#campaigns), choose a location and open **“Campaigns”**. Select a row and click **“Open campaign”** to review its original message and audience. Membership does not confirm delivery or reading. Merging accounts combines history rows and marks the merge; the original audience size remains unchanged.
+AI does not change the audience or location. The recipient list is not part of the request.

@@ -9,54 +9,55 @@ exclude_docs: |
 nav:
   - Главная: index.md
   - Начало работы:
-      - Подключение и первый вход: getting-started/registration.md
+      - Регистрация, вход и подписка: getting-started/registration.md
       - Чек-лист запуска магазина: modules/crm/getting-started.md
-      - Создание Telegram-бота: getting-started/telegram-bot.md
   - CRM:
       - modules/crm/index.md
       - Заказы: modules/crm/orders.md
       - Клиенты: modules/crm/clients.md
       - Каталог:
           - modules/crm/catalog.md
-          - Магазины: modules/crm/stores-and-delivery.md
+          - Магазины и QR-коды: modules/crm/stores-and-delivery.md
           - Категории и товары: modules/crm/products-and-categories.md
+          - Импорт: modules/crm/catalog-import.md
+          - Наличие и снятие с продажи: modules/crm/inventory.md
+          - Оформление приложения: modules/crm/main-page.md
           - Модификаторы товаров: modules/crm/product-modifiers.md
           - Объединение товаров по цвету: modules/crm/product-colors.md
-          - Оформление: modules/crm/main-page.md
-          - Наличие и снятие с продажи: modules/crm/inventory.md
-          - Импорт: modules/crm/catalog-import.md
-      - Главная и аналитика: modules/crm/analytics.md
-      - Сегменты: modules/crm/segments.md
+      - Аналитика:
+          - Главная и аналитика: modules/crm/analytics.md
+          - Сегменты: modules/crm/segments.md
       - Маркетинг:
           - modules/crm/marketing.md
-          - Повторные покупки:
-              - modules/crm/repeat-purchases/index.md
-              - Второй заказ: modules/crm/repeat-purchases/second-order.md
-              - Возврат уснувших: modules/crm/repeat-purchases/asleep.md
-              - Средний чек чемпионов: modules/crm/repeat-purchases/champions.md
-              - Напоминание о заказе: modules/crm/repeat-purchases/reorder.md
-          - Рассылки: modules/crm/mass-mailings.md
           - Акции и промокоды: modules/crm/promo-codes.md
           - Первый промокод: modules/crm/first-promo-code.md
           - Бесплатная доставка и сумма заказа: modules/crm/free-delivery.md
           - Бонусы: modules/crm/bonus-system.md
+          - Рассылки: modules/crm/mass-mailings.md
+          - Повторные покупки:
+              - modules/crm/repeat-purchases/index.md
+              - Второй заказ: modules/crm/repeat-purchases/second-order.md
+              - Напоминание о заказе: modules/crm/repeat-purchases/reorder.md
+              - Возврат уснувших: modules/crm/repeat-purchases/asleep.md
+              - Средний чек чемпионов: modules/crm/repeat-purchases/champions.md
           - Метки: modules/crm/utm-marks.md
       - Настройки:
-          - Основные: modules/crm/general-settings.md
+          - Основные, поддержка и PWA: modules/crm/general-settings.md
           - Уведомления: modules/crm/crm-notifications.md
           - Оплата: modules/crm/payment-providers.md
           - Доставка: modules/crm/delivery.md
           - Поля заказа: modules/crm/custom-fields.md
       - Интеграции:
-          - Другие интеграции: modules/crm/integrations.md
-          - Telegram: getting-started/bot-setup.md
+          - Создание Telegram-бота: getting-started/telegram-bot.md
+          - Подключение Telegram-бота: getting-started/bot-setup.md
           - VK: modules/crm/vk.md
           - iiko: modules/crm/iiko.md
           - Ошибки iiko: modules/crm/iiko-errors.md
+          - Другие интеграции: modules/crm/integrations.md
   - Клиентское приложение:
       - modules/app/index.md
       - Витрина и корзина: modules/app/ui-and-pages.md
-      - Оформление и заказы: modules/app/checkout.md
+      - Оформление заказа и статусы: modules/app/checkout.md
       - Аккаунт и установка: modules/app/account.md
       - Уведомления покупателю: modules/app/customer-notifications.md
   - Помощь: troubleshooting.md
@@ -136,25 +137,26 @@ plugins:
           nav_translations:
             Главная: Home
             Начало работы: Getting started
-            Подключение и первый вход: Registration and first sign-in
+            Регистрация, вход и подписка: "Sign-up, sign-in, and subscription"
             Чек-лист запуска магазина: Store launch checklist
             Создание Telegram-бота: Creating a Telegram bot
             Заказы: Orders
             Клиенты: Clients
             Каталог: Catalog
-            Магазины: Stores
+            Магазины и QR-коды: Stores and QR codes
             Категории и товары: Categories and products
             Модификаторы товаров: Product modifiers
             Объединение товаров по цвету: Grouping products by color
-            Оформление: Design
+            Оформление приложения: App design
             Наличие и снятие с продажи: Inventory and removing products from sale
             Импорт: Import
-            Главная и аналитика: Dashboard and analytics
+            Аналитика: Analytics
+            Главная и аналитика: Home and analytics
             Сегменты: Segments
             Маркетинг: Marketing
             Повторные покупки: Repeat purchases
             Второй заказ: Second order
-            Возврат уснувших: Win back lapsed customers
+            Возврат уснувших: Bring back dormant buyers
             Средний чек чемпионов: Champions' average order value
             Напоминание о заказе: Reorder reminder
             Рассылки: Mailings
@@ -162,19 +164,20 @@ plugins:
             Первый промокод: Your first promo code
             Бесплатная доставка и сумма заказа: Free delivery and order value
             Бонусы: Bonuses
-            Метки: Marks
+            Метки: Tags
             Настройки: Settings
-            Основные: General
+            Основные, поддержка и PWA: "General, support, and PWA"
             Уведомления: Notifications
             Оплата: Payments
             Доставка: Delivery
             Поля заказа: Order fields
             Интеграции: Integrations
             Другие интеграции: Other integrations
+            Подключение Telegram-бота: Connect a Telegram bot
             Ошибки iiko: iiko errors
             Клиентское приложение: Customer app
             Витрина и корзина: Storefront and cart
-            Оформление и заказы: Checkout and orders
+            Оформление заказа и статусы: Checkout and order statuses
             Аккаунт и установка: Account and installation
             Уведомления покупателю: Customer notifications
             Помощь: Help
