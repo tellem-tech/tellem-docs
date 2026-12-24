@@ -14,20 +14,22 @@ function pageRuntime(script, elements, location = new URL('https://docs.example/
   const subscribers = [];
   const locationSubscribers = [];
   const documentEvents = {};
-  vm.runInNewContext(readFileSync(new URL(`../docs/js/${script}`, import.meta.url), 'utf8'), {
+  vm.runInNewContext(readFileSync(new URL(`../overrides/js/${script}`, import.meta.url), 'utf8'), {
     document: {
       querySelector: (selector) => elements[selector],
       querySelectorAll: (selector) => elements[selector] || [],
       getElementById: (id) => elements[`#${id}`],
       addEventListener: (event, callback) => { documentEvents[event] = callback; },
+      documentElement: { lang: 'ru' },
+      body: { children: [] },
     },
     document$: { subscribe: (callback) => subscribers.push(callback) },
     location$: { subscribe: (callback) => locationSubscribers.push(callback) },
-    AbortController,
     Event,
     URL,
     location,
     window: new EventTarget(),
+    MutationObserver: class { observe() {} },
     requestAnimationFrame: (callback) => callback(),
     ...globals,
   });
@@ -36,124 +38,6 @@ function pageRuntime(script, elements, location = new URL('https://docs.example/
   navigate.activateLink = (link, options = {}) => documentEvents.click({ target: { closest: () => link }, ...options });
   return navigate;
 }
-
-test('home search survives instant navigation and returns focus only to the current home button', () => {
-  const firstHome = new Control();
-  const secondHome = new Control();
-  const toggle = new Control();
-  const input = new Control();
-  const elements = {
-    '.tellem-home-search': firstHome,
-    '[data-md-toggle="search"]': toggle,
-    '[data-md-component="search-query"]': input,
-  };
-  const navigate = pageRuntime('home.js', elements);
-  navigate();
-  firstHome.dispatchEvent(new Event('click'));
-  assert.equal(toggle.checked, true);
-  assert.equal(input.focusCount, 1);
-  toggle.checked = false;
-  toggle.dispatchEvent(new Event('change'));
-  assert.equal(firstHome.focusCount, 1);
-
-  delete elements['.tellem-home-search'];
-  navigate();
-  firstHome.dispatchEvent(new Event('click'));
-  assert.equal(toggle.checked, false, 'the detached home button must no longer open search');
-
-  elements['.tellem-home-search'] = secondHome;
-  navigate();
-  navigate();
-  secondHome.dispatchEvent(new Event('click'));
-  assert.equal(input.focusCount, 2, 'revisiting home must not duplicate handlers');
-  toggle.checked = false;
-  toggle.dispatchEvent(new Event('change'));
-  assert.equal(firstHome.focusCount, 1);
-  assert.equal(secondHome.focusCount, 1);
-});
-
-test('closing home search restores focus to the current button if the homepage remounts before the next frame', () => {
-  const firstHome = new Control();
-  const secondHome = new Control();
-  const currentHome = new Control();
-  const toggle = new Control();
-  const input = new Control();
-  const frames = [];
-  const elements = {
-    '.tellem-home-search': firstHome,
-    '[data-md-toggle="search"]': toggle,
-    '[data-md-component="search-query"]': input,
-  };
-  const navigate = pageRuntime('home.js', elements, undefined, {
-    requestAnimationFrame: (callback) => frames.push(callback),
-  });
-  navigate();
-  firstHome.click();
-  frames.shift()();
-  toggle.checked = false;
-  toggle.dispatchEvent(new Event('change'));
-  elements['.tellem-home-search'] = secondHome;
-  navigate();
-  elements['.tellem-home-search'] = currentHome;
-  navigate();
-  while (frames.length) frames.shift()();
-  assert.equal(firstHome.focusCount, 0);
-  assert.equal(secondHome.focusCount, 0);
-  assert.equal(currentHome.focusCount, 1);
-});
-
-test('search dialogs receive the current language label after navigation', () => {
-  const labels = new Map();
-  const dialog = {
-    hasAttribute: (name) => labels.has(name),
-    setAttribute: (name, value) => labels.set(name, value),
-    querySelector: () => ({ getAttribute: () => 'Поиск' }),
-  };
-  const elements = { '.md-search[role="dialog"]': dialog };
-  const navigate = pageRuntime('accessibility.js', elements);
-  navigate();
-  assert.equal(labels.get('aria-label'), 'Поиск');
-  navigate();
-  assert.equal(labels.get('aria-label'), 'Поиск');
-
-  const englishLabels = new Map();
-  elements['.md-search[role="dialog"]'] = {
-    hasAttribute: (name) => englishLabels.has(name),
-    setAttribute: (name, value) => englishLabels.set(name, value),
-    querySelector: () => ({ getAttribute: () => 'Search' }),
-  };
-  navigate();
-  assert.equal(englishLabels.get('aria-label'), 'Search');
-});
-
-test('privacy-rewritten images remain keyboard links after instant navigation', () => {
-  const image = { dataset: {}, src: 'https://docs.example/media/screenshot.png' };
-  const link = { querySelector: () => image };
-  const elements = { 'a.glightbox': [link] };
-  const navigate = pageRuntime('accessibility.js', elements);
-  navigate();
-  assert.equal(link.href, image.src);
-
-  const nextImage = { dataset: { src: 'https://docs.example/en/media/screenshot.png' } };
-  const nextLink = { querySelector: () => nextImage };
-  elements['a.glightbox'] = [nextLink];
-  navigate();
-  assert.equal(nextLink.href, nextImage.dataset.src);
-});
-
-test('sharing search uses the current query URL after edits and instant navigation', () => {
-  let copied = 'https://docs.example/?q=';
-  const share = { href: 'https://docs.example/?q=delivery', getAttribute: () => 'search-share', setAttribute: (name, value) => { copied = value; } };
-  const navigate = pageRuntime('accessibility.js', {});
-  navigate();
-  navigate.activateLink(share);
-  assert.equal(copied, share.href);
-  assert.equal(share.target, '_self', 'copying must bypass instant navigation while native preventDefault handles the click');
-  share.href = 'https://docs.example/modules/crm/delivery/?q=Ozon';
-  navigate();
-  navigate.activateLink(share);
-  assert.equal(copied, share.href);
-});
 
 test('language links preserve deep paths and fragments through RU/EN round trips', () => {
   const russian = { getAttribute: () => 'ru' };
@@ -233,9 +117,102 @@ test('modern and legacy anchors reveal the matching provider tab after loads and
   assert.doesNotThrow(render, 'an invalid fragment must not break navigation');
 });
 
-test('image dialogs localize controls, focus the close button and restore the image link', () => {
+class Label {
+  constructor(attributes) { this.attributes = attributes; }
+  getAttribute(name) { return this.attributes[name] ?? null; }
+  setAttribute(name, value) { this.attributes[name] = value; }
+}
+
+function searchDialog(lang) {
+  const field = new Label({ 'aria-label': 'Search', placeholder: 'Search' });
+  const close = new Label({ 'aria-label': 'Close search' });
+  const filters = { style: { setProperty(name, value) { this[name] = value; } } };
+  const status = { data: 'Loading search\u2026' };
+  const root = {
+    querySelector: (selector) => ({ '[aria-label="Filters"]': filters, '[role="status"]': { firstChild: status } })[selector],
+    querySelectorAll: () => [field, close],
+  };
+  const translations = {
+    'search.result.none': 'Совпадений не найдено',
+    'search.result.one': 'Найдено 1 совпадение',
+    'search.result.other': 'Найдено совпадений: #',
+  };
   const browser = new EventTarget();
-  const callbacks = {};
+  let update;
+  pageRuntime('accessibility.js', {}, undefined, {
+    window: browser,
+    document: {
+      addEventListener: () => {},
+      documentElement: { lang },
+      body: { children: [{}, { shadowRoot: root }] },
+      querySelector: () => ({ textContent: JSON.stringify({ translations }) }),
+    },
+    MutationObserver: class {
+      constructor(callback) { update = callback; }
+      observe() {}
+    },
+  });
+  browser.dispatchEvent(new Event('DOMContentLoaded'));
+  const show = (text) => {
+    status.data = text;
+    update();
+    return status.data;
+  };
+  return { field, close, filters, show };
+}
+
+test('the home search button opens the search dialog', () => {
+  const search = new Control();
+  let opened = 0;
+  search.addEventListener('click', () => { opened += 1; });
+  const navigate = pageRuntime('home.js', { '[data-md-component="search"]': search });
+  const click = (matches) => navigate.activateLink(null, { target: { closest: (selector) => matches === selector } });
+  click('.tellem-home-search');
+  assert.equal(opened, 1);
+  click('.md-content');
+  assert.equal(opened, 1);
+});
+
+test('the search dialog speaks Russian on Russian pages and hides the empty filter panel', () => {
+  const { field, close, filters, show } = searchDialog('ru');
+  assert.equal(field.attributes['aria-label'], 'Поиск');
+  assert.equal(field.attributes.placeholder, 'Поиск');
+  assert.equal(close.attributes['aria-label'], 'Закрыть поиск');
+  assert.equal(filters.style.display, 'none');
+  assert.equal(show('Loading search\u2026'), 'Поиск загружается\u2026');
+  assert.equal(show('No results'), 'Совпадений не найдено');
+  assert.equal(show('1 result'), 'Найдено 1 совпадение');
+  assert.equal(show('1,171 results'), 'Найдено совпадений: 1,171');
+  assert.equal(show('Найдено совпадений: 5'), 'Найдено совпадений: 5', 'a translated status must stay as it is');
+});
+
+test('the search dialog keeps its English texts on English pages', () => {
+  const { field, filters, show } = searchDialog('en');
+  assert.equal(field.attributes['aria-label'], 'Search');
+  assert.equal(filters.style.display, 'none');
+  assert.equal(show('171 results'), '171 results');
+});
+
+test('Ctrl+K opens search in a Cyrillic layout and leaves the Latin one to the theme', () => {
+  const browser = new EventTarget();
+  const search = new Control();
+  let opened = 0;
+  search.addEventListener('click', () => { opened += 1; });
+  pageRuntime('accessibility.js', { '[data-md-component="search"]': search }, undefined, { window: browser });
+  const press = (options) => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { code: 'KeyK', ...options });
+    browser.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  assert.equal(press({ key: 'л', ctrlKey: true }), true);
+  assert.equal(press({ key: 'л', metaKey: true }), true);
+  assert.equal(opened, 2);
+  assert.equal(press({ key: 'k', ctrlKey: true }), false);
+  assert.equal(press({ key: 'л' }), false);
+  assert.equal(opened, 2);
+});
+
+test('image dialogs localize controls, focus the close button and restore the image link', () => {
   const trigger = new Control();
   trigger.isConnected = true;
   const controls = Object.fromEntries(['.gclose', '.gprev', '.gnext'].map((selector) => {
@@ -250,20 +227,18 @@ test('image dialogs localize controls, focus the close button and restore the im
     documentElement: { lang: 'ru' },
     querySelector: () => dialog,
   };
-  pageRuntime('accessibility.js', {}, undefined, {
-    window: browser,
-    document,
-    lightbox: { on: (event, callback) => { callbacks[event] = callback; } },
-  });
-  browser.dispatchEvent(new Event('load'));
-  callbacks.open();
+  const browser = new EventTarget();
+  pageRuntime('accessibility.js', {}, undefined, { window: browser, document });
+  const options = browser.GLightboxOptions;
+  assert.equal(options.openEffect, 'none');
+  options.onOpen();
   assert.equal(controls['.gclose']['aria-label'], 'Закрыть');
   assert.equal(controls['.gnext']['aria-label'], 'Следующее изображение');
   assert.equal(controls['.gclose'].focusCount, 1);
-  callbacks.close();
+  options.onClose();
   assert.equal(trigger.focusCount, 1);
   document.documentElement.lang = 'en';
-  callbacks.open();
+  options.onOpen();
   assert.equal(controls['.gclose']['aria-label'], 'Close');
   assert.equal(dialog['aria-label'], 'Enlarged image');
 });

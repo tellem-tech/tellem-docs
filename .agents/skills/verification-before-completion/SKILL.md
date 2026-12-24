@@ -10,7 +10,7 @@ Choose checks that prove the claim, run them against the final changes, and insp
 For this repository:
 
 1. Run `python -m unittest discover -s tests -v` for skill metadata, aliases, page metadata, and browser event behavior.
-2. Run `python -m mkdocs build --strict` for both languages and site links.
+2. Build both languages in strict mode and run `python scripts/check_site.py`, as the [README](../../../README.md#local-development) shows.
 3. Review changed pages for equivalent meaning, interface labels, anchors, media, and navigation. A successful build cannot verify factual accuracy or image contents.
 4. Inspect the diff and working-tree status. Preserve unrelated changes and confirm that secrets, personal data, local files, and build output stay out of the change.
 

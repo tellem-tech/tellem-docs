@@ -1,8 +1,8 @@
 # Tellem documentation guidelines
 
 This public repository holds the Tellem user documentation, for store owners who work in the CRM and for customers who
-use the storefront app, and the platform's legal documents. Pages live in `docs/`; navigation and redirects live in
-`mkdocs.yml` (MkDocs with the Material theme). Setup, commands and publication: [README.md](README.md).
+use the storefront app, and the platform's legal documents. Zensical builds two sites: Russian from `docs/` with
+`mkdocs.yml`, English from `docs-en/` with `mkdocs.en.yml`. Setup, commands and publication: [README.md](README.md).
 
 ## Shared rules
 
@@ -66,10 +66,10 @@ Read the files directly if the client does not load them. `.agents/skills` holds
 - Keep `README.md` and agent instructions in English.
 - Maintain every user-facing page in Russian and English. Change both in the same commit, with the same meaning, steps,
   conditions, warnings and cross-links.
-- Russian is the default language: `page.md` is published at the root URL, its counterpart `page.en.md` under `/en/`.
-  This also applies to `index.md` and legal documents.
-- Use the unsuffixed `.md` filename in internal links in both languages: the localization plugin selects the matching
-  translation. Keep explicit anchor IDs the same in both.
+- Russian is the default language: `docs/<path>.md` is published at the root URL, its translation
+  `docs-en/<path>.md` under `/en/`. This also applies to `index.md` and legal documents.
+- Link to pages by relative `.md` path inside the same language folder. Keep explicit anchor IDs the same in both.
+- Change the navigation in both configurations: the English one repeats the whole `nav` with translated labels.
 - Translate navigation labels, headings, callout titles, image descriptions and captions. Use the interface labels of
   the page's language. Where a shared screenshot shows the Russian interface, say so on the English page.
 
@@ -111,12 +111,13 @@ Read the files directly if the client does not load them. `.agents/skills` holds
 
 - When a workflow changes, check both languages, the CRM and customer app sections, navigation, cross-links and images.
 - Keep published URLs stable: the apps, the CRM help and other sites link to them. When you move or merge a page, add a
-  redirect under `plugins.redirects.redirect_maps` in `mkdocs.yml`. Legacy `/legal/en/` URLs keep working this way.
+  redirect under `plugins.redirects.redirect_maps` in `mkdocs.yml`; the English site inherits it. Legacy `/legal/en/`
+  URLs keep working this way.
 - URLs that the apps, the customer account and the landing site use are pinned in `tests/pinned-urls.txt`, and
   `tests/test_pinned_urls.py` checks every line. A redirect keeps a page URL but loses the anchor. So a pinned anchor
   stays an explicit `{ #id }` in both languages, and a page with a pinned anchor moves only after its consumers
   change.
-- Preserve the meaning of legal documents in `docs/legal/`. A new revision updates the Russian `<document>/index.md`, its
-  translation `<document>/index.en.md` and the revision date; previous versions stay in Git history.
+- Preserve the meaning of legal documents. A new revision updates the Russian `docs/legal/<document>/index.md`, its
+  translation `docs-en/legal/<document>/index.md` and the revision date; previous versions stay in Git history.
 - Run the checks from the [README](README.md#local-development). A successful build does not prove factual accuracy or
   that external sites are available.

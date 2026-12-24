@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 from jinja2 import DictLoader, Environment
 import yaml
 
-from test_pages import doc_files
+from test_pages import CONFIGS, pages
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ class Links(HTMLParser):
 
 class SiteBehaviorTest(unittest.TestCase):
     def test_page_metadata_is_valid_yaml(self):
-        for source in doc_files(ROOT / "docs", "*.md"):
+        for source in (page for docs in CONFIGS for page in pages(docs)):
             text = source.read_text(encoding="utf-8")
             if not text.startswith("---\n"):
                 continue
@@ -51,13 +51,13 @@ class SiteBehaviorTest(unittest.TestCase):
             "main.html": (ROOT / "overrides/main.html").read_text(encoding="utf-8"),
             "base.html": "{% block content %}Guide content{% endblock %}",
         }))
-        for language, src_uri, canonical in [
-            ("ru", "modules/crm/orders.md", "https://docs.tellem.tech/modules/crm/orders/"),
-            ("en", "modules/crm/orders.en.md", "https://docs.tellem.tech/en/modules/crm/orders/"),
+        url = "modules/crm/orders/"
+        for language, canonical in [
+            ("ru", "https://docs.tellem.tech/modules/crm/orders/"),
+            ("en", "https://docs.tellem.tech/en/modules/crm/orders/"),
         ]:
             with self.subTest(language=language):
-                page = SimpleNamespace(file=SimpleNamespace(src_uri=src_uri),
-                                       title="Orders & delivery + returns", canonical_url=canonical)
+                page = SimpleNamespace(url=url, title="Orders & delivery + returns", canonical_url=canonical)
                 config = SimpleNamespace(theme=SimpleNamespace(language=language))
                 html = env.get_template("main.html").render(page=page, config=config)
                 link, = Links(html).targets
@@ -69,9 +69,9 @@ class SiteBehaviorTest(unittest.TestCase):
                 self.assertIn(page.title, query["title"][0])
                 self.assertIn("Report an error" if language == "en" else "Сообщить об ошибке", html)
 
-        for src_uri in ["index.md", "index.en.md", "legal/offer/index.md", "legal/offer/index.en.md"]:
-            with self.subTest(src_uri=src_uri):
-                page.file.src_uri = src_uri
+        for url in ["", "legal/", "legal/offer/"]:
+            with self.subTest(url=url):
+                page.url = url
                 html = env.get_template("main.html").render(page=page, config=config)
                 self.assertEqual(Links(html).targets, [])
 

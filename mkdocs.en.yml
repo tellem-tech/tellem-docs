@@ -1,0 +1,110 @@
+# The English site: everything not set here comes from mkdocs.yml.
+# INHERIT merges mappings and replaces lists, so nav, palette and social repeat their whole list.
+INHERIT: mkdocs.yml
+site_name: "Tellem documentation"
+site_url: "https://docs.tellem.tech/en/"
+site_description: "Tellem documentation: set up the customer app and CRM, catalog, payments, delivery, loyalty points, and Telegram bot."
+docs_dir: docs-en
+site_dir: site/en
+dev_addr: localhost:8001
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - "Sign-up, sign-in, and subscription": getting-started/registration.md
+      - Store launch checklist: modules/crm/getting-started.md
+  - CRM:
+      - modules/crm/index.md
+      - Orders: modules/crm/orders.md
+      - Clients: modules/crm/clients.md
+      - Catalog:
+          - modules/crm/catalog.md
+          - Stores and QR codes: modules/crm/stores-and-delivery.md
+          - Categories and products: modules/crm/products-and-categories.md
+          - Import: modules/crm/catalog-import.md
+          - Inventory and removing products from sale: modules/crm/inventory.md
+          - App design: modules/crm/main-page.md
+          - Product modifiers: modules/crm/product-modifiers.md
+          - Grouping products by color: modules/crm/product-colors.md
+      - Analytics:
+          - Home and analytics: modules/crm/analytics.md
+          - Segments: modules/crm/segments.md
+      - Marketing:
+          - modules/crm/marketing.md
+          - Promotions and promo codes: modules/crm/promo-codes.md
+          - Your first promo code: modules/crm/first-promo-code.md
+          - Free delivery and order value: modules/crm/free-delivery.md
+          - Bonuses: modules/crm/bonus-system.md
+          - Mailings: modules/crm/mass-mailings.md
+          - Repeat purchases:
+              - modules/crm/repeat-purchases/index.md
+              - Second order: modules/crm/repeat-purchases/second-order.md
+              - Reorder reminder: modules/crm/repeat-purchases/reorder.md
+              - Bring back dormant buyers: modules/crm/repeat-purchases/asleep.md
+              - Champions' average order value: modules/crm/repeat-purchases/champions.md
+          - Tags: modules/crm/utm-marks.md
+      - Settings:
+          - "General, support, and PWA": modules/crm/general-settings.md
+          - Notifications: modules/crm/crm-notifications.md
+          - Payments: modules/crm/payment-providers.md
+          - Delivery: modules/crm/delivery.md
+          - Order fields: modules/crm/custom-fields.md
+      - Integrations:
+          - Creating a Telegram bot: getting-started/telegram-bot.md
+          - Connect a Telegram bot: getting-started/bot-setup.md
+          - VK: modules/crm/vk.md
+          - iiko: modules/crm/iiko.md
+          - iiko errors: modules/crm/iiko-errors.md
+          - Other integrations: modules/crm/integrations.md
+  - Customer app:
+      - modules/app/index.md
+      - Storefront and cart: modules/app/ui-and-pages.md
+      - Checkout and order statuses: modules/app/checkout.md
+      - Account and installation: modules/app/account.md
+      - Customer notifications: modules/app/customer-notifications.md
+  - Help: troubleshooting.md
+  - Legal documents:
+      - All documents: legal/index.md
+      - Personal Data Processing Policy: legal/personal-data-policy/index.md
+      - Privacy Policy: legal/privacy-policy/index.md
+      - Buyer consent: legal/consent/index.md
+      - Personal account user consent: legal/account-consent/index.md
+      - Request consent: legal/request-consent/index.md
+      - License Agreement (Public Offer): legal/offer/index.md
+
+theme:
+  language: en
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Use system theme
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Light theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Dark theme
+
+plugins:
+  git-revision-date-localized:
+    locale: en
+
+extra:
+  social:
+    - icon: fontawesome/brands/telegram
+      link: https://t.me/tellem_tech_bot
+      name: Support on Telegram
+    - icon: fontawesome/brands/vk
+      link: https://vk.link/tellem_it
+      name: Tellem on VK

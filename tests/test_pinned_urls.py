@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_pages import ANCHOR, DOCS, ROOT, mkdocs_config
+from test_pages import ANCHOR, DOCS, DOCS_EN, ROOT, mkdocs_config
 
 # Same rules as the consumer-link scanner: these characters end a URL capture, and `%` marks a template.
 UNPINNABLE = re.compile(r"[»;|%]")
@@ -17,20 +17,25 @@ def manifest_entries(path):
     return [line for line in lines if line and not line.startswith("#")]
 
 
+def language_path(site_path):
+    """The docs folder that publishes a site path, and the path inside it: `/en/` comes from docs-en."""
+    english = site_path.startswith("/en/")
+    return (DOCS_EN if english else DOCS).name, site_path.removeprefix("/en" if english else "").strip("/")
+
+
 def page_candidates(site_path):
-    """Source files that publish a site path: `/en/` paths come from `.en.md` pages."""
-    english = site_path == "/en/" or site_path.startswith("/en/")
-    rel = site_path.removeprefix("/en").strip("/") if english else site_path.strip("/")
-    suffix = ".en.md" if english else ".md"
-    return [Path(rel) / f"index{suffix}"] + ([Path(f"{rel}{suffix}")] if rel else [])
+    """Source files, relative to the repository, that publish a site path."""
+    folder, rel = language_path(site_path)
+    return [Path(folder, rel, "index.md")] + ([Path(folder, f"{rel}.md")] if rel else [])
 
 
 def redirect_keys(site_path):
-    rel = site_path.strip("/")
+    # The English site inherits the redirects, relative to /en/.
+    _, rel = language_path(site_path)
     return {f"{rel}.md", f"{rel}/index.md"} if rel else set()
 
 
-def problem(entry, docs, redirects):
+def problem(entry, root, redirects):
     """Why a manifest line no longer resolves, or None when it does."""
     site_path, _, anchor = entry.partition("#")
     if UNPINNABLE.search(entry):
@@ -42,12 +47,12 @@ def problem(entry, docs, redirects):
     # An anchor is pinned on both language versions of a Russian page.
     sites = [site_path, "/en" + site_path] if anchor and not site_path.startswith("/en/") else [site_path]
     for site in sites:
-        found = [c for c in page_candidates(site) if (docs / c).is_file()]
+        found = [c for c in page_candidates(site) if (root / c).is_file()]
         if not found and site == site_path:
             break
         if not found:
             return f"no English page for {site_path}"
-        if anchor and anchor not in ANCHOR.findall((docs / found[0]).read_text(encoding="utf-8")):
+        if anchor and anchor not in ANCHOR.findall((root / found[0]).read_text(encoding="utf-8")):
             return f"no explicit {{#{anchor}}} on {found[0].as_posix()}"
     else:
         return None
@@ -58,11 +63,10 @@ def problem(entry, docs, redirects):
 
 class PinnedUrlsTest(unittest.TestCase):
     def test_every_pinned_url_resolves(self):
-        redirects = next(p for p in mkdocs_config()["plugins"] if isinstance(p, dict) and "redirects" in p)
-        redirect_maps = redirects["redirects"]["redirect_maps"]
+        redirect_maps = mkdocs_config()["plugins"]["redirects"]["redirect_maps"]
         entries = manifest_entries(MANIFEST)
         self.assertEqual(len(entries), len(set(entries)), "duplicate manifest lines")
-        failures = [f"{e}: {why}" for e in entries if (why := problem(e, DOCS, redirect_maps))]
+        failures = [f"{e}: {why}" for e in entries if (why := problem(e, ROOT, redirect_maps))]
         self.assertEqual([], failures)
 
 
@@ -72,50 +76,53 @@ class ProblemProbeTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.docs = Path(self.tmp.name)
-        (self.docs / "a").mkdir()
-        (self.docs / "a" / "b.md").write_text("## Title { #part }\n", encoding="utf-8")
-        (self.docs / "a" / "b.en.md").write_text("## Title {#part}\n## Two {#two}\n", encoding="utf-8")
-        (self.docs / "a" / "c.md").write_text("## Title {#part}\n", encoding="utf-8")
-        (self.docs / "a" / "c.en.md").write_text("## Title\n", encoding="utf-8")
-        (self.docs / "legal" / "doc").mkdir(parents=True)
-        (self.docs / "legal" / "doc" / "index.en.md").write_text("text\n", encoding="utf-8")
+        self.root = Path(self.tmp.name)
+        for path, text in {
+            "docs/a/b.md": "## Title { #part }\n",
+            "docs-en/a/b.md": "## Title {#part}\n## Two {#two}\n",
+            "docs/a/c.md": "## Title {#part}\n",
+            "docs-en/a/c.md": "## Title\n",
+            "docs-en/legal/doc/index.md": "text\n",
+        }.items():
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text(text, encoding="utf-8")
 
     def test_existing_pages_and_anchors_pass(self):
         for entry in ("/a/b/", "/a/b/#part", "/en/a/b/", "/en/a/b/#part", "/en/legal/doc/"):
-            self.assertIsNone(problem(entry, self.docs, {}), entry)
+            self.assertIsNone(problem(entry, self.root, {}), entry)
 
     def test_removed_page_fails(self):
-        self.assertIsNotNone(problem("/a/gone/", self.docs, {}))
-        self.assertIsNotNone(problem("/legal/doc/", self.docs, {}))
+        self.assertIsNotNone(problem("/a/gone/", self.root, {}))
+        self.assertIsNotNone(problem("/legal/doc/", self.root, {}))
 
     def test_anchor_missing_from_the_english_page_fails(self):
-        self.assertIsNotNone(problem("/a/c/#part", self.docs, {}))
+        self.assertIsNotNone(problem("/a/c/#part", self.root, {}))
 
     def test_removed_anchor_fails(self):
-        self.assertIsNotNone(problem("/a/b/#gone", self.docs, {}))
+        self.assertIsNotNone(problem("/a/b/#gone", self.root, {}))
 
     def test_redirect_resolves_until_it_is_removed(self):
         redirects = {"legal/en/doc/index.md": "x", "old.md": "y"}
-        self.assertIsNone(problem("/legal/en/doc/", self.docs, redirects))
-        self.assertIsNone(problem("/old/", self.docs, redirects))
-        self.assertIsNotNone(problem("/legal/en/doc/", self.docs, {}))
+        self.assertIsNone(problem("/legal/en/doc/", self.root, redirects))
+        self.assertIsNone(problem("/old/", self.root, redirects))
+        self.assertIsNone(problem("/en/old/", self.root, redirects))
+        self.assertIsNotNone(problem("/legal/en/doc/", self.root, {}))
 
     def test_anchor_on_a_redirected_path_fails(self):
-        self.assertEqual("anchor on a redirected path", problem("/old/#x", self.docs, {"old.md": "y"}))
-        self.assertEqual("no page and no redirect", problem("/old/#x", self.docs, {}))
+        self.assertEqual("anchor on a redirected path", problem("/old/#x", self.root, {"old.md": "y"}))
+        self.assertEqual("no page and no redirect", problem("/old/#x", self.root, {}))
 
     def test_capture_enders_and_templates_fail(self):
         for entry in ("/a/b/»", "/a/b/;", "/a/b/|x/", "/a/%s/"):
-            self.assertIn("capture", problem(entry, self.docs, {}), entry)
+            self.assertIn("capture", problem(entry, self.root, {}), entry)
 
     def test_file_link_gets_a_clear_message(self):
-        self.assertIn("file links are not pinned", problem("/a/file.pdf", self.docs, {}))
+        self.assertIn("file links are not pinned", problem("/a/file.pdf", self.root, {}))
 
     def test_unnormalized_line_fails(self):
-        self.assertIsNotNone(problem("a/b/", self.docs, {}))
-        self.assertIsNotNone(problem("/a/b", self.docs, {}))
-        self.assertIsNotNone(problem("/a/b#part", self.docs, {}))
+        self.assertIsNotNone(problem("a/b/", self.root, {}))
+        self.assertIsNotNone(problem("/a/b", self.root, {}))
+        self.assertIsNotNone(problem("/a/b#part", self.root, {}))
 
 
 if __name__ == "__main__":

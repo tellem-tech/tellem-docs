@@ -6,9 +6,8 @@
     <div class="md-select__inner">
       <ul class="md-select__list">
         {% for language in config.extra.tellem_languages %}
-          {% set translated = page.file.alternates.get(language.lang) if page and page.file.alternates is defined else none %}
           <li class="md-select__item">
-            <a href="{{ (translated.url if translated else language.link) | url }}" hreflang="{{ language.lang }}" class="md-select__link tellem-language-link" target="_self">{{ language.name }}</a>
+            <a href="{{ language.link }}{{ page.url if page else '' }}" hreflang="{{ language.lang }}" class="md-select__link tellem-language-link" target="_self">{{ language.name }}</a>
           </li>
         {% endfor %}
       </ul>

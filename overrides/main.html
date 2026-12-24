@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% if page and page.url %}{{ super() }}{% else %}<title>{{ config.site_name }}</title>{% endif %}
+{% endblock %}
+
 {% block content %}
   {{ super() }}
-  {% if page and page.file.src_uri not in ["index.md", "index.en.md"] and not page.file.src_uri.startswith("legal/") %}
+  {# page.url is relative to the language root and empty on the home page. #}
+  {% if page and page.url and page.url[:6] != "legal/" %}
     {% set is_english = config.theme.language == "en" %}
     {% set label = "Report an error in this guide (GitHub)" if is_english else "Сообщить об ошибке в инструкции (GitHub)" %}
     {% set title = ("Documentation: " if is_english else "Документация: ") ~ page.title %}
@@ -11,4 +16,12 @@
       <a href="https://github.com/tellem-tech/tellem-docs/issues/new?{{ {'title': title, 'body': body} | urlencode }}" target="_blank" rel="noopener">{{ label }}</a>
     </p>
   {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {# Inline, right after the theme bundle: separate files delay the page, and the bundle then scrolls #anchor links back
+     to the top. The bundle also reads window.GLightboxOptions from here. #}
+  <script>{% include "js/accessibility.js" %}</script>
+  <script>{% include "js/home.js" %}</script>
 {% endblock %}

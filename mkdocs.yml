@@ -1,5 +1,5 @@
 site_name: "Документация Tellem"
-site_url: "https://docs.tellem.tech"
+site_url: "https://docs.tellem.tech/"
 site_description: "Документация Tellem: клиентское приложение магазина и CRM — настройка каталога, оплаты, доставки, бонусной системы и Telegram-бота."
 
 # Ignored local plans; not site pages.
@@ -72,6 +72,7 @@ nav:
 
 theme:
   name: material
+  variant: classic
   custom_dir: overrides
   language: ru
   features:
@@ -87,8 +88,6 @@ theme:
     - navigation.tracking
     - toc.follow
     - search.highlight
-    - search.suggest
-    - search.share
     - content.tabs.link
     - content.code.copy
   palette:
@@ -115,151 +114,56 @@ theme:
   font:
     text: Montserrat
     code: Roboto Mono
-  favicon: media/favicon.svg
-  logo: media/logo.svg
+  favicon: /media/favicon.svg
+  logo: /media/logo.svg
 
+# A mapping, not a list: mkdocs.en.yml overrides single options, and INHERIT merges mappings but replaces lists.
 plugins:
-  - search:
-      lang: ru
-  - i18n:
-      # Our selector supports the root locale and /en/ with one shared sitemap.
-      reconfigure_material: false
-      languages:
-        - locale: ru
-          name: Русский
-          default: true
-          build: true
-        - locale: en
-          name: English
-          build: true
-          site_name: "Tellem documentation"
-          site_description: "Tellem documentation: set up the customer app and CRM, catalog, payments, delivery, loyalty points, and Telegram bot."
-          nav_translations:
-            Главная: Home
-            Начало работы: Getting started
-            Регистрация, вход и подписка: "Sign-up, sign-in, and subscription"
-            Чек-лист запуска магазина: Store launch checklist
-            Создание Telegram-бота: Creating a Telegram bot
-            Заказы: Orders
-            Клиенты: Clients
-            Каталог: Catalog
-            Магазины и QR-коды: Stores and QR codes
-            Категории и товары: Categories and products
-            Модификаторы товаров: Product modifiers
-            Объединение товаров по цвету: Grouping products by color
-            Оформление приложения: App design
-            Наличие и снятие с продажи: Inventory and removing products from sale
-            Импорт: Import
-            Аналитика: Analytics
-            Главная и аналитика: Home and analytics
-            Сегменты: Segments
-            Маркетинг: Marketing
-            Повторные покупки: Repeat purchases
-            Второй заказ: Second order
-            Возврат уснувших: Bring back dormant buyers
-            Средний чек чемпионов: Champions' average order value
-            Напоминание о заказе: Reorder reminder
-            Рассылки: Mailings
-            Акции и промокоды: Promotions and promo codes
-            Первый промокод: Your first promo code
-            Бесплатная доставка и сумма заказа: Free delivery and order value
-            Бонусы: Bonuses
-            Метки: Tags
-            Настройки: Settings
-            Основные, поддержка и PWA: "General, support, and PWA"
-            Уведомления: Notifications
-            Оплата: Payments
-            Доставка: Delivery
-            Поля заказа: Order fields
-            Интеграции: Integrations
-            Другие интеграции: Other integrations
-            Подключение Telegram-бота: Connect a Telegram bot
-            Ошибки iiko: iiko errors
-            Клиентское приложение: Customer app
-            Витрина и корзина: Storefront and cart
-            Оформление заказа и статусы: Checkout and order statuses
-            Аккаунт и установка: Account and installation
-            Уведомления покупателю: Customer notifications
-            Помощь: Help
-            Правовые документы: Legal documents
-            Все документы: All documents
-            Политика обработки персональных данных: Personal Data Processing Policy
-            Политика конфиденциальности: Privacy Policy
-            Согласие покупателя: Buyer consent
-            Согласие пользователя личного кабинета: Personal account user consent
-            Согласие при отправке заявки: Request consent
-            Лицензионный договор-оферта: License Agreement (Public Offer)
-          theme:
-            language: en
-            palette:
-              - media: "(prefers-color-scheme)"
-                primary: custom
-                accent: custom
-                toggle:
-                  icon: material/brightness-auto
-                  name: Use system theme
-              - media: "(prefers-color-scheme: light)"
-                scheme: default
-                primary: custom
-                accent: custom
-                toggle:
-                  icon: material/brightness-7
-                  name: Light theme
-              - media: "(prefers-color-scheme: dark)"
-                scheme: slate
-                primary: custom
-                accent: custom
-                toggle:
-                  icon: material/brightness-4
-                  name: Dark theme
-          extra:
-            social:
-              - icon: fontawesome/brands/telegram
-                link: https://t.me/tellem_tech_bot
-                name: Support on Telegram
-              - icon: fontawesome/brands/vk
-                link: https://vk.link/tellem_it
-                name: Tellem on VK
-  - redirects:
-      redirect_maps:
-        # Preserve published English legal URLs after adopting language suffixes.
-        legal/en/account-consent/index.md: https://docs.tellem.tech/en/legal/account-consent/
-        legal/en/consent/index.md: https://docs.tellem.tech/en/legal/consent/
-        legal/en/offer/index.md: https://docs.tellem.tech/en/legal/offer/
-        legal/en/personal-data-policy/index.md: https://docs.tellem.tech/en/legal/personal-data-policy/
-        legal/en/privacy-policy/index.md: https://docs.tellem.tech/en/legal/privacy-policy/
-        legal/en/request-consent/index.md: https://docs.tellem.tech/en/legal/request-consent/
-        # Страница «Создание сетки каталога» объединена с оформлением главного экрана
-        modules/crm/catalog-grid.md: modules/crm/main-page.md
-        # Раздел переименован: продукт больше не привязан к Telegram
-        modules/mini-app/ui-and-pages.md: modules/app/ui-and-pages.md
-        modules/mini-app/checkout.md: modules/app/checkout.md
-        # Страницы слиты при перестройке документации (2026-10)
-        useful-links.md: index.md
-        modules/crm/fast-product-disable.md: modules/crm/inventory.md
-        modules/crm/ozon-delivery.md: modules/crm/delivery.md
-        modules/crm/new-payment-method.md: modules/crm/payment-providers.md
-        modules/crm/sales.md: modules/crm/promo-codes.md
-        modules/crm/pwa-and-support.md: modules/crm/general-settings.md
-        modules/app/install-and-notifications.md: modules/app/account.md
-        # Инструкция Сбербанка перенесена к другим провайдерам на страницу «Оплата» (2026-11)
-        modules/crm/sberbank.md: modules/crm/payment-providers.md#sberbank
-        en/modules/crm/sberbank.md: https://docs.tellem.tech/en/modules/crm/payment-providers/#sberbank
-  - git-revision-date-localized:
-      type: date
-      locale: ru
-      fallback_to_build_date: true
-  # Social cards (превью при шаринге ссылок, в т.ч. в Telegram).
-  # Локально выключены (нужны imaging-библиотеки); в CI включаются через env.
-  - social:
-      enabled: !ENV [ENABLE_SOCIAL_CARDS, false]
-  - minify:
-      minify_html: true
-  - privacy
-  - glightbox:
-      auto_caption: true
-      effect: none
-      slide_effect: none
+  search: {}
+  redirects:
+    redirect_maps:
+      # Preserve the first published addresses of the English legal documents.
+      legal/en/account-consent/index.md: https://docs.tellem.tech/en/legal/account-consent/
+      legal/en/consent/index.md: https://docs.tellem.tech/en/legal/consent/
+      legal/en/offer/index.md: https://docs.tellem.tech/en/legal/offer/
+      legal/en/personal-data-policy/index.md: https://docs.tellem.tech/en/legal/personal-data-policy/
+      legal/en/privacy-policy/index.md: https://docs.tellem.tech/en/legal/privacy-policy/
+      legal/en/request-consent/index.md: https://docs.tellem.tech/en/legal/request-consent/
+      # Страница «Создание сетки каталога» объединена с оформлением главного экрана
+      modules/crm/catalog-grid.md: modules/crm/main-page.md
+      # Раздел переименован: продукт больше не привязан к Telegram
+      modules/mini-app/ui-and-pages.md: modules/app/ui-and-pages.md
+      modules/mini-app/checkout.md: modules/app/checkout.md
+      # Страницы слиты при перестройке документации (2026-10)
+      useful-links.md: index.md
+      modules/crm/fast-product-disable.md: modules/crm/inventory.md
+      modules/crm/ozon-delivery.md: modules/crm/delivery.md
+      modules/crm/new-payment-method.md: modules/crm/payment-providers.md
+      modules/crm/sales.md: modules/crm/promo-codes.md
+      modules/crm/pwa-and-support.md: modules/crm/general-settings.md
+      modules/app/install-and-notifications.md: modules/app/account.md
+      # Инструкция Сбербанка перенесена к другим провайдерам на страницу «Оплата» (2026-11)
+      modules/crm/sberbank.md: modules/crm/payment-providers.md#sberbank
+  git-revision-date-localized:
+    type: date
+    locale: ru
+    fallback_to_build_date: true
+  # Social cards: превью при шаринге ссылок, в т.ч. в Telegram.
+  social:
+    cards_layout_options:
+      # Relative to the repository root, so that both languages find it.
+      logo: docs/media/logo.svg
+  minify:
+    minify_html: true
+  privacy:
+    # The theme names these scripts for features the site does not use; the plyr entry also brings ad scripts.
+    # Remove an entry before using its feature: code editor, runnable Python, video in a lightbox.
+    assets_exclude:
+      - unpkg.com/ace-builds*
+      - unpkg.com/pyodide*
+      - cdn.plyr.io/*
+  glightbox:
+    auto_caption: true
 
 markdown_extensions:
   - admonition
@@ -274,8 +178,8 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -283,20 +187,12 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_css:
-  - css/extra.css
-  - css/home.css
-
-extra_javascript:
-  - js/accessibility.js
-  - js/home.js
-
-validation:
-  omitted_files: warn
-  absolute_links: warn
-  unrecognized_links: warn
-  anchors: warn
+  - /css/extra.css
+  - /css/home.css
 
 extra:
+  # One stored palette choice for / and /en/.
+  scope: /
   generator: false
   tellem_languages:
     - name: Русский

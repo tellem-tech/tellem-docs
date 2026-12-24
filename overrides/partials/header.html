@@ -1,5 +1,5 @@
 {#
-Adapted from MkDocs Material 9.7.7 partials/header.html.
+Adapted from MkDocs Material 9.7.7 and Zensical 0.1.8 partials/header.html.
 Keep the native controls when updating this override.
 
 Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
@@ -36,6 +36,7 @@ IN THE SOFTWARE.
     <label class="md-header__button md-icon" for="__drawer">
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
+      <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -84,12 +85,13 @@ IN THE SOFTWARE.
     {% if config.extra.tellem_languages %}
       {% include "partials/tellem-languages.html" %}
     {% endif %}
-    {% if "material/search" in config.plugins %}
-      {% set search = config.plugins["material/search"] | attr("config") %}
+    {% if "search" in config.plugins %}
+      {% set search = config.plugins["search"] | attr("config") %}
       {% if search.enabled %}
         <label class="md-header__button md-icon" for="__search">
           {% set icon = config.theme.icon.search or "material/magnify" %}
           {% include ".icons/" ~ icon ~ ".svg" %}
+          <span class="md-visually-hidden">{{ lang.t('search') }}</span>
         </label>
         {% include "partials/search.html" %}
       {% endif %}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- Zensical builds each language as its own site. The root sitemap lists both languages; /en/sitemap.xml lists only
+    /en/, because the theme derives the prefix for instant navigation from the shortest address in it. -#}
+{%- set languages = config.extra.tellem_languages %}
+{%- set current = languages | selectattr("lang", "equalto", config.theme.language) | first %}
+{%- set root = config.site_url[:(config.site_url | length) - (current.link | length)] %}
+{%- set listed = languages if current.link == "/" else [current] %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for page in pages if page.canonical_url %}
+{%- for language in listed %}
+  <url>
+    <loc>{{ root }}{{ language.link }}{{ page.url }}</loc>
+    {%- for alternate in languages %}
+    <xhtml:link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ root }}{{ alternate.link }}{{ page.url }}"/>
+    {%- endfor %}
+  </url>
+{%- endfor %}
+{%- endfor %}
+</urlset>

@@ -1,0 +1,9 @@
+{% extends "main.html" %}
+
+{# GitHub Pages serves this Russian page for every missing address, /en/ included. target="_self" reloads the shell in
+   the chosen language: instant navigation would keep the Russian one. #}
+{% block content %}
+  <h1>404</h1>
+  <p>Страница не найдена. <a href="/" target="_self">Документация на русском</a></p>
+  <p lang="en">Page not found. <a href="/en/" target="_self">Documentation in English</a></p>
+{% endblock %}
