@@ -60,7 +60,7 @@ Outside the schedule, customers see the catalog, their cart, and the opening tim
 2. Fill in **Retail chain closing message**. Customers see it on the home screen, in the catalog, and at checkout; without a message, they see “Ordering is unavailable”.
 3. To accept orders again, change the state back to **Opened**.
 
-A temporarily closed chain stays in the list, but its products are hidden and orders are not accepted, even within the ordering hours. To keep the catalog visible, use the schedule. The **Archived** state hides the entire chain.
+A temporarily closed chain stays in the list, but its products are hidden and orders are not accepted, even within the ordering hours. To keep the catalog visible, use the schedule. The **Archived** state hides the entire chain: on their next visit, its customers move to the first open chain and can choose another one.
 
 **Single store**
 
