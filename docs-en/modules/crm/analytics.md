@@ -11,7 +11,7 @@ Home gathers the main metrics for a period; detailed reports are in the Analytic
 | What to find out | Where | Filters |
 | --- | --- | --- |
 | Main metrics | [Home](#home) | Period, points |
-| Sales by location, day, and time; registrations | [Analytics → Overview](#overview) | Period, points, city, order type |
+| Revenue, returning customers, products and registrations | [Analytics → Overview](#overview) | Period, points, city, order type |
 | Who buys often and who has stopped | [Analytics → Customers](#rfm) | Points |
 | Customers matching your own conditions | [Analytics → Segments](#audience-segments) | Location |
 | When customers buy again | [Analytics → Repeat orders](#repeat-orders) | Period, points, city, order type, platform |
@@ -33,24 +33,45 @@ If you have several locations, all of them are selected under “Points” at fi
 
 ## Overview { #overview }
 
-In **Analytics → Overview**, compare locations and review sales breakdowns and registrations.
+In **Analytics → Overview**, select a period and set the filters. Choose a group and click a metric card. The period and filters stay the same when you switch metrics. If your screen has no **All metrics** button, scroll to the chart or table you need.
 
-- **“Inactive customer share”**: those who had not bought for 90 days by the end of the period. Without filters, the share is taken from all registered customers. With a filter, or if the store has one location, it is taken only from those who already placed an order matching the filter.
-- **“Registrations”** include customers without purchases, but the order type filter keeps only buyers with such orders. **“First known attribution”** shows which [tag](utm-marks.md) brought the customer; “Unknown” means there is no tag.
-- **“Download CSV”** exports data with the current filters. The customer list exports in full, not only the open page.
+### Find and pin a metric { #find-metric }
+
+1. Click **All metrics** and enter part of a metric or group name. For example, type “order value” to find the average order value for new or returning customers.
+2. Select a result and click **Pin**. A shortcut above the report lets you open the metric in one click.
+3. To remove the shortcut, open it and click **Unpin**.
+
+Only you can see the shortcut. It opens the metric with the current report filters.
+
+### Metric groups { #metric-groups }
+
+| Group | What to check |
+| --- | --- |
+| **Returning customers** | **Revenue map** compares revenue, buyer counts and average order value for [new and returning customers](#filters-and-calculations). Click a figure on the map for details. |
+| **Customers** | How many customers placed their first order, how many registered and who has stopped buying. |
+| **Sales** | [Revenue and orders by day and time](#sales-by-time), average order value and items per order. |
+| **Locations and channels** | Revenue by location, order type and platform. |
+| **Products** | Compare products by sales amount or units sold. Delivery charges, payment fees and redeemed points can make product totals differ from order revenue. |
+| **Order health** | The percentage of completed orders and the number of cancellations, returns and payment errors. |
+
+To see the customers behind a figure, open **New buyers**, **Returning customers** or **Inactive customer share** and click **View customers**.
+
+- **Inactive customer share** shows the proportion of customers who had not bought anything in the 90 days up to the end of the period. Without filters, CRM includes all registered customers. With a filter or a single store location, it includes only customers who have placed a matching order.
+- The **Registrations** list includes customers without purchases. If you select an order type, the list includes only buyers with orders of that type. **First known attribution** shows which [tag](utm-marks.md) brought the customer to the store. “Unknown” means there is no tag.
+- **Download CSV** exports data with the current filters. The file includes all pages of the customer list.
 
 ### Sales by day and time { #sales-by-time }
 
-Above the revenue, select a breakdown: **“Over time”**, **“By weekday”**, or **“By time of day”** (before 11:00, from 11:00 to 16:00, and after 16:00).
+Select **Sales → Revenue**. Above the chart, switch between **Over time**, **By weekday** and **By time of day** (before 11:00, from 11:00 to 16:00, and from 16:00 onwards).
 
-The chart shows totals for the period, not averages. To compare weekdays, choose a period of full weeks; otherwise it contains more of some weekdays than others.
+In **By weekday**, CRM adds up sales for all Mondays, all Tuesdays and so on. Select full weeks to compare weekdays. Otherwise, the period may include five Mondays and only four Tuesdays. Click **Download CSV** on the chart to export the selected breakdown.
 
-??? example "Example: revenue breakdowns and CSV"
+???+ example "Pin revenue and export sales by weekday"
 
-    Demo data, recorded in the Russian interface.
+    This example uses four full weeks of demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Analytics → Overview: choosing a period of full weeks, the daily trend, weekday and time-of-day breakdowns, then CSV export of the selected breakdown.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
+    [![Finding and pinning revenue in Overview, selecting the weekday breakdown and downloading a CSV file.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
     </figure>
 
 ## Customers and RFM { #rfm }
@@ -121,5 +142,5 @@ Open **Reports → Amount reports**, select «Остатки на складах
 - A purchase is a completed order. Cancellations, returns, and orders with a payment error do not count.
 - An order belongs to the day it was placed, in the CRM time zone. Correcting an old order changes the metrics of that period.
 - Revenue includes delivery and payment fees. Redeemed points are deducted.
-- A new customer placed their first completed order across the whole chain in the selected period. Someone who bought at another location earlier does not count as new.
+- A new customer placed their first completed order across the whole chain in the selected period. A customer who first bought before the period, even at another location, counts as returning. In the daily breakdown, each customer stays in the same group for the entire period.
 - When there are few customers, numbers appear instead of percentages. “—” means that the metric cannot be calculated.
