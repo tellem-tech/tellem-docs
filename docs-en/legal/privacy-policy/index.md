@@ -1,6 +1,6 @@
 # Tellem Privacy Policy
 
-Version of 19 October 2026. Effective from the date of publication. [Russian version](https://docs.tellem.tech/legal/privacy-policy/)
+Version of 28 December 2026. Effective from the date of publication. [Russian version](https://docs.tellem.tech/legal/privacy-policy/)
 
 This is an English translation of the Russian document. In case of any discrepancy, the Russian version prevails.
 
@@ -91,7 +91,7 @@ The full list, including the data transferred, is given in Section 7 of the [Per
 
 ## 7. Cookies and similar technologies
 
-7.1. Tellem uses cookies and similar technologies (browser local and session storage): cookies in the Tellem personal account, browser storage in the catalog. They store the sign-in session and parameters for signing in via an external service, the selected shop, sales zone or table, language and interface settings, flags recording that the cookie notice was closed, that age was confirmed and that app installation was declined, a persistent device identifier and referral tags (UTM tags). This allows work to continue after the page is refreshed; after sign-in, referral tags are linked to the customer for the Seller's analytics.
+7.1. Tellem uses cookies and similar technologies (browser local and session storage): cookies in the Tellem personal account, browser storage in the catalog. They store the sign-in session and parameters for signing in via an external service, the selected shop, sales zone or table, language and interface settings, flags recording that the cookie notice was closed and that age was confirmed, the cart filled before sign-in, persistent device identifiers, also used to count catalog visits, and referral tags (UTM tags). This allows work to continue after the page is refreshed; after sign-in, referral tags are linked to the customer for the Seller's analytics.
 
 7.2. Tellem does not place third-party advertising or analytics counters in the catalog or the personal account. If the Seller connects its own scripts or integrations, the Seller discloses them itself.
 

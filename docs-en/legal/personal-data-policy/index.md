@@ -1,6 +1,6 @@
 # Tellem Personal Data Processing Policy
 
-Version of 19 October 2026. Effective from the date of publication. [Russian version](https://docs.tellem.tech/legal/personal-data-policy/)
+Version of 28 December 2026. Effective from the date of publication. [Russian version](https://docs.tellem.tech/legal/personal-data-policy/)
 
 This is an English translation of the Russian document. In case of any discrepancy, the Russian version prevails.
 
@@ -104,8 +104,9 @@ The categories of data subjects in such processing are buyers, order recipients 
 - the sign-in session and temporary parameters for signing in via an external service;
 - the selected shop, sales zone or table;
 - language and interface settings;
-- flags recording that the cookie notice was closed, that age was confirmed and that installation of the app was declined;
-- a persistent device identifier — for sessions, the list of active devices and push notifications;
+- flags recording that the cookie notice was closed and that age was confirmed;
+- the cart filled before sign-in: products, their options and quantities;
+- persistent device identifiers — for sessions, the list of active devices, push notifications and counting catalog visits;
 - referral tags (UTM tags) — after sign-in, they are linked to the customer and used for the Seller's analytics by referral source.
 
 6.2. Tellem does not place third-party advertising or analytics counters in the catalog or the personal account. If the Seller connects its own scripts or integrations, the Seller discloses them itself.
