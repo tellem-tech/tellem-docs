@@ -26,7 +26,7 @@ A store link or QR code opens that store's catalog if you are not signed in. If 
     [![The home screen: tapping the name and address in the header, the sheet for choosing a sales area listing two areas, choosing the second one, and the updated home screen with its catalog.](../../media/app/app-zone-switch.gif){ width="960" height="540" loading=lazy }](../../media/app/app-zone-switch.gif)
     </figure>
 
-**Catalog** opens the list of categories, **Favourites** opens saved products. The **Previously ordered** block with past purchases appears after sign-in if you have orders. The store warning is also visible only after sign-in.
+**Catalog** opens the list of categories, **Favourites** opens saved products. The **Previously ordered** block with past purchases appears after sign-in if you have orders.
 
 Search is at the bottom of the screen. The cart button appears there when the cart contains products.
 
@@ -81,8 +81,8 @@ Tap the heart on a product card to save it to **Favourites**. **Clear** removes 
 
 ## Cart { #cart }
 
-1. Select the products for your order. All of them are selected when you open the cart; unselected items stay there.
-2. Check the quantities. If you are not signed in, you can change them on the [product card](#product-card). If you reduce a quantity to zero, the item disappears in a few seconds; to keep it, tap **Restore**.
+1. Select the products for your order. All of them are selected by default; unselected items stay in the cart.
+2. Check the quantities and change them if needed. If you reduce a quantity to zero, the item disappears in a few seconds; to keep it, tap **Restore**.
 3. Check **Total** and click **Place order for …**. If you have not signed in, the app first asks you to sign in or create an account. Then [checkout](checkout.md) opens, with promo codes, bonus points, and personal discounts.
 
 ???+ example "Example: from the catalog to the cart"

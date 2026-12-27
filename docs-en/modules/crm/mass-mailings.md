@@ -52,7 +52,7 @@ You can edit or cancel a campaign only while its status is “Await”.
 
 - Text: up to 4,000 characters, or 9,000 for the separate VK channel. Image: up to 10 MB.
 - If you added an image, remove it before selecting the separate VK channel; otherwise the campaign cannot be saved.
-- The first line of an email becomes its subject and heading: up to 100 characters. Tellem adds the layout and footer.
+- The first line of an email becomes its subject (up to 100 characters) and stays in the text. Tellem adds the layout and footer.
 - For “Auto” and “All channels”, the **“Message appearance”** switch changes only the preview, not the sending channel.
 
 <span id="_2"></span>

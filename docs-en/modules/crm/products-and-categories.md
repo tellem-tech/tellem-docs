@@ -20,7 +20,7 @@ Where: **Catalog → Categories**, **Catalog → Products**, **Catalog → Archi
 
 Change the order and nesting by dragging:
 
-- Swap two categories of the same level: drag one to the top edge of the other.
+- Change the order: drag a category to the top or bottom edge of another row. It moves to where the line appears.
 - Nest a category: drop it on the middle of another row.
 - Move it back to the top level: drag it to the uncategorized row.
 

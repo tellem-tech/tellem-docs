@@ -34,7 +34,7 @@ Open **Settings → General**.
 
 ### Store alert { #customer-notice }
 
-Create a message, such as an order delay notice, select a chain, and turn on **Active**. Only signed-in customers of that chain see it on the app's home page. A chain has one active alert: a new one turns off the previous one.
+Create a message, such as an order delay notice, select a chain, and turn on **Active**. All customers of that chain see it on the app's home page, signed in or not. A chain has one active alert: a new one turns off the previous one.
 
 ??? example "Example: an order preparation time notice"
 

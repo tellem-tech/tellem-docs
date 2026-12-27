@@ -30,6 +30,8 @@ Where: **Catalog → Design**.
     [![Creating a product collection, reordering blocks with arrows, and checking the result in the phone preview.](../../media/crm/home-screen-editor.gif){ width="960" height="540" loading=lazy }](../../media/crm/home-screen-editor.gif)
     </figure>
 
+To make a banner that only informs, leave its list of products or categories empty: tapping such a banner opens nothing. The same happens while none of its products or categories are available in the buyer's chain: [check the stock in the chain](inventory.md#check-chain-availability).
+
 A top promotion banner takes its name from the promotion. With the [multilingual editor](general-settings.md) enabled, enter a name for each language.
 
 Images have a 10 MB limit. Recommended proportions are 2:3 for top banners, for example 600×900, and 2:1 for feed banners, for example 1200×600. Small GIF files load faster.

@@ -136,7 +136,7 @@ The installed app appears on your home screen and opens in a separate window. Yo
 
 === "Android and computer"
 
-    Select **Install app** in your profile or **Install** in the banner at the bottom of the screen and confirm the installation. Once closed, the banner does not appear again; the profile item stays.
+    Select **Install app** in your profile and confirm the installation.
 
     If the item is absent, reload the page. If it does not appear, the app is already installed or the browser does not support installation.
 
