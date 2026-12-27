@@ -124,7 +124,7 @@ If the form has an **Address search** field, enter at least three characters, su
     [![Adding a demo address: entering the country, region, city, street, and house number, saving, and checking the new card in the address list.](../../media/app/app-delivery-address.gif){ width="960" height="540" loading=lazy }](../../media/app/app-delivery-address.gif)
     </figure>
 
-If the store has enabled its bonus program and you have no bonus account, **Join the bonus program** opens after sign-in. Enter your phone number in +7 format and click **Register**. The number is saved to your profile; you cannot use another customer's number. If you closed the window, click **Connect bonus system** in your profile.
+If the store has enabled its bonus program and you have no bonus account, **Join the bonus program** opens after sign-in. Enter your phone number in +7 format and click **Register**. The number is saved to your profile; you cannot use another customer's number. The window does not appear while you are making a purchase. If you close it, it will not open by itself for a month, but you can join on any day: click **Connect bonus system** in your profile.
 
 Points accumulate only after you connect the account. Welcome points, if the store offers them, are awarded immediately. See your balance, the rules, validity, and history under **Bonuses**.
 
