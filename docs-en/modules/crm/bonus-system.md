@@ -118,4 +118,4 @@ In the rule settings, enable “Limit bonus validity” and fill in “Valid for
 - When expiry is first enabled, points already earned receive the full period, counted from saving the rules.
 - Changing or disabling expiry does not alter dates on points already awarded. Enabling it again assigns dates only to points without expiry.
 
-To warn buyers, enable “Send expiration reminders” under “Warn guests” and enter how many days ahead. A reminder arrives once per expiry date in every channel that is [available and enabled](../app/customer-notifications.md#channels) for the buyer; it may be delayed. The date in the message is in Coordinated Universal Time (UTC). Opting out of mailings does not turn the reminder off.
+To warn buyers, enable “Send expiration reminders” under “Warn customers” and enter how many days ahead. A reminder arrives once per expiry date in every channel that is [available and enabled](../app/customer-notifications.md#channels) for the buyer; it may be delayed. The date in the message is in Coordinated Universal Time (UTC). Opting out of mailings does not turn the reminder off.

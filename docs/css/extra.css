@@ -169,3 +169,20 @@
     display: none;
   }
 }
+
+/* Sidebar groups: the theme draws them flush with their pages, so the levels look like one flat list. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--section {
+    margin-block: 1.1rem 0;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    color: var(--tellem-surface-fg);
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav > .md-nav__list {
+    margin-inline-start: .6rem;
+    padding-inline-start: .65rem;
+    border-inline-start: 1px solid var(--tellem-surface-line);
+  }
+}

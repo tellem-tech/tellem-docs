@@ -11,10 +11,10 @@ Home gathers the main metrics for a period; detailed reports are in the Analytic
 | What to find out | Where | Filters |
 | --- | --- | --- |
 | Main metrics | [Home](#home) | Period, points |
-| Revenue, returning customers, products and registrations | [Analytics → Overview](#overview) | Period, points, city, order type |
+| Revenue, returning customers, products and registrations | [Analytics → Overview](#overview) | Period, points, city, delivery method |
 | Who buys often and who has stopped | [Analytics → Customers](#rfm) | Points |
 | Customers matching your own conditions | [Analytics → Segments](#audience-segments) | Location |
-| When customers buy again | [Analytics → Repeat orders](#repeat-orders) | Period, points, city, order type, platform |
+| When customers buy again | [Analytics → Repeat orders](#repeat-orders) | Period, points, city, delivery method, platform |
 | Where customers came from | [Analytics → Sources](#tags) | Tag group, period |
 | Warehouse stock | [Reports](#reports) | None |
 
@@ -50,14 +50,14 @@ Only you can see the shortcut. It opens the metric with the current report filte
 | **Returning customers** | **Revenue map** compares revenue, buyer counts and average order value for [new and returning customers](#filters-and-calculations). Click a figure on the map for details. |
 | **Customers** | How many customers placed their first order, how many registered and who has stopped buying. |
 | **Sales** | [Revenue and orders by day and time](#sales-by-time), average order value and items per order. |
-| **Locations and channels** | Revenue by location, order type and platform. |
+| **Locations and channels** | Revenue by location, delivery method and platform. |
 | **Products** | Compare products by sales amount or units sold. Delivery charges, payment fees and redeemed points can make product totals differ from order revenue. |
 | **Order health** | The percentage of completed orders and the number of cancellations, returns and payment errors. |
 
 To see the customers behind a figure, open **New buyers**, **Returning customers** or **Inactive customer share** and click **View customers**.
 
 - **Inactive customer share** shows the proportion of customers who had not bought anything in the 90 days up to the end of the period. Without filters, CRM includes all registered customers. With a filter or a single store location, it includes only customers who have placed a matching order.
-- The **Registrations** list includes customers without purchases. If you select an order type, the list includes only buyers with orders of that type. **First known attribution** shows which [tag](utm-marks.md) brought the customer to the store. “Unknown” means there is no tag.
+- The **Registrations** list includes customers without purchases. If you select a delivery method, the list includes only buyers with matching orders. **First known attribution** shows which [tag](utm-marks.md) brought the customer to the store. “Unknown” means there is no tag.
 - **Download CSV** exports data with the current filters. The file includes all pages of the customer list.
 
 ### Sales by day and time { #sales-by-time }
@@ -119,7 +119,7 @@ The [repeat-purchase guides](repeat-purchases/index.md) show what to offer custo
     </figure>
 
 - “M+0” is the month of the first purchase and is always 100%. Later months show the share of customers who bought again.
-- Only points, city, and **“Cohort year”**, meaning the year of the first purchase, affect the table. The period, order type, and platform do not change it.
+- Only points, city, and **“Cohort year”**, meaning the year of the first purchase, affect the table. The period, delivery method, and platform do not change it.
 - The month depends on the date the order was completed, not placed.
 - Cohorts cannot be selected for mailings.
 

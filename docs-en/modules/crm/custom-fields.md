@@ -28,7 +28,7 @@ Configure first name, last name, phone, and email for each method under **Go to 
 
 ## Additional order fields { #additional-order-fields }
 
-1. Click **Create** and choose what the field applies to: **Delivery type** for the whole order, or **Product variant** for selected products. For the first option, you must select a fulfillment method.
+1. Click **Create** and choose what the field applies to: **Delivery method** for the whole order, or **Product variant** for selected products. For the first option, you must select a fulfillment method.
 2. Choose the field type: text, number, checkbox, date and time, or a drop-down list of values. For a drop-down list, add at least two values.
 3. Enter **Unique name** using Latin letters and digits, such as `intercom`, **Display name**, which customers see, and **Display order** greater than zero.
 4. For a text field, you can set **Max length** and **Answer format**; the samples are under the field. An order with an unsuitable answer is not placed, and an empty value removes the limit.
@@ -47,4 +47,4 @@ If a connected integration uses the field, do not change its unique name. Otherw
 !!! warning "Confidential data"
     The **Confidential data** checkbox applies only to **Product variant** fields. After order completion, cancellation, return, or payment failure, CRM permanently replaces their values with **DELETED**: use the data before that.
 
-    Values of **Delivery type** fields stay in the order even with this checkbox.
+    Values of **Delivery method** fields stay in the order even with this checkbox.

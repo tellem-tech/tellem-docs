@@ -24,6 +24,8 @@ Change the order and nesting by dragging:
 - Nest a category: drop it on the middle of another row.
 - Move it back to the top level: drag it to the uncategorized row.
 
+A crossed-out eye marks a category that customers do not see in the catalog. Hover over the icon to see why.
+
 ??? example "Example: creating and nesting a category"
 
     Example with demo data. The recording shows the Russian interface.

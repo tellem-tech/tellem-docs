@@ -38,7 +38,7 @@ Where: **Settings → Notifications**. Set up staff on the **Staff** tab and cus
 
 1. On the **Staff** tab, choose an **Event**: each event has its own recipients.
 2. Under **Recipients**, click **Add** and select the staff member's account from the customer list.
-3. In **Send via**, keep the channels you need. All are selected at first: **Telegram**, **VK**, and **Email**.
+3. In **Send via**, keep the channels you need. At first, CRM selects the channels available to the staff member, or **Automatic** if there are none.
 4. In **Stores**, choose the staff member's stores. Without a store, messages will not arrive. Low stock does not have this field.
 
 On a computer, changes save immediately. On a phone, open **Settings** next to the recipient, choose channels and stores, and tap **Save**.
