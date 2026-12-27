@@ -40,7 +40,7 @@ If the restaurant already uses Tellem, compare the new menu with the CRM catalog
     The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating an external menu from the base price list and reviewing the dishes in iikoWeb](../../media/crm/iiko-external-menu-setup.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-external-menu-setup.gif)
+    [![Creating an external menu from the base price list and opening the list of dishes in iikoWeb](../../media/crm/iiko-external-menu-setup.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-external-menu-setup.gif)
     </figure>
 
 ## Connection { #_1 }
@@ -88,6 +88,14 @@ Add the staff who should learn about failures and [choose their stores and chann
 
 Click **Save**.
 
+??? example "Example: the four connection steps"
+
+    The recording shows the Russian interface.
+
+    <figure markdown="span">
+    [![Setting up an iiko connection: access keys, terminal and menu, payment mapping, a message recipient, and the card with the status Настроена (configured)](../../media/crm/crm-iiko-connect.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-iiko-connect.gif)
+    </figure>
+
 ## After saving { #after-saving }
 
 1. If CRM already has products, [link them by article code](#link-existing-products) right away. CRM imports the menu by itself every hour. If a product's article code does not match the iiko code by then, a new card appears for the dish, and the old one can no longer be linked to it.
@@ -101,6 +109,14 @@ Click **Save**.
 ### Check the stop lists { #setup-stop-list }
 
 On the connection card, open **Actions → Stop lists**. Each venue must have a last update time. **Not loaded yet** does not mean that the stop list is empty: click **Refresh now** and open the stop lists again to see the result. For details, see [how stop lists work](#-).
+
+??? example "Example: checking the stop list"
+
+    The image shows the Russian interface.
+
+    <figure markdown="span">
+    [![The stop list window: the demo store has 2 items in the stop list, the time of the last update, cocoa and a waffle with zero stock, and the Refresh now button.](../../media/crm/crm-iiko-stop-list.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-iiko-stop-list.png)
+    </figure>
 
 ### Place a test order { #launch-check }
 
@@ -149,7 +165,7 @@ CRM takes the category order from the iiko menu groups. A group photo is added o
     The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Selecting the external menu, starting a full import, and viewing the results in CRM](../../media/crm/iiko-menu-import.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-menu-import.gif)
+    [![Selecting the external menu, starting the import, a report with 18 created and 3 skipped items, a product preview, and the new products in the catalog](../../media/crm/iiko-menu-import.gif){ width="960" height="540" loading=lazy }](../../media/crm/iiko-menu-import.gif)
     </figure>
 
 ### Remove a dish from sale { #stop-selling }
@@ -193,17 +209,41 @@ For a dish with sizes, set a limit in iiko for each size. If the limit is set on
     Linking itself does not change product cards. But the next import, manual or hourly, [replaces their data](#import-products) with iiko data. Before linking, check prices, descriptions, and photos in the iiko menu. You cannot change or undo a link in CRM.
 
 1. Check article codes. The code of a product or of each variant must exactly match the dish code in iiko, including leading zeros, case, and spaces.
-2. In the restaurant's row, click **Import products**, then **Link existing products** under **By article code**.
+2. In **Integrations → iiko**, click **Import products** in the restaurant's row, then **Link existing products** under **By article code**. You can also open the connections from the catalog: **Catalog → Products → Create → Add from iiko**.
 3. Review skipped products in the report, correct the causes, and repeat. Existing links are kept.
 4. [Import the menu](#import-products). Until then, customers cannot order the linked dishes.
 
 CRM checks the whole catalog, including hidden and archived products. Dishes with sizes cannot be linked this way: the menu import adds them.
+
+??? example "Example: linking products by article code"
+
+    The recording shows the Russian interface.
+
+    <figure markdown="span">
+    [![Linking products to iiko: opening iiko from the product list, importing products, linking existing products, and a report with three linked products](../../media/crm/crm-iiko-product-link.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-iiko-product-link.gif)
+    </figure>
+
+??? example "What the linking report looks like"
+
+    The screenshot shows the Russian interface.
+
+    <figure markdown="span">
+    [![The linking report: two products linked to iiko, two linked earlier, and Капучино (cappuccino) skipped with a reason](../../media/crm/crm-iiko-link-result.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-iiko-link-result.png)
+    </figure>
 
 ### Sizes and extras { #sizes-and-extras }
 
 Dish sizes become product variants with their own price and stock. You cannot create or delete such a variant in CRM: change the sizes in iiko and [update the menu](#import-products). Extras do not become separate products.
 
 To check an extra, open the **Modifiers** tab of the product card and click the extra's name. If the extra cannot be selected, see **Reason for unavailability**. Extras are also changed in iiko.
+
+??? example "Example: an extra with a price for each size"
+
+    The screenshot shows the Russian interface.
+
+    <figure markdown="span">
+    [![The oat milk extra: 40 RUB for the 250, 400, and 600 ml sizes, in the milk choice group](../../media/crm/crm-iiko-modifiers.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-iiko-modifiers.png)
+    </figure>
 
 Customers choose sizes and extras in the [product card and cart](../app/ui-and-pages.md#product-card). Promotions and birthday discounts reduce the price of the dish or size, but not of extras.
 
@@ -233,6 +273,14 @@ At the till, the order number is **T** followed by the CRM number, and the sourc
 ## Tables and QR codes { #qr- }
 
 [Create and print a QR code for an iiko table](stores-and-delivery.md#table-qr).
+
+??? example "Example: printing a table QR code"
+
+    The recording shows the Russian interface.
+
+    <figure markdown="span">
+    [![Printing a table QR code: selecting the store, refreshing the tables, table 5 in the bar, the preview with its caption, and copying the link.](../../media/crm/crm-iiko-table-qr.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-iiko-table-qr.gif)
+    </figure>
 
 ## Stop lists { #- }
 

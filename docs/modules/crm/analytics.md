@@ -50,7 +50,7 @@ description: "Продажи, повторные покупки, RFM-групп�
     Пример с демонстрационными данными.
 
     <figure markdown="span">
-    [![«Аналитика → Обзор»: календарная динамика, дни недели, интервалы суток и скачивание CSV выбранного разреза.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
+    [![«Аналитика → Обзор»: выбор периода с полными неделями, динамика по дням, дни недели, интервалы суток и скачивание CSV выбранного разреза.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
     </figure>
 
 ## Клиенты и RFM { #rfm }
@@ -94,7 +94,7 @@ description: "Продажи, повторные покупки, RFM-групп�
     Пример с демонстрационными данными.
 
     <figure markdown="span">
-    [![Таблица «Retention по когортам»: выделена строка «Май 2026» — 10 клиентов, в «M+0» 100 %, в «M+1» 60 % (6 из 10).](../../media/crm/crm-cohorts.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-cohorts.png)
+    [![Таблица «Retention по когортам»: выделена строка «Июль 2026» — 8 клиентов, в «M+0» 100 %, в «M+1» 75 % (6 из 8).](../../media/crm/crm-cohorts.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-cohorts.png)
     </figure>
 
 - «M+0» — месяц первой покупки, всегда 100 %. Дальше показана доля тех, кто купил снова.

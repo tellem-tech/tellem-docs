@@ -37,7 +37,7 @@ If the method has a free delivery threshold, the amount to add appears below it.
 
 ???+ example "Example: a pickup order with payment on receipt"
 
-    Example with demo data. The recording shows the Russian interface. The **View order** button (**Посмотреть заказ**) is named **Просмотр заказа** in the recording.
+    Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
     [![Checkout in the app: placing an order for 350 RUB, pickup at the demo store, cash on receipt, the total in the cost details; after placing the order, the thank-you screen and the order with the New status.](../../media/app/app-checkout-pickup.gif){ width="960" height="540" loading=lazy }](../../media/app/app-checkout-pickup.gif)
@@ -55,7 +55,7 @@ If delivery cannot be calculated or pickup points do not load, tap **Retry**.
     Example with demo data. The image shows the Russian interface.
 
     <figure markdown="span">
-    [![The fulfillment method block: the only method, courier delivery, is highlighted with the red line saying delivery is not available in this region; the saved address is below.](../../media/app/app-order-unavailable.png){ width="1280" height="720" loading=lazy }](../../media/app/app-order-unavailable.png)
+    [![The fulfillment method block: the only method, courier delivery, is highlighted with the red line saying delivery is not available in this region; the saved address and the order-unavailable button are below.](../../media/app/app-order-unavailable.png){ width="1280" height="720" loading=lazy }](../../media/app/app-order-unavailable.png)
     </figure>
 
 <span id="_4"></span>

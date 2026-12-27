@@ -29,7 +29,7 @@ Change the order and nesting by dragging:
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating a category: Create, the image, the name, the empty parent category field and Save; dragging the new row above the desserts category and onto it, the subcategory in the list and in the app.](../../media/crm/crm-category-create.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-category-create.gif)
+    [![Creating a category: Create, the image, the name, the empty parent category field and Save; the new row is dragged above the desserts category and then onto it; the subcategory in the list and in the app.](../../media/crm/crm-category-create.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-category-create.gif)
     </figure>
 
 While a category and its subcategories have no products visible to customers in the selected chain, it stays hidden in both the catalog and home page collections. [How to check stock in a chain](inventory.md#check-chain-availability).

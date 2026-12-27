@@ -45,7 +45,7 @@ description: "Основные настройки Tellem, контакты по�
     </figure>
 
     <figure markdown="span">
-    [![Главная страница приложения для вошедшего покупателя: под кнопками «Каталог» и «Избранное» выделено сообщение «Заказы готовим до 40 минут».](../../media/app/app-customer-notice.png){ width="1280" height="720" loading=lazy }](../../media/app/app-customer-notice.png)
+    [![Главная страница приложения: под кнопками «Каталог» и «Избранное» выделено сообщение «Заказы готовим до 40 минут».](../../media/app/app-customer-notice.png){ width="1280" height="720" loading=lazy }](../../media/app/app-customer-notice.png)
     </figure>
 
 <span id="additional-information-in-the-customer-profile"></span>

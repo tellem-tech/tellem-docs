@@ -36,10 +36,10 @@ To prepare different conditions, click “Create new rules”. Only one set is a
 
 ???+ example "Example: a new rule set"
 
-    Example with demo data. The recording shows the Russian interface. It shows the switch at the end, but you need to start with it.
+    Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Bonus setup: Configure, then Create new rules, an earning condition from 0 at 5%, redemption up to 30%, 100 welcome points, Make active and Save rules, the program switch; in the app the customer joins the program and sees 100 points in the profile.](../../media/crm/crm-bonus-setup.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-bonus-setup.gif)
+    [![Bonus setup: the program switch, Configure, then Create new rules, an earning condition from 0 at 5%, redemption up to 30%, 100 welcome points, Make active and Save rules; in the app profile the customer joins the program and sees 100 points.](../../media/crm/crm-bonus-setup.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-bonus-setup.gif)
     </figure>
 
 To connect a third-party loyalty program, contact [Tellem support](https://t.me/tellem_tech_bot).
@@ -68,9 +68,13 @@ A buyer's balance and transactions are shown in the [customer record](clients.md
 
 In **Marketing → Bonuses → Configure**, open the active rule set, enable “Grant birthday bonuses”, enter the gift amount, and click “Save rules”.
 
-The shared screenshot shows the Russian interface.
+??? example "Example: a birthday gift"
 
-![Birthday gift settings in the active rule set.](../../media/birthday-rewards/crm-bonus-rule.png)
+    Example with demo data. The image shows the Russian interface.
+
+    <figure markdown="span">
+    [![The birthday gift block of the active rule set: Grant birthday bonuses is on and the gift amount is 250 points; the switch and the field are highlighted.](../../media/crm/crm-birthday-gift.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-birthday-gift.png)
+    </figure>
 
 - The gift goes to a program member who saved their birthday before the day began. They can [join the program](../app/account.md#birthday) on the day itself.
 - Points arrive on the birthday, sometimes with a delay. No purchase is required. They have the same validity as other awards.
@@ -91,7 +95,7 @@ Points are awarded for the most recent birthday, even if it was in the previous 
     Example with demo data: a gift of 250 points. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Compensating for a missed gift in a customer record: confirming the award and checking the balance of 250 points. Confirming again leaves the balance unchanged.](../../media/crm/crm-birthday-compensation.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-birthday-compensation.gif)
+    [![Compensating for a missed gift in a customer record: confirming the award and checking the balance of 250 points. Confirming again shows a message that the gift was not awarded.](../../media/crm/crm-birthday-compensation.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-birthday-compensation.gif)
     </figure>
 
 <span id="expiry-and-reminders"></span>

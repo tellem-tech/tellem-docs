@@ -45,7 +45,7 @@ Create a message, such as an order delay notice, select a chain, and turn on **A
     </figure>
 
     <figure markdown="span">
-    [![The app home screen for a signed-in customer: the preparation notice is highlighted below the Catalog and Favorites buttons.](../../media/app/app-customer-notice.png){ width="1280" height="720" loading=lazy }](../../media/app/app-customer-notice.png)
+    [![The app home screen: the preparation notice is highlighted below the Catalog and Favorites buttons.](../../media/app/app-customer-notice.png){ width="1280" height="720" loading=lazy }](../../media/app/app-customer-notice.png)
     </figure>
 
 <span id="additional-information-in-the-customer-profile"></span>

@@ -35,7 +35,7 @@ You can edit or cancel a campaign only while its status is “Await”.
     Demo data: RFM segment selection, text, preview, and scheduling. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating a campaign: RFM segment selection, text, preview, date, and scheduling confirmation.](../../media/crm/campaign-creation.gif){ width="960" height="540" loading=lazy }](../../media/crm/campaign-creation.gif)
+    [![Creating a campaign: name and RFM segment, goal, text, recipients and exclusion reasons, date, confirmation, and the scheduled status.](../../media/crm/campaign-creation.gif){ width="960" height="540" loading=lazy }](../../media/crm/campaign-creation.gif)
     </figure>
 
 <span id="email"></span>
@@ -115,7 +115,7 @@ Who joins the audience:
     The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Assess a campaign: open its result, compare audience, visits and purchases, then review the share of buyers and revenue](../../media/crm/crm-campaign-result.gif){ width=960 height=540 loading=lazy }](../../media/crm/crm-campaign-result.gif)
+    [![Assess a campaign: sending by channel in the list, the result window with its final label, a 20% share of buyers, and revenue of 375 RUB per participant.](../../media/crm/crm-campaign-result.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-campaign-result.gif)
     </figure>
 
 How CRM calculates the result:

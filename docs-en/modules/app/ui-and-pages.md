@@ -23,7 +23,7 @@ A store link or QR code opens that store's catalog if you are not signed in. If 
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![The home screen: tapping the name and address in the header, the sheet for choosing a sales area listing two areas, choosing the second one, and the updated home screen with its catalog.](../../media/app/app-zone-switch.gif){ width="960" height="540" loading=lazy }](../../media/app/app-zone-switch.gif)
+    [![The home screen: tapping the name and address in the header, the sheet for choosing a sales area listing two areas, choosing the second one, and the home screen header with the new area and its address.](../../media/app/app-zone-switch.gif){ width="960" height="540" loading=lazy }](../../media/app/app-zone-switch.gif)
     </figure>
 
 **Catalog** opens the list of categories, **Favourites** opens saved products. The **Previously ordered** block with past purchases appears after sign-in if you have orders.
@@ -70,6 +70,14 @@ Tap a photo to open it full screen or the SKU (the product's code) to copy it. *
 Options are, for example, gift wrap for a candle or oat milk for coffee. If the product comes in several sizes, select a size first. A star marks required options, and the label beside it tells you how many you can choose. Use **−** and **+** when you can add more than one.
 
 Check the price with your options before adding the product. If a required option is marked **Unavailable**, you cannot add the product to the cart for now. For dishes from an iiko menu, promotions and birthday discounts reduce the price of the dish or size, but not the price of extras.
+
+??? example "Example: size and options of a dish"
+
+    Example with demo products. The image shows the Russian interface.
+
+    <figure markdown="span">
+    [![A dish card: the 400 ml size and the oat milk option for 40 RUB are selected in the milk choice group, marked “no more than 1”; the button says “Add to cart for 260 RUB”.](../../media/app/app-iiko-dish-options.png){ width="1280" height="720" loading=lazy }](../../media/app/app-iiko-dish-options.png)
+    </figure>
 
 <span id="_5"></span>
 

@@ -35,7 +35,7 @@ description: "Подготовка и отправка рассылок Tellem, 
     Пример с демонстрационными данными: выбор RFM-сегмента, текст, предпросмотр и планирование.
 
     <figure markdown="span">
-    [![Создание кампании: выбор RFM-сегмента, текст, предпросмотр, дата и подтверждение планирования.](../../media/crm/campaign-creation.gif){ width="960" height="540" loading=lazy }](../../media/crm/campaign-creation.gif)
+    [![Создание кампании: название и сегмент «Под угрозой», цель, текст, получатели и причины исключения, дата, подтверждение и статус «Запланирована».](../../media/crm/campaign-creation.gif){ width="960" height="540" loading=lazy }](../../media/crm/campaign-creation.gif)
     </figure>
 
 <span id="email"></span>
@@ -114,7 +114,7 @@ description: "Подготовка и отправка рассылок Tellem, 
     Доля купивших составляет 20%, выручка по 25 заказам — 37 500 ₽, выручка на участника — 375 ₽.
 
     <figure markdown="span">
-    [![Анализ кампании: открыть результат, сопоставить аудиторию, посещения и покупки, проверить долю купивших и выручку](../../media/crm/crm-campaign-result.gif){ width=960 height=540 loading=lazy }](../../media/crm/crm-campaign-result.gif)
+    [![Анализ кампании: отправка по каналам в списке, «Результат», отметка «Итоговый результат», доля купивших 20 % и выручка на участника 375 руб.](../../media/crm/crm-campaign-result.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-campaign-result.gif)
     </figure>
 
 Как CRM считает результат:

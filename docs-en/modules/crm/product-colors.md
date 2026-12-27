@@ -43,7 +43,7 @@ Customers see colored circles only for an attribute of the **Color** type. A tex
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Merging products by color: Group variative products is selected, “Demo matcha” is typed into the search, two rows are ticked, Actions → Transform to variants opens the product editor, “Demo matcha” is entered as the group name, then Create under Variative attributes opens the templates, Color is ticked and Select is clicked.](../../media/crm/crm-product-colors-merge.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-product-colors-merge.gif)
+    [![Merging products by color: Group variative products is selected, “Demo matcha” is typed into the search, two rows are ticked, Actions → Transform to variants opens the product editor, “Demo matcha” is entered as the group name, then Create under Variative attributes opens the templates, Color is ticked and Select is clicked; the Color attribute appears in the block.](../../media/crm/crm-product-colors-merge.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-product-colors-merge.gif)
     </figure>
 
 <span id="4"></span>
@@ -55,12 +55,12 @@ Customers see colored circles only for an attribute of the **Color** type. A tex
 3. Check the photo and price, then enter the article code, weight, and dimensions. Click **Save**.
 4. Repeat for the other variant. The colors of the variants must differ.
 
-The **Show in catalog** checkbox in the variant card determines how many cards appear in the category:
+The **Show in catalog** switch in the variants list determines how many cards appear in the category:
 
-- **One card:** leave the checkbox on for one variant. The other colors are available through the selector inside the card.
-- **A card for each color:** turn the checkbox on for all variants.
+- **One card:** leave the switch on for one variant. The other colors are available through the selector inside the card.
+- **A card for each color:** turn the switch on for all variants.
 
-If the only shown variant sells out while [products with zero quantity](inventory.md#remove-a-product-from-sale) are hidden, the card disappears from the category together with the other colors. Turn on the checkbox for another variant.
+If the only shown variant sells out while [products with zero quantity](inventory.md#remove-a-product-from-sale) are hidden, the card disappears from the category together with the other colors. Turn on the switch for another variant.
 
 <span id="5"></span>
 
@@ -75,7 +75,7 @@ If the only shown variant sells out while [products with zero quantity](inventor
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Colors and stock of the variants: the pink variant is ticked and Edit opens its card, the color Pink is created under Variative attributes, the article code DEMO-PINK is entered and Save is clicked. The green variant follows the same steps faster with the color Green and DEMO-GREEN. Show in catalog is turned off for green, both variants get a quantity of 30 on Assortment, and Save with the answer No finishes.](../../media/crm/crm-product-colors-variants.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-product-colors-variants.gif)
+    [![Colors and stock of the variants: the pink variant is ticked and Edit opens its card, the color Pink is created under Variative attributes, the article code DEMO-PINK is entered and Save is clicked. For the green variant, the article code DEMO-GREEN is entered and the ready color Green is picked. Show in catalog is turned off for green, both variants get a quantity of 30 on Assortment, and Save with the answer No finishes.](../../media/crm/crm-product-colors-variants.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-product-colors-variants.gif)
     </figure>
 
 <span id="6"></span>
@@ -89,5 +89,5 @@ Open the product in the app: the color name and colored circles appear below the
     Example with demo products. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![App: a guest opens the catalog and the Matcha category, then the Demo matcha pink card with the label Color: Pink and two colored circles. Tapping the green circle opens Demo matcha green with the article code DEMO-GREEN, and tapping the pink circle brings back the first variant.](../../media/app/app-product-colors.gif){ width="960" height="540" loading=lazy }](../../media/app/app-product-colors.gif)
+    [![App: a customer opens the catalog and the Matcha category, then the Demo matcha pink card with the label Color: Pink and two colored circles. Tapping the green circle opens Demo matcha green with the article code DEMO-GREEN, and tapping the pink circle brings back the first variant.](../../media/app/app-product-colors.gif){ width="960" height="540" loading=lazy }](../../media/app/app-product-colors.gif)
     </figure>

@@ -188,7 +188,7 @@ description: "Обычные акции, расписание скидок, по
     Пример с демонстрационными данными.
 
     <figure markdown="span">
-    [![Список «Промокоды»: у кода DEMO10 выделены «Общее число использований» 50 и «Число использований клиентами» 3; у кода DEMO250 лимита нет, использований 0.](../../media/crm/crm-promo-code-limits.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-promo-code-limits.png)
+    [![Список «Промокоды»: у кода DEMO10 выделены «Общее число использований» 50 и «Число использований клиентами» 3; у кода DEMO15 лимита нет, использований 0.](../../media/crm/crm-promo-code-limits.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-promo-code-limits.png)
     </figure>
 
 !!! warning "Отмена заказа не возвращает использование"

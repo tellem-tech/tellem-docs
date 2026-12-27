@@ -188,7 +188,7 @@ In the promo code list, “Maximum uses” shows the configured limit, and “Nu
     Example with demo data. The image shows the Russian interface.
 
     <figure markdown="span">
-    [![The promo code list: for the code DEMO10 the total limit of 50 and 3 uses are highlighted; DEMO250 has no limit and 0 uses.](../../media/crm/crm-promo-code-limits.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-promo-code-limits.png)
+    [![The promo code list: for the code DEMO10 the total limit of 50 and 3 uses are highlighted; DEMO15 has no limit and 0 uses.](../../media/crm/crm-promo-code-limits.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-promo-code-limits.png)
     </figure>
 
 !!! warning "Cancellation does not restore a use"

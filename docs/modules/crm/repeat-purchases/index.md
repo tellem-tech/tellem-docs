@@ -26,7 +26,7 @@ description: "Как выбрать покупателей по аналитик
 ???+ example "Как проверить аудиторию перед отправкой"
 
     <figure markdown="span">
-    [![Выбор сегмента и просмотр причин исключения получателей.](../../../media/crm/repeat-campaign-audience.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-campaign-audience.gif)
+    [![Создают рассылку, выбирают сохранённый сегмент и цель, сверяют предпросмотр и смотрят в «Исключено», кто не получит сообщение и почему.](../../../media/crm/repeat-campaign-audience.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-campaign-audience.gif)
     </figure>
 
 ## Сравните результаты { #read-result }

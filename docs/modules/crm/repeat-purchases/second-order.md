@@ -9,7 +9,7 @@ description: "Где найти клиентов с одной покупкой,
 Откройте **Аналитика → Повторные заказы** и выберите точку. В **«Воронке повторных покупок»** посмотрите, сколько клиентов перешли от первой покупки ко второй. Нажмите **«Не сделали 2-й заказ»**, чтобы открыть список тех, кому пригодится напоминание.
 
 <figure markdown="span">
-[![Заголовок воронки, ссылка «Не сделали 2-й заказ» и блок «Через сколько покупают снова».](../../../media/crm/repeat-analytics-second-order.png){ width="504" height="433" loading=lazy }](../../../media/crm/repeat-analytics-second-order.png){ .glightbox }
+[![Воронка с выделенной ссылкой «Не сделали 2-й заказ: 63» и блок «Через сколько покупают снова»: после первого заказа напомнить на 9-й день.](../../../media/crm/repeat-analytics-second-order.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-second-order.png){ .glightbox }
 <figcaption>Ссылка в воронке открывает список клиентов. В соседнем блоке ищите подсказку о сроке.</figcaption>
 </figure>
 
@@ -20,7 +20,7 @@ description: "Где найти клиентов с одной покупкой,
 ???+ example "Как найти покупателей для напоминания"
 
     <figure markdown="span">
-    [![От воронки повторных покупок к подсказке о сроке и списку клиентов.](../../../media/crm/repeat-second-order.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-second-order.gif)
+    [![От воронки повторных покупок переходят к дню напоминания и открывают список клиентов без второго заказа.](../../../media/crm/repeat-second-order.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-second-order.gif)
     </figure>
 
 ## 2. Напомните о товаре { #launch }
@@ -36,7 +36,7 @@ description: "Где найти клиентов с одной покупкой,
 В **Маркетинг → Рассылки** выберите рассылку и нажмите **«Результат»**. Когда появится **«Итоговый результат»**, сравните **«Долю купивших»** с [прошлой рассылкой](index.md#read-result) для клиентов с одной покупкой.
 
 <figure markdown="span">
-[![В итоговом отчёте о втором заказе купили 24 из 100 участников, доля купивших составила 24%.](../../../media/crm/repeat-report-second-order.png){ width="504" height="416" loading=lazy }](../../../media/crm/repeat-report-second-order.png){ .glightbox }
+[![В итоговом отчёте о втором заказе купили 24 из 100 участников, доля купивших составила 24%.](../../../media/crm/repeat-report-second-order.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-second-order.png){ .glightbox }
 <figcaption>Долю участников, которые купили снова, смотрите под полосой в карточке «Совершили покупку».</figcaption>
 </figure>
 

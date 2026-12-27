@@ -48,7 +48,9 @@ Choose **VK ID** on **Sign in or sign up**. If you already have a store account,
 
 Screenshots show the Russian interface.
 
-![Sign in or sign up: the VK ID button above the email form.](../../media/vk-setup/customer-login.png){ width="440" }
+<figure markdown="span">
+[![The “Вход или регистрация” (Sign in or register) screen: the VK ID button above the email sign-in is highlighted, with the Yandex button to its right.](../../media/vk-setup/customer-login.png){ width="1280" height="720" loading=lazy }](../../media/vk-setup/customer-login.png)
+</figure>
 
 <span id="_2"></span>
 
@@ -57,7 +59,9 @@ Screenshots show the Russian interface.
 1. After sign-in or linking, allow messages using the VK button in **VK notifications**. Use the same VK account linked to the store.
 2. Wait for connection to finish. If permission is already granted, click **Connect notifications**.
 
-![VK notifications: Connect notifications when message permission has already been granted.](../../media/vk-setup/customer-connect.png){ width="352" }
+<figure markdown="span">
+[![The “Уведомления в VK” (Notifications in VK) dialog when messages are already allowed: the “Подключить уведомления” (Connect notifications) button is highlighted, with “Позже” (Later) below it.](../../media/vk-setup/customer-connect.png){ width="1280" height="720" loading=lazy }](../../media/vk-setup/customer-connect.png)
+</figure>
 
 The permission covers private community messages about orders and bonus points, plus newsletters if you enable them. It does not join the community or subscribe you to its posts.
 

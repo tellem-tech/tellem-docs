@@ -18,7 +18,7 @@ Where: **Marketing → Promo codes**. First [create the product](products-and-ca
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating DEMO250: the code and the active status, one use per customer, an iced cappuccino at RUB 250 instead of RUB 300, then saving and the active code in the list.](../../media/crm/crm-first-promo-code.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-first-promo-code.gif)
+    [![Creating DEMO250: the code and the active status, an iced cappuccino at RUB 250 instead of RUB 300, one use per customer, then saving and the active code in the list.](../../media/crm/crm-first-promo-code.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-first-promo-code.gif)
     </figure>
 
 <span id="1-open-the-form"></span>

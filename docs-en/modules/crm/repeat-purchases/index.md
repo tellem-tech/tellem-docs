@@ -26,7 +26,7 @@ Advertising offers require the customer's [separate consent](../mass-mailings.md
 ???+ example "How to check the audience before sending"
 
     <figure markdown="span">
-    [![Selecting a segment and checking why some recipients are excluded. The recording shows the Russian interface.](../../../media/crm/repeat-campaign-audience.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-campaign-audience.gif)
+    [![Create a mailing, choose a saved segment and a goal, check the preview, and see under “Excluded” who will not get the message and why. The recording shows the Russian interface.](../../../media/crm/repeat-campaign-audience.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-campaign-audience.gif)
     </figure>
 
 ## Compare the results { #read-result }

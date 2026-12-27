@@ -50,7 +50,7 @@ The chart shows totals for the period, not averages. To compare weekdays, choose
     Demo data, recorded in the Russian interface.
 
     <figure markdown="span">
-    [![Analytics → Overview: calendar, weekday and time-of-day breakdowns, then CSV export of the selected breakdown.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
+    [![Analytics → Overview: choosing a period of full weeks, the daily trend, weekday and time-of-day breakdowns, then CSV export of the selected breakdown.](../../media/crm/crm-sales-breakdowns.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-sales-breakdowns.gif)
     </figure>
 
 ## Customers and RFM { #rfm }
@@ -94,7 +94,7 @@ The [repeat-purchase guides](repeat-purchases/index.md) show what to offer custo
     Example with demo data. The image shows the Russian interface.
 
     <figure markdown="span">
-    [![Cohort retention table: the May 2026 row is highlighted — 10 customers, 100% in M+0 and 60% (6 of 10) in M+1.](../../media/crm/crm-cohorts.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-cohorts.png)
+    [![Cohort retention table: the July 2026 row is highlighted — 8 customers, 100% in M+0 and 75% (6 of 8) in M+1.](../../media/crm/crm-cohorts.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-cohorts.png)
     </figure>
 
 - “M+0” is the month of the first purchase and is always 100%. Later months show the share of customers who bought again.

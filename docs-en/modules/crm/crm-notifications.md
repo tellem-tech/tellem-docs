@@ -48,7 +48,7 @@ On a computer, changes save immediately. On a phone, open **Settings** next to t
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Adding a staff member as a recipient of the New order event: selecting Telegram and email for the demo store; the settings save at once.](../../media/crm/crm-staff-notifications.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-staff-notifications.gif)
+    [![Adding a staff member as a recipient of the New order event: finding and selecting the account, keeping only Email under Send via and choosing the demo store; after a page refresh the settings remain.](../../media/crm/crm-staff-notifications.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-staff-notifications.gif)
     </figure>
 
 **What each channel needs**

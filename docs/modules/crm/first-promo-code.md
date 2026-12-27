@@ -18,7 +18,7 @@ description: "Пошаговый пример первого промокода 
     Пример с демонстрационными данными.
 
     <figure markdown="span">
-    [![Создание промокода DEMO250: код и статус «Активна», одно использование на клиента, «Айс капучино» по цене 250 вместо 300 руб., сохранение и строка в списке со статусом «Активна».](../../media/crm/crm-first-promo-code.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-first-promo-code.gif)
+    [![Создание промокода DEMO250: код и статус «Активна», «Айс капучино» по цене 250 вместо 300 руб., лимит одно использование на клиента, сохранение и строка в списке со статусом «Активна».](../../media/crm/crm-first-promo-code.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-first-promo-code.gif)
     </figure>
 
 <span id="1-open-the-form"></span>

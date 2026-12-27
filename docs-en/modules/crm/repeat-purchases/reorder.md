@@ -9,7 +9,7 @@ description: "Find buyers who are due to reorder, remind them about a familiar i
 Open **Analytics → Repeat orders** and select the location. Under **“Who to remind”**, click the count next to **“Due”**. The list shows customers for whom the usual time between purchases at this location has passed. It is based on purchases at the location, not on the customer's own history.
 
 <figure markdown="span">
-[![Reminder groups in analytics and the Due status in the segment builder.](../../../media/crm/repeat-analytics-customer-groups.png){ width="504" height="694" loading=lazy }](../../../media/crm/repeat-analytics-customer-groups.png){ .glightbox }
+[![The “Who to remind” panel in the report: the Due (9) and Asleep (47) groups are highlighted.](../../../media/crm/repeat-analytics-customer-groups.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-customer-groups.png){ .glightbox }
 <figcaption>The report and segment builder both use «Пора заказать» (Due) for this group.</figcaption>
 </figure>
 
@@ -18,7 +18,7 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 ## 2. Send the reminder { #launch }
 
 1. Under **Analytics → Segments → Create segment**, select the same location.
-2. Set **“Order count: from”** to **2** and **“Repeat purchase status”** to **“Due”**.
+2. Set **“Order count: from”** to **2** and, under **“RFM and repeat purchases”**, set **“Repeat purchase status”** to **“Due”**.
 3. For a reminder about a specific item, add **“Favourite product”**. Save the segment.
 4. [Create a mailing](index.md#prepare-campaign): choose the segment under **“Saved”** and the goal **“Increase purchase frequency”**.
 5. Remind customers that they can order the item again, add its link, and schedule the mailing.
@@ -26,7 +26,7 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 ???+ example "How to build the Due segment"
 
     <figure markdown="span">
-    [![Selecting a repeat purchase status and checking the segment audience. The recording shows the Russian interface.](../../../media/crm/repeat-reorder.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-reorder.gif)
+    [![Create a segment with at least 2 orders and the Due status, check the number of customers, and save it. The recording shows the Russian interface.](../../../media/crm/repeat-reorder.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-reorder.gif)
     </figure>
 
 ## 3. Check whether people ordered more often { #review }
@@ -34,7 +34,7 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 Under **Marketing → Mailings**, open the final **“Result”**. Divide **“Orders”** by **“Audience”**. Compare orders per participant and **“Share of buyers”** with a [previous mailing](index.md#read-result) to customers who were due to reorder.
 
 <figure markdown="span">
-[![The reminder report shows 60 orders and an audience of 128 participants.](../../../media/crm/repeat-report-order-frequency.png){ width="504" height="483" loading=lazy }](../../../media/crm/repeat-report-order-frequency.png){ .glightbox }
+[![The reminder report shows 60 orders and an audience of 128 participants.](../../../media/crm/repeat-report-order-frequency.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-order-frequency.png){ .glightbox }
 <figcaption>Orders counts purchases by the group. Audience counts everyone in the mailing.</figcaption>
 </figure>
 

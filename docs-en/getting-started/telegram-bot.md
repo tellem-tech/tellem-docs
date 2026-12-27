@@ -19,7 +19,9 @@ Customers use the bot to open the catalog, sign in to the app, and receive notif
 2. Open [@BotFather](https://t.me/BotFather). If you use search, check the exact name **@BotFather** and the verification badge.
 3. Click **Start**, if shown.
 
-![The official BotFather in Telegram search, with a verification badge next to its name.](../media/telegram/botfather-search.png)
+<figure markdown="span">
+[![Searching for BotFather in Telegram: the official chat with the verification badge is highlighted.](../media/telegram/botfather-search.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-search.png)
+</figure>
 
 <span id="2-username"></span>
 
@@ -29,7 +31,9 @@ Customers use the bot to open the catalog, sign in to the app, and receive notif
 2. Send the name customers will see. For example: **My Store | Catalog and Orders**.
 3. Send a username, the bot's name for search and links. For example, **my_shop_order_bot** gives you the link `https://t.me/my_shop_order_bot`.
 
-![The /newbot command and BotFather's two questions: the display name, then the unique username. The owner's replies are hidden.](../media/telegram/botfather-newbot.png)
+<figure markdown="span">
+[![A chat with BotFather: the /newbot command is highlighted, followed by two questions, for the name and for a unique username. The owner’s answer is hidden.](../media/telegram/botfather-newbot.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-newbot.png)
+</figure>
 
 [Under Telegram's rules](https://core.telegram.org/bots/features#creating-a-new-bot), a username has 5 to 32 characters: Latin letters, digits, and underscores. It ends in **bot**. If the name is taken, send another one.
 
@@ -42,7 +46,9 @@ Customers use the bot to open the catalog, sign in to the app, and receive notif
 
 BotFather sends the message **“Done! Congratulations on your new bot”**. Copy the token from it: the entire line below **“Use this token to access the HTTP API”**, with the digits, the colon, and the characters after it, without spaces.
 
-![BotFather's successful bot creation message. The token appears below Use this token to access the HTTP API; its value is hidden in this example.](../media/telegram/botfather-token.png){ width="470" }
+<figure markdown="span">
+[![The BotFather message about the new bot: the place of the token under “Use this token to access the HTTP API” is highlighted. The bot name and the token are hidden.](../media/telegram/botfather-token.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-token.png)
+</figure>
 
 !!! warning "Treat the token like a password"
     It allows control of the bot. Do not publish it in chats or screenshots.

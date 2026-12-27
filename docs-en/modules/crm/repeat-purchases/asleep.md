@@ -9,7 +9,7 @@ description: "Find customers who stopped ordering, remind them of a familiar ite
 Open **Analytics → Repeat orders** and select a location. Under **“Who to remind”**, click the count next to **“Asleep”**. The list shows customers who have not ordered for twice the usual time at this location. It includes those who bought only once.
 
 <figure markdown="span">
-[![The Due and Asleep groups in analytics and the repeat purchase status list in the segment builder.](../../../media/crm/repeat-analytics-customer-groups.png){ width="504" height="694" loading=lazy }](../../../media/crm/repeat-analytics-customer-groups.png){ .glightbox }
+[![The “Who to remind” panel in the report: the Due (9) and Asleep (47) groups are highlighted.](../../../media/crm/repeat-analytics-customer-groups.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-customer-groups.png){ .glightbox }
 <figcaption>Open «Уснул» (Asleep) in analytics. Choose the same status when you build the segment.</figcaption>
 </figure>
 
@@ -18,7 +18,7 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 ???+ example "Watch how to open the list and check the last order"
 
     <figure markdown="span">
-    [![Open the list of Asleep buyers and check how long it has been since their last order in the Russian interface.](../../../media/crm/repeat-asleep-audience.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-asleep-audience.gif)
+    [![Open the list of Asleep buyers, check how long it has been since their last order, and open a customer’s “Profile”. The recording shows the Russian interface.](../../../media/crm/repeat-asleep-audience.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-asleep-audience.gif)
     </figure>
 
 ## 2. Remind them of a familiar item { #launch }
@@ -34,7 +34,7 @@ Open **“Profile”** in a few [customer records](../clients.md#customer-record
 Under **Marketing → Mailings**, select the campaign and click **“Result”**. Once you see **“Final result”**, check **“Share of buyers”**. Compare it with a [previous mailing](index.md#read-result) for dormant buyers over the same observation window.
 
 <figure markdown="span">
-[![The purchase card shows that 20 of 125 participants bought, a 16% share of buyers.](../../../media/crm/repeat-report-buyer-share.png){ width="504" height="419" loading=lazy }](../../../media/crm/repeat-report-buyer-share.png){ .glightbox }
+[![The purchase card shows that 20 of 125 participants bought, a 16% share of buyers.](../../../media/crm/repeat-report-buyer-share.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-buyer-share.png){ .glightbox }
 <figcaption>Each customer counts once in the share of buyers, even if they placed several orders.</figcaption>
 </figure>
 

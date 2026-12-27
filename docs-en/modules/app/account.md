@@ -98,14 +98,14 @@ Gift points require a [bonus account](#addresses-and-bonus-points). You can conn
 
 ??? example "Example: birthday discount in the profile"
 
-    Example with demo data: a **10%** discount applies for **3 days before, on the birthday, and 3 days after**, or 7 days in total. For a birthday on October 31, that is October 28 through November 3. Your store's terms may differ. The images show the Russian interface.
+    Example with demo data: a **10%** discount applies for **3 days before, on the birthday, and 3 days after**, or 7 days in total. For a birthday on December 28, that is December 25 through December 31. Your store's terms may differ. The images show the Russian interface.
 
     <figure markdown="span">
     [![Profile: the Birthday not set card is highlighted; its text offers a 10% discount on products if you enter your birthday in advance. The Anna Petrova card is above it.](../../media/app/app-birthday-card.png){ width="1280" height="720" loading=lazy }](../../media/app/app-birthday-card.png)
     </figure>
 
     <figure markdown="span">
-    [![Personal data: the Birthday card is highlighted, with day 31, month 10, a line saying the 10% discount on products applies from 28.10 through 03.11 inclusive, and the Remove date link.](../../media/app/app-birthday.png){ width="1280" height="720" loading=lazy }](../../media/app/app-birthday.png)
+    [![Personal data: the Birthday card is highlighted, with day 28, month 12, a line saying the 10% discount on products applies from 25.12 through 31.12 inclusive, and the Remove date button.](../../media/app/app-birthday.png){ width="1280" height="720" loading=lazy }](../../media/app/app-birthday.png)
     </figure>
 
 <span id="_5"></span>

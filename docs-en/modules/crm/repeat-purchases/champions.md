@@ -9,8 +9,8 @@ description: "Choose an item to go with a Champion’s usual order, then check a
 Open **Analytics → Customers** and select a location. Under **“Customer segments”**, click **“Champions”**. In the customer list, check the **“Purchases”** and **“Amount”** columns.
 
 <figure markdown="span">
-[![The Champions tile and the Purchases and Amount column headings in the customer list.](../../../media/crm/repeat-analytics-champions.png){ width="504" height="651" loading=lazy }](../../../media/crm/repeat-analytics-champions.png){ .glightbox }
-<figcaption>Open «Чемпионы» (Champions), then click «Покупки» (Purchases) to sort customers by purchase count.</figcaption>
+[![The customer list for Champions: the Purchases and Amount columns are highlighted, a customer with 49 purchases is on top.](../../../media/crm/repeat-analytics-champions.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-champions.png){ .glightbox }
+<figcaption>Open «Чемпионы» (Champions), then click «Покупки» (Purchases) twice to put the most frequent buyers on top.</figcaption>
 </figure>
 
 Open a customer record and its **“Orders”** tab. Note the numbers of several orders, find them under **Orders** in the menu, and [review their items](../orders.md#check-the-order). Choose a product that goes well with an item you see often.
@@ -18,7 +18,7 @@ Open a customer record and its **“Orders”** tab. Note the numbers of several
 ???+ example "Watch how to find orders from Champions"
 
     <figure markdown="span">
-    [![From Champions, open the customer list and view a customer’s orders in the Russian interface.](../../../media/crm/repeat-champions-audience.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-champions-audience.gif)
+    [![From Champions, open the customer list, sort it by “Purchases”, and view a customer’s orders. The recording shows the Russian interface.](../../../media/crm/repeat-champions-audience.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-champions-audience.gif)
     </figure>
 
 ## 2. Suggest an item to add to the order { #launch }
@@ -32,7 +32,7 @@ Open a customer record and its **“Orders”** tab. Note the numbers of several
 Under **Marketing → Mailings**, open **“Result”** for the new and [previous comparable campaign](index.md#read-result). In the final reports, compare **“Average order value”** and **“Share of buyers”**.
 
 <figure markdown="span">
-[![Average order value for Champions was ₽960 in the previous campaign and ₽1,080 in the new one.](../../../media/crm/repeat-report-average-check.png){ width="504" height="435" loading=lazy }](../../../media/crm/repeat-report-average-check.png){ .glightbox }
+[![Average order value for Champions was ₽960 in the previous campaign and ₽1,080 in the new one.](../../../media/crm/repeat-report-average-check.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-average-check.png){ .glightbox }
 <figcaption>This is the average amount per order during the observation window.</figcaption>
 </figure>
 

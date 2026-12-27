@@ -33,6 +33,14 @@ If the error concerns a menu or stop list, the notification may have no order nu
 2. Click **Configure** and go to the required step using **Next**.
 3. Correct the setting, complete the remaining steps, and click **Save**. If you close the window earlier, the changes are not saved.
 
+??? example "What the connection card looks like"
+
+    The screenshot shows the Russian interface.
+
+    <figure markdown="span">
+    [![The connection card Демо iiko: the status Настроена (configured), the venue Демо-магазин, and the highlighted button Настроить (Configure)](../../media/crm/crm-iiko-card.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-iiko-card.png)
+    </figure>
+
 If a section or button is missing, ask the CRM owner to make the change. Do not create a new connection if the venue is already mapped.
 
 ## A product is not linked to an iiko product { #product }
@@ -72,9 +80,8 @@ CRM does not know which till should receive the order.
 No iiko payment method is selected for the order's payment method. This does not mean that the customer's payment failed.
 
 1. Check the payment method and payment status in the order.
-2. [Open the connection](#open-configuration) and go to the **Payments** step.
-3. Select the **iiko payment method** and check the [payment and receipt options](iiko.md#payments) with the person responsible for the till. If the required method is missing, ask the iiko administrator to check its availability.
-4. Save the changes and check the test order's payment in iiko.
+2. [Open the connection](#open-configuration), [set up this payment method](iiko.md#payments) on the **Payments** step, and save the changes. If the required iiko method is missing, ask the iiko administrator to check its availability.
+3. Check the test order's payment in iiko.
 
 For the current order, [check the till and the payment](#first-check).
 
@@ -85,8 +92,8 @@ Possible causes: the connection has the wrong terminal, the QR code is outdated,
 1. Check the venue and table in the order. Ask the floor staff to show the QR code used for the order.
 2. [Check the venue's terminal](#terminal). The table must be in a dining area of this terminal.
 3. Ask the iiko administrator to check that the table was not deleted and that table numbers are not duplicated.
-4. Open [QR code printing](stores-and-delivery.md#table-qr) and click **Refresh tables**. If the tables section is missing, check the connection.
-5. Select the table, [print and check the code](stores-and-delivery.md#table-qr-print), then replace the old one on the table.
+4. [Refresh the tables and print a new code](iiko.md#qr-). If the tables section is missing, check the connection.
+5. [Check the code](stores-and-delivery.md#table-qr-print) and replace the old one on the table.
 6. Place a test order using the new code and check it in iiko.
 
 ## No suitable order type { #order-type }
@@ -122,7 +129,7 @@ If the method is supported:
 | Cause | Action |
 |---|---|
 | iiko does not respond | Check the till and its network. [Open the connection](#open-configuration) and click **Next** on the first step to repeat the check. If it still fails, tell the person responsible for iiko the time and venue |
-| iiko refuses the connection | Check the credentials: iiko or its partner provides the API key; Tellem provides App ID and Client secret. Check whether access was revoked. A hidden key may look empty; do not replace it with arbitrary text |
+| iiko refuses the connection | Check the [connection credentials](iiko.md#iiko_1). Check whether access was revoked. A hidden key may look empty; do not replace it with arbitrary text |
 | Insufficient permissions | Ask the iiko administrator to give the connection access to the organization, menu, payments, and orders, then repeat the check |
 | Too many requests | Wait a few minutes and retry once. You do not need to change the credentials or delete the connection. If the error returns, tell the person responsible for iiko when it occurred |
 
@@ -147,9 +154,16 @@ The order status or stop list in CRM may differ from the till.
 CRM could not get availability data from iiko. A sold-out dish is not a failure. While iiko does not respond to the availability check, customers cannot place orders.
 
 1. Ask the cashier which dishes are unavailable: the list in CRM may be old.
-2. On the connection card, open **Actions → Stop lists** and click **Refresh now** once.
-3. Open the stop lists again. Check the venue's last update time and compare the list with the till.
-4. If the time has not changed, [check access](#connection) and [ask for help](#history).
+2. [Refresh the stop list manually](iiko.md#setup-stop-list) once. Check the venue's last update time and compare the list with the till.
+3. If the time has not changed, expand **Technical details** to see the cause. [Check access](#connection) and [ask for help](#history).
+
+??? example "Example: the stop list did not update"
+
+    The image shows the Russian interface with demo data.
+
+    <figure markdown="span">
+    [![The stop list window: the message that the stop list cannot be updated yet is highlighted, with the cause “No connection to the iiko API”; the last received data is below.](../../media/crm/crm-iiko-stop-list-error.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-iiko-stop-list-error.png)
+    </figure>
 
 ## Another data exchange error { #other }
 
@@ -164,11 +178,13 @@ If the error concerns an order, [check the till](#first-check) first. Then [find
 
 If you attach a screenshot, hide passwords, keys, and unnecessary personal data.
 
-The screenshots show the Russian interface with demo data.
+??? example "Example: finding the error cause in the operation history"
 
-![Selecting an error in operation history](../../media/iiko-errors/history.jpg)
+    The recording shows the Russian interface with demo data.
 
-![Error reason in operation details](../../media/iiko-errors/details.jpg)
+    <figure markdown="span">
+    [![iiko operation history: filtering by the Error result, the order creation record, its details, and the cause: the cheesecake is not linked to an iiko product.](../../media/crm/crm-iiko-error-history.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-iiko-error-history.gif)
+    </figure>
 
 ## Who receives notifications { #recipients }
 

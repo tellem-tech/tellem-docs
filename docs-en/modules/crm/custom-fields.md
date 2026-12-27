@@ -41,7 +41,7 @@ If a connected integration uses the field, do not change its unique name. Otherw
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Creating an additional order field: Create, the fulfillment method parameter and the text type, the courier method, the unique name intercom, the display name for the intercom, display order 10 and OK; in the app, checkout with courier delivery shows the new field.](../../media/crm/crm-order-field.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-order-field.gif)
+    [![Creating an additional order field: Create, the fulfillment method parameter and the text type, the unique name intercom, the display name for the intercom, display order 10, the courier method and OK; the new field appears in the list and, in the app, at checkout with courier delivery.](../../media/crm/crm-order-field.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-order-field.gif)
     </figure>
 
 !!! warning "Confidential data"

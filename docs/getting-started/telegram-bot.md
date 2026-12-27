@@ -19,7 +19,9 @@ description: "Создание Telegram-бота через BotFather: назв�
 2. Откройте [@BotFather](https://t.me/BotFather). Если ищете его через поиск, проверьте точное имя **@BotFather** и значок верификации.
 3. Нажмите **«Запустить» / Start**, если такая кнопка есть.
 
-![Поиск официального BotFather в Telegram: рядом с названием виден значок верификации.](../media/telegram/botfather-search.png)
+<figure markdown="span">
+[![Поиск BotFather в Telegram: выделен официальный чат со значком верификации.](../media/telegram/botfather-search.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-search.png)
+</figure>
 
 <span id="2-username"></span>
 
@@ -29,7 +31,9 @@ description: "Создание Telegram-бота через BotFather: назв�
 2. Отправьте название, которое увидят покупатели. Например: **Мой магазин | Каталог и заказы**.
 3. Отправьте username — имя бота для поиска и ссылки. Например, **my_shop_order_bot** даст ссылку `https://t.me/my_shop_order_bot`.
 
-![Команда /newbot и два вопроса BotFather: сначала о названии, затем об уникальном username. Ответ владельца скрыт.](../media/telegram/botfather-newbot.png)
+<figure markdown="span">
+[![Чат с BotFather: выделена команда /newbot, ниже два вопроса, о названии и об уникальном username. Ответ владельца скрыт.](../media/telegram/botfather-newbot.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-newbot.png)
+</figure>
 
 [По правилам Telegram](https://core.telegram.org/bots/features#creating-a-new-bot) в username должно быть от 5 до 32 символов: латинские буквы, цифры и подчёркивание. Он заканчивается на **bot**. Если имя занято, отправьте другое.
 
@@ -42,7 +46,9 @@ description: "Создание Telegram-бота через BotFather: назв�
 
 BotFather пришлёт сообщение **“Done! Congratulations on your new bot”**. Скопируйте из него токен — всю строку под **“Use this token to access the HTTP API”**: цифры, двоеточие и символы после него, без пробелов.
 
-![Сообщение BotFather об успешном создании бота. Токен находится под строкой Use this token to access the HTTP API; на примере его значение скрыто.](../media/telegram/botfather-token.png){ width="470" }
+<figure markdown="span">
+[![Сообщение BotFather о создании бота: выделено место токена под строкой «Use this token to access the HTTP API». Имя бота и токен скрыты.](../media/telegram/botfather-token.png){ width="1280" height="720" loading=lazy }](../media/telegram/botfather-token.png)
+</figure>
 
 !!! warning "Храните токен как пароль"
     Он позволяет управлять ботом. Не публикуйте его в чатах и на скриншотах.

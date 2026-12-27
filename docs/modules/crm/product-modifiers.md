@@ -37,7 +37,7 @@ description: "Как добавить к товару подарочную уп�
 ??? example "Как создать группу и привязать к ней вариант"
 
     <figure markdown="span">
-    [![Администратор создаёт группу «Упаковка», выбирает её для крафтового пакета и сохраняет товар.](../../media/crm/product-modifier-group.gif){ width="960" height="540" loading=lazy }](../../media/crm/product-modifier-group.gif)
+    [![Администратор создаёт группу «Упаковка», выбирает её для крафтового пакета и подарочной коробки и сохраняет товар.](../../media/crm/product-modifier-group.gif){ width="960" height="540" loading=lazy }](../../media/crm/product-modifier-group.gif)
     </figure>
 
 ## Проверьте результат в приложении покупателя { #storefront }

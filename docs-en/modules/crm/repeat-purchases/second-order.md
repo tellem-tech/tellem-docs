@@ -9,7 +9,7 @@ description: "Find customers who bought once, choose when to remind them and che
 Open **Analytics → Repeat orders** and select the location. In **“Repeat purchase funnel”**, see how many buyers went on to place a second order. Click **“No order #2 yet”** to open the list of customers who may need a reminder.
 
 <figure markdown="span">
-[![The repeat purchase funnel, the link to buyers who have yet to reorder and the reorder timing panel.](../../../media/crm/repeat-analytics-second-order.png){ width="504" height="433" loading=lazy }](../../../media/crm/repeat-analytics-second-order.png){ .glightbox }
+[![The funnel with the link to 63 buyers who have yet to reorder highlighted, and the reorder timing panel: after order 1, remind on day 9.](../../../media/crm/repeat-analytics-second-order.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-second-order.png){ .glightbox }
 <figcaption>In the Russian interface, «Не сделали 2-й заказ» opens the list. The panel next to the funnel suggests when to remind them.</figcaption>
 </figure>
 
@@ -20,7 +20,7 @@ If CRM says that there are too few repeat purchases, click the **“2 or more or
 ???+ example "How to find buyers who may need a reminder"
 
     <figure markdown="span">
-    [![From the repeat purchase funnel to the suggested reminder day and the customer list. The recording shows the Russian interface.](../../../media/crm/repeat-second-order.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-second-order.gif)
+    [![From the repeat purchase funnel, go to the suggested reminder day and open the list of customers without a second order. The recording shows the Russian interface.](../../../media/crm/repeat-second-order.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-second-order.gif)
     </figure>
 
 ## 2. Send a product reminder { #launch }
@@ -36,7 +36,7 @@ If CRM says that there are too few repeat purchases, click the **“2 or more or
 Under **Marketing → Mailings**, select the mailing and click **“Result”**. Once you see **“Final result”**, compare **“Share of buyers”** with a [previous mailing](index.md#read-result) to people who had bought once.
 
 <figure markdown="span">
-[![In the final second-order report, 24 of 100 participants bought again, a 24% share of buyers.](../../../media/crm/repeat-report-second-order.png){ width="504" height="416" loading=lazy }](../../../media/crm/repeat-report-second-order.png){ .glightbox }
+[![In the final second-order report, 24 of 100 participants bought again, a 24% share of buyers.](../../../media/crm/repeat-report-second-order.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-second-order.png){ .glightbox }
 <figcaption>In the purchase card, the share who bought again appears below the bar.</figcaption>
 </figure>
 

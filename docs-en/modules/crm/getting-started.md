@@ -42,7 +42,7 @@ For the next actions, see [Orders](orders.md).
     Example with demo data. The recording shows the Russian interface. The chain has several stores, so an accepted order waits for distribution in “Pending processing”.
 
     <figure markdown="span">
-    [![A test order: in the app a cappuccino goes to the cart and is ordered for pickup with cash on receipt; in the CRM the New order is found under Orders, opens in the Order details panel and is accepted with Accept order; in the app, My orders shows the order as Pending processing.](../../media/crm/launch-test-order.gif){ width="960" height="540" loading=lazy }](../../media/crm/launch-test-order.gif)
+    [![A test order: in the app a blackberry matcha goes to the cart and is ordered for pickup with cash on receipt; in the CRM the New order is found under Orders, opens in the Order details panel and is accepted with Accept order; in the app, My orders shows the order as Pending processing.](../../media/crm/launch-test-order.gif){ width="960" height="540" loading=lazy }](../../media/crm/launch-test-order.gif)
     </figure>
 
 If the app shows **Ordering is unavailable**, check that **Pickup** is on in the store and that a chain has the **Opened** status. Find other cases in [Help](../../troubleshooting.md#store-owners).

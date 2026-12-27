@@ -22,11 +22,15 @@ If you do not have a community, create one first. Then open VK in a browser, sig
 2. Enable **Community messages** and save the change.
 3. Go to **Manage → Advanced → API usage → Access keys**. The location of **API usage** in the VK menu may differ.
 
-    ![API settings: the Access keys tab and Create key button](../../media/vk-setup/vk-access-keys.png)
+    <figure markdown="span">
+    [![API settings of a VK community: the “Ключи доступа” (Access keys) tab is open and the “Создать ключ” (Create key) button is highlighted.](../../media/vk-setup/vk-access-keys.png){ width="1280" height="720" loading=lazy }](../../media/vk-setup/vk-access-keys.png)
+    </figure>
 
 4. Click **Create key**. Select only **Allow the application to access community messages**, then click **Create**. Complete any confirmation requested by VK.
 
-    ![Creating a key with only community message access selected](../../media/vk-setup/vk-key-permissions.png)
+    <figure markdown="span">
+    [![Permissions of a new VK key: of the seven permissions, only “Разрешить приложению доступ к сообщениям сообщества” (access to community messages) is selected.](../../media/vk-setup/vk-key-permissions.png){ width="1280" height="720" loading=lazy }](../../media/vk-setup/vk-key-permissions.png)
+    </figure>
 
 5. Return to the key list, click **Show**, and copy the entire new key.
 
@@ -41,14 +45,17 @@ If you do not have a community, create one first. Then open VK in a browser, sig
 
 1. In **Integrations → VK**, enable the switch beside **VK community**.
 2. Paste the key into **Community access key** and leave the field. Settings save by themselves; there is no **Save** button.
+
+    <figure markdown="span">
+    [![The “Интеграция VK” (VK integration) screen before a connection: the “Сообщество VK” switch is on, the empty “Ключ доступа сообщества” field is highlighted, and the “Проверить подключение” button is inactive.](../../media/crm/crm-vk-connect.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-vk-connect.png)
+    </figure>
+
 3. Wait for **Connected: …** and check the community name.
 
 **Check connection** repeats the check and does not send messages to customers.
 
 !!! warning "Do not change the community unless you need to"
     If you paste a key from another community, VK messages stop for all customers until each of them allows messages again. A new key from the same community keeps their permissions.
-
-![The VK community connection screen in CRM](../../media/vk-setup/crm-connection.png)
 
 The key is used only for messages. VK ID sign-in is configured separately.
 

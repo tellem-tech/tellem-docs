@@ -9,8 +9,8 @@ description: "Подберите дополнение к привычному з
 Откройте **Аналитика → Клиенты** и выберите точку. В блоке **«Сегменты клиентов»** нажмите **«Чемпионы»**. В списке покупателей посмотрите колонки **«Покупки»** и **«Сумма»**.
 
 <figure markdown="span">
-[![Плитка «Чемпионы» и заголовки колонок «Покупки» и «Сумма» в списке клиентов.](../../../media/crm/repeat-analytics-champions.png){ width="504" height="651" loading=lazy }](../../../media/crm/repeat-analytics-champions.png){ .glightbox }
-<figcaption>После клика на «Чемпионы» откроется список. Нажмите на заголовок «Покупки», чтобы отсортировать клиентов по числу покупок.</figcaption>
+[![Список «Клиенты сегмента» для «Чемпионов»: выделены колонки «Покупки» и «Сумма», сверху клиент с 49 покупками.](../../../media/crm/repeat-analytics-champions.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-analytics-champions.png){ .glightbox }
+<figcaption>После клика на «Чемпионы» откроется список. Нажмите на заголовок «Покупки» дважды: сверху окажутся самые частые покупатели.</figcaption>
 </figure>
 
 Откройте карточку покупателя и вкладку **«Заказы»**. Запишите номера нескольких заказов, найдите их в пункте меню **«Заказы»** и посмотрите [состав](../orders.md#check-the-order). Выберите дополнение к товару, который встречается часто.
@@ -18,7 +18,7 @@ description: "Подберите дополнение к привычному з
 ???+ example "Посмотреть, как найти заказы «Чемпионов»"
 
     <figure markdown="span">
-    [![Из сегмента «Чемпионы» переходят в список покупателей и открывают заказы клиента.](../../../media/crm/repeat-champions-audience.gif){ width="864" height="486" loading=lazy }](../../../media/crm/repeat-champions-audience.gif)
+    [![Из сегмента «Чемпионы» переходят в список покупателей, сортируют его по «Покупкам» и открывают заказы клиента.](../../../media/crm/repeat-champions-audience.gif){ width="960" height="540" loading=lazy }](../../../media/crm/repeat-champions-audience.gif)
     </figure>
 
 ## 2. Предложите дополнить заказ { #launch }
@@ -32,7 +32,7 @@ description: "Подберите дополнение к привычному з
 В **Маркетинг → Рассылки** откройте **«Результат»** новой и [прошлой похожей кампании](index.md#read-result). В итоговых отчётах сравните **«Средний чек»** и **«Долю купивших»**.
 
 <figure markdown="span">
-[![В отчётах по «Чемпионам» средний чек прошлой рассылки составляет 960 ₽, новой — 1 080 ₽.](../../../media/crm/repeat-report-average-check.png){ width="504" height="435" loading=lazy }](../../../media/crm/repeat-report-average-check.png){ .glightbox }
+[![В отчётах по «Чемпионам» средний чек прошлой рассылки составляет 960 ₽, новой — 1 080 ₽.](../../../media/crm/repeat-report-average-check.png){ width="1280" height="720" loading=lazy }](../../../media/crm/repeat-report-average-check.png){ .glightbox }
 <figcaption>Здесь видна средняя сумма одного заказа за срок наблюдения.</figcaption>
 </figure>
 

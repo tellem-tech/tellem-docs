@@ -19,6 +19,8 @@ A modifier is an extra that customers choose when they order a product: for exam
 
 ???+ example "Create and save the gift wrap option"
 
+    Example with demo data. The recording shows the Russian interface.
+
     <figure markdown="span">
     [![An administrator creates a Gift wrap modifier priced at 150 RUB in the candle's product card and saves the product.](../../media/crm/local-product-modifier.gif){ width="960" height="540" loading=lazy }](../../media/crm/local-product-modifier.gif)
     </figure>
@@ -36,8 +38,10 @@ Use a group when customers choose between several options: for example, a kraft 
 
 ??? example "Create a group and assign an option to it"
 
+    Example with demo data. The recording shows the Russian interface.
+
     <figure markdown="span">
-    [![An administrator creates the Packaging group, assigns the kraft paper bag to it, and saves the product.](../../media/crm/product-modifier-group.gif){ width="960" height="540" loading=lazy }](../../media/crm/product-modifier-group.gif)
+    [![An administrator creates the Packaging group, assigns the kraft paper bag and the gift box to it, and saves the product.](../../media/crm/product-modifier-group.gif){ width="960" height="540" loading=lazy }](../../media/crm/product-modifier-group.gif)
     </figure>
 
 ## Check the result in the customer app { #storefront }
@@ -45,6 +49,8 @@ Use a group when customers choose between several options: for example, a kraft 
 Open the candle in the app. It starts at 900 RUB. Under **Product options**, select **Gift wrap**. The price changes to 1,050 RUB. Tap **Buy** to open the cart. Gift wrap appears under the candle’s name, and the price includes the extra charge.
 
 ??? example "Choose gift wrap in the app"
+
+    Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
     [![A customer selects gift wrap for 150 RUB, taps Buy, and sees the wrapped candle priced at 1,050 RUB in the cart.](../../media/app/local-product-modifier.gif){ width="960" height="540" loading=lazy }](../../media/app/local-product-modifier.gif)

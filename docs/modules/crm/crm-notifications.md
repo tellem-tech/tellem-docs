@@ -48,7 +48,7 @@ description: "Настройка уведомлений сотрудникам T
     Пример с демонстрационными данными.
 
     <figure markdown="span">
-    [![Добавление сотрудника в получатели события «Новый заказ»: выбор Telegram и почты, точки «Демо-магазин»; настройки сохраняются сразу.](../../media/crm/crm-staff-notifications.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-staff-notifications.gif)
+    [![Добавление сотрудника в получатели события «Новый заказ»: поиск и выбор клиента, в «Куда отправлять» остаётся «Почта», в «Точки» — «Демо-магазин»; после обновления страницы настройки на месте.](../../media/crm/crm-staff-notifications.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-staff-notifications.gif)
     </figure>
 
 **Что нужно каналам**

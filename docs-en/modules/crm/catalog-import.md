@@ -40,7 +40,7 @@ A **YML export** carries over nested categories, article codes, descriptions, ph
 1. Under “Loading data”, choose the file type and upload the file. For CSV, set “Entity type” to “Product” or “Category”: one import loads one of them.
 2. For CSV, under “Import configuration”, match CRM fields to file columns. Skip the fields you do not need, but choose the price: without it, all products get the price 0.
 3. If rows with the same name in one category are variants of one product, enable “Combine rows with the same product name” and choose the columns that differ, such as weight or size. A “Цвет” (color) column does not work here: [set up the color selector](product-colors.md) after the import.
-4. Under “Review before saving”, correct the entries and check the photos. The price appears in the product window that opens from the product name. The catalog does not change until you save.
+4. Under “Review before saving”, correct the entries and check the photos. The sale price column shows the price. The catalog does not change until you save.
 5. When the photos have loaded, click “Save to catalog”. CRM shows a success message, and the products appear in **Catalog → Products**.
 
 If the review step shows a number of errors, some data was not loaded. CRM does not say which rows were skipped: compare the entries with the file, correct it, and upload it again before saving.
@@ -50,7 +50,7 @@ If the review step shows a number of errors, some data was not loaded. CRM does 
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Importing products from CSV: CSV and Product are selected and catalog-products.csv is uploaded; in the import settings the name, sale price and category take the Name, Price and Category columns; the product window shows the Drinks category and a price of 250.00 for the green tea; saving shows a success message, and the catalog lists the green tea and the ground coffee first.](../../media/crm/crm-catalog-import.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-catalog-import.gif)
+    [![Importing products from CSV: CSV and Product are selected and catalog-products.csv is uploaded; in the import settings the name, sale price and category take the Name, Price and Category columns; the list of products to be added shows the Drinks category and prices of 250 RUB and 490 RUB; saving shows a success message, and the catalog lists the green tea and the ground coffee first.](../../media/crm/crm-catalog-import.gif){ width="960" height="540" loading=lazy }](../../media/crm/crm-catalog-import.gif)
     </figure>
 
 ## After the import { #after-import }
@@ -65,10 +65,8 @@ If the review step shows a number of errors, some data was not loaded. CRM does 
 
 During configuration, choose the **Name**, **Price**, and **Category** columns as in the screenshot. Leave product merging disabled.
 
-<figure markdown="1">
-
-![Example CSV mapping: product name from the name column, selling price from the price column, category from the category column; remaining fields are skipped.](../../media/crm/crm-import-mapping.png){ loading=lazy }
-
+<figure markdown="span">
+[![Example CSV mapping: product name from the name column, selling price from the price column, category from the category column; remaining fields are skipped.](../../media/crm/crm-import-mapping.png){ width="1280" height="720" loading=lazy }](../../media/crm/crm-import-mapping.png)
 <figcaption>Mapping the example file's three columns to CRM fields. The screenshot shows the Russian interface and the Russian CSV example.</figcaption>
 </figure>
 
