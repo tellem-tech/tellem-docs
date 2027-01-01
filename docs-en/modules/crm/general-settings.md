@@ -54,7 +54,7 @@ Create a message, such as an order delay notice, select a chain, and turn on **A
 
 ### Additional information for users { #profile-sections }
 
-Add a section with a name and content, such as store rules. It appears in the profile of signed-in customers. To show it to guests as well, turn on **Public section**.
+Add a section with a name and content, such as store rules. It appears in the profile of signed-in customers. To show it to guests as well, turn on **Public section**. On a computer, the sections are also at the bottom of the home page and the catalog.
 
 <span id="_4"></span>
 
@@ -66,7 +66,7 @@ Add an employee customers can write to:
 2. Open **Settings → Support** and click **Add contact**.
 3. In **Customer**, select their account and enter a display name and description.
 
-In their profile and orders, customers see the name, the description, and Telegram and email icons if the employee has them. The phone number is not shown. Until you add a contact, the app has no **Support** item.
+In their profile and orders, customers see the name, the description, and Telegram and email icons if the employee has them. The phone number is not shown. Until you add a contact, signed-in customers do not see the **Support** item. On a computer, guests always see the **Support** link at the bottom of the page: it asks them to sign in.
 
 ???+ example "Example: a support contact"
 

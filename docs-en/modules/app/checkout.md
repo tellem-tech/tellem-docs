@@ -12,6 +12,8 @@ Choose fulfillment and payment, check the total, and tap **Place Order**. The or
 
 ## Checkout screen { #checkout-screen }
 
+On a phone, the sections follow one another, and **Place Order** is at the bottom of the screen. On a computer, **Your order** stands to the right of the form: the products, the costs and **Place order for …**.
+
 <span id="_3"></span>
 
 ### Delivery method { #delivery-method }
@@ -40,7 +42,7 @@ If the method has a free delivery threshold, the amount to add appears below it.
     Example with demo data. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Checkout in the app: placing an order for 350 RUB, pickup at the demo store, cash on receipt, the total in the cost details; after placing the order, the thank-you screen and the order with the New status.](../../media/app/app-checkout-pickup.gif){ width="960" height="540" loading=lazy }](../../media/app/app-checkout-pickup.gif)
+    [![Checkout in the app: placing an order for 350 RUB, pickup at the demo store, the recipient from the profile, cash on receipt, the total in the cost details; after placing the order, the thank-you screen and the order with the New status.](../../media/app/app-checkout-pickup.gif){ width="960" height="540" loading=lazy }](../../media/app/app-checkout-pickup.gif)
     </figure>
 
 If the button says **Ordering is unavailable** instead of **Place Order**, there are two possible reasons:
@@ -58,6 +60,14 @@ If delivery cannot be calculated or pickup points do not load, tap **Retry**.
     [![The fulfillment method block: the only method, courier delivery, is highlighted with the red line saying delivery is not available in this region; the saved address and the order-unavailable button are below.](../../media/app/app-order-unavailable.png){ width="1280" height="720" loading=lazy }](../../media/app/app-order-unavailable.png)
     </figure>
 
+<span id="_6"></span>
+
+### Recipient { #other-sections }
+
+Fill in the recipient details if the store asks for them. First name, last name, phone, and email are filled in from your profile.
+
+If you are ordering for someone else, first fill in your own first and last name in your profile; otherwise the recipient's details are saved there. Do not turn on **Save for future orders**.
+
 <span id="_4"></span>
 
 ### Payment method { #payment-method }
@@ -73,7 +83,7 @@ If the store has not enabled any payment methods, you cannot place an order. In 
 
 ### Promo code { #promo-code }
 
-Enter a code and tap the round button on the right. Codes are case-sensitive. The discount applies only to items included in the promo code and appears under **Discount**. To remove the code, tap **×**.
+Enter a code and tap the round button on the right; on a computer, click **Apply** or press Enter. Codes are case-sensitive. The discount applies only to items included in the promo code and appears under **Discount**. To remove the code, tap **×**.
 
 ??? example "Example: a wrong code, DEMO250 and removing the code"
 
@@ -94,13 +104,7 @@ The first three messages appear in Russian in any interface language.
 
 If the code ends or reaches its limit before you place the order, the order is not created. Remove the code or enter another.
 
-<span id="_6"></span>
-
-### Recipient, points, and total { #other-sections }
-
-Fill in the recipient details, and additional fields if the store asks for them. First name, last name, phone, and email are filled in from your profile.
-
-If you are ordering for someone else, first fill in your own first and last name in your profile; otherwise the recipient's details are saved there. Do not turn on **Save for future orders**.
+### Points, comment and total { #bonuses-and-total }
 
 To use points from your [bonus account](account.md#addresses-and-bonus-points), choose **Spend**. The screen shows the permitted amount; 1 point equals 1 unit of the store currency, and points cannot cover delivery. If the total after redeeming points is zero, the order is marked paid immediately. Purchase points are awarded after the order is completed.
 
@@ -109,10 +113,12 @@ To use points from your [bonus account](account.md#addresses-and-bonus-points), 
     Example with demo data; no order is placed. The recording shows the Russian interface.
 
     <figure markdown="span">
-    [![Selecting Spend under Bonuses: 100 points reduce the total from 350 to 250 RUB. Disabling points restores the total to 350 RUB.](../../media/app/app-bonus-redeem.gif){ width="960" height="540" loading=lazy }](../../media/app/app-bonus-redeem.gif)
+    [![Selecting Spend under Bonuses: 100 points reduce the total from 350 to 250 RUB.](../../media/app/app-bonus-redeem.gif){ width="960" height="540" loading=lazy }](../../media/app/app-bonus-redeem.gif)
     </figure>
 
-**Cost details** shows discounts, redeemed points, the payment method commission, and delivery separately. The [birthday](account.md#birthday) discount does not combine with a promotion or promo code: the lower price applies to each item.
+Write a comment for the store under **Additional** (**Comment** on a computer). The store's additional fields, if any, are below it.
+
+**Cost details** (**Your order** on a computer) shows discounts, redeemed points, the payment method commission, and delivery separately. The [birthday](account.md#birthday) discount does not combine with a promotion or promo code: the lower price applies to each item.
 
 <span id="_7"></span>
 

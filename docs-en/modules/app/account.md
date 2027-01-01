@@ -12,7 +12,7 @@ Sign in to place orders, save addresses, and connect bonus points. Without signi
 
 ## Sign-in and registration { #sign-in-and-registration }
 
-1. Open your profile using the button in the home screen header and click **Log in**.
+1. Open your profile using the button in the home screen header and click **Log in**. On a computer, **Log in** is right in the header.
 2. Enter your email and click **Get code**.
 3. Enter the six-digit code from the email and click **Log in**.
 
@@ -50,7 +50,7 @@ If the store is open inside Telegram, you sign in with your Telegram account. Pa
 
 ## Profile { #profile }
 
-Without signing in, you can choose the language and theme and install the app in the profile; choose a sales area [in the home screen header](ui-and-pages.md#home-screen).
+Without signing in, you can choose the language and theme and install the app in the profile; choose a sales area [in the home screen header](ui-and-pages.md#home-screen). On a computer, the language, the theme and the app installation are at the bottom of the home page and the catalog.
 
 After sign-in, the profile also shows your personal data, orders, addresses, sales area, and bonus points, if the store uses them. Store contacts are under **Support** if the owner added them.
 
@@ -136,7 +136,7 @@ The installed app appears on your home screen and opens in a separate window. Yo
 
 === "Android and computer"
 
-    Select **Install app** in your profile and confirm the installation.
+    Select **Install app** in your profile and confirm the installation. On a computer, the link is also at the bottom of the home page.
 
     If the item is absent, reload the page. If it does not appear, the app is already installed or the browser does not support installation.
 

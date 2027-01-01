@@ -19,7 +19,7 @@ Where: **Catalog → Design**.
 1. Open “Main page” and select a store for the preview if there are several.
 2. Click “Add a section” and choose a product collection, category collection, or banner. For a regular promotion, use “Upper sales banner”; a [personal birthday discount](promo-codes.md#birthday) cannot be added to it.
 3. In “Stores”, select the chains where the block should appear. Then add the content: products from the assortments of these chains or categories, plus an image for a banner. Always enter a name: without it, the block is visible in the list but not to buyers.
-4. Under “Content and order”, reorder blocks with the arrows. Top banners always stay first, and the arrows do not reorder the items inside them. The catalog of top-level categories is always last.
+4. Under “Content and order”, reorder blocks with the arrows. Top banners always stay first, and the arrows do not reorder the items inside them. The catalog of top-level categories is always last. On a tablet or a computer, top banners and feed banners stand in one row above the other blocks and alternate: two top banners, then one from the feed. The preview shows a phone.
 5. Check the result in the phone preview. A product or category block with nothing to show buyers does not appear there. The pencil opens a block's settings; × deletes it after confirmation.
 
 ???+ example "Example: product collections"
