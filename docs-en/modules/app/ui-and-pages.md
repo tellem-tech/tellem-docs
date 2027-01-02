@@ -69,7 +69,7 @@ If the product has variants, such as size or color, choose one first. Then check
 
 On a computer there is no **Buy** button, and the add button shows the price at once: **Add to cart for …**. The card stays open: the button gives way to the quantity and **Go to cart**. Pick another option or size, and the button returns. To turn several photos, use the thumbnails or the ← and → keys.
 
-Tap a photo to open it full screen or the SKU (the product's code) to copy it. **Share** sends or copies a link. If you are signed in and the store connected a bot, the link opens the product inside Telegram; otherwise, it opens the website.
+Tap a photo to open it full screen or the SKU (the product's code) to copy it. **Share** sends or copies a link. If the store is open in Telegram, the link opens the product there; otherwise, it opens the website.
 
 ### Product options { #dish-options }
 

@@ -91,11 +91,11 @@ The buttons appear below the welcome message, before the button that opens the a
 
 ### Product links { #4-mini-app }
 
-When a signed-in customer presses **Share** on a product page, they get a Telegram link. For it to open the product rather than the bot chat, create a Mini App, an app inside Telegram, for your bot:
+When a customer presses **Share** on a product page in the store opened in Telegram, they get a Telegram link. For it to open the product rather than the bot chat, create a Mini App, an app inside Telegram, for your bot:
 
 1. Choose **Go to app** in the CRM user menu and copy the store address from the browser's address bar.
 2. In [@BotFather](https://t.me/BotFather), send `/newapp` and select your bot.
 3. Answer BotFather's questions. Enter the store address and the short name **app**: links do not work with any other name.
-4. Sign in to the app, press **Share** on a product, and check the link.
+4. Open the store in Telegram, press **Share** on a product, and check the link.
 
 To open the store from the menu button in the bot chat as well, send `/mybots` to BotFather, select the bot, open **Bot Settings → Menu Button**, and enter the store address.
