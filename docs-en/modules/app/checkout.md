@@ -134,6 +134,8 @@ With online payment:
 2. Pay on the provider's page. The payment deadline is counted from checkout. The store starts preparing the order only after payment.
 3. Return to the app and check the order status. It updates when the provider confirms the payment.
 
+If the payment page does not open, tap **Copy link** under **Pay online** and open the link in another browser.
+
 If you leave before placing the order, the items stay in the cart, and the details you entered stay in the form while the app is open.
 
 ### If the payment fails { #payment-failed }
@@ -177,6 +179,7 @@ Buttons in the order card:
 | **Cancel** | **New**, **Pending processing**, **Awaiting payment**, **Payment error** | Cancels the order after you confirm. Redeemed points are returned to your balance |
 | **Repeat** | Any status | Replaces the items in your cart with the order's items. If your cart is not empty, the app asks first. You need to check out again |
 | **Pay online** | **Awaiting payment**, with online payment | Opens the provider's page |
+| **Copy link** | **Awaiting payment**, with online payment | Copies the link to the provider's page |
 | **Help** | Any status, if the store added contact details | Opens support contacts |
 
 In the **My orders** list, **Repeat** is available for orders with the **Completed**, **Canceled**, **Returned**, and **Payment error** statuses.

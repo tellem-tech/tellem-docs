@@ -30,6 +30,7 @@ search:
 | Не получается войти | [Причины и другие способы входа](modules/app/account.md#sign-in-problems) |
 | Нельзя оформить заказ или выбрать получение | [Способ получения и сообщение о недоступности](modules/app/checkout.md#delivery-method) |
 | Промокод не подходит | [Сообщение под полем промокода](modules/app/checkout.md#promo-code) |
+| Не открывается страница оплаты | [Ссылку на оплату в другом браузере](modules/app/checkout.md#confirmation-and-payment) |
 | Платёж не завершён или срок оплаты истёк | [Что делать, если оплата не прошла](modules/app/checkout.md#payment-failed) |
 | Нет пункта установки приложения | [Установку на вашем устройстве](modules/app/account.md#installation) |
 | Не приходят сообщения в VK | [Разрешение сообщений и ошибки подключения](modules/app/customer-notifications.md#if-it-does-not-work) |

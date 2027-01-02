@@ -30,6 +30,7 @@ search:
 | You cannot sign in | [Causes and other ways to sign in](modules/app/account.md#sign-in-problems) |
 | You cannot place an order or choose fulfillment | [Fulfillment methods and the unavailability message](modules/app/checkout.md#delivery-method) |
 | A promo code does not apply | [The message below the promo code field](modules/app/checkout.md#promo-code) |
+| The payment page does not open | [The payment link in another browser](modules/app/checkout.md#confirmation-and-payment) |
 | Payment is incomplete or the payment deadline expired | [What to do if the payment fails](modules/app/checkout.md#payment-failed) |
 | The app installation option is missing | [Installation on your device](modules/app/account.md#installation) |
 | VK messages are not arriving | [Message permission and connection errors](modules/app/customer-notifications.md#if-it-does-not-work) |
